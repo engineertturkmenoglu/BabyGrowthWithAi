@@ -2,6 +2,15 @@
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="h-full">
     <head>
         <meta charset="utf-8">
+        <script>
+            (function () {
+                try {
+                    var dark = localStorage.getItem('darkMode') === 'true'
+                        || (!localStorage.getItem('darkMode') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+                    document.documentElement.classList.toggle('dark', dark);
+                } catch (e) {}
+            })();
+        </script>
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
@@ -51,7 +60,7 @@
                         </div>
                         <div class="min-w-0">
                             <h1 class="truncate text-sm font-bold text-slate-900 dark:text-stone-50">BabyGrowthWithAi</h1>
-                            <p class="truncate text-xs text-slate-500 dark:text-stone-400">AI Coach</p>
+                            <p class="truncate text-xs font-medium text-slate-600 dark:text-stone-300">AI Coach</p>
                         </div>
                     </a>
                     <button type="button" @click="sidebarOpen = false" class="rounded-lg p-2 text-slate-500 hover:bg-stone-100 dark:text-stone-400 dark:hover:bg-stone-700/50 lg:hidden" aria-label="Kapat">
@@ -213,16 +222,10 @@
                         this.apply();
                     },
                     apply() {
-                        if (this.on) {
-                            document.documentElement.classList.add('dark');
-                        } else {
-                            document.documentElement.classList.remove('dark');
-                        }
+                        document.documentElement.classList.toggle('dark', this.on);
                     },
-                    init() {
-                        this.apply();
-                    }
                 });
+                Alpine.store('darkMode').apply();
             });
         </script>
     </body>

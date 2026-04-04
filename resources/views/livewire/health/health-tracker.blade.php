@@ -33,7 +33,7 @@
                 'illness' => ['Hastalik', 'amber'],
             ] as $tab => [$label, $color])
             <button type="button" wire:click="setTab('{{ $tab }}')"
-                class="px-4 py-2 text-sm font-medium rounded-lg transition-colors whitespace-nowrap border border-transparent {{ $activeTab === $tab ? 'bg-slate-200 dark:bg-slate-700 text-slate-900 dark:text-stone-50 border-slate-300/60 dark:border-slate-600' : 'text-slate-700 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-700/70' }}">
+                class="px-4 py-2 text-sm font-semibold rounded-lg transition-colors whitespace-nowrap border shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-500 focus-visible:ring-offset-2 focus-visible:ring-offset-stone-50 dark:focus-visible:ring-offset-stone-900 {{ $activeTab === $tab ? 'bg-slate-300 dark:bg-slate-600 text-slate-950 dark:text-white border-slate-400/70 dark:border-slate-500' : 'bg-white dark:bg-stone-800 text-slate-800 dark:text-stone-100 border-stone-200/90 dark:border-stone-600 hover:bg-stone-100 dark:hover:bg-stone-700/80' }}">
                 {{ $label }}
             </button>
             @endforeach
@@ -209,11 +209,11 @@
                             @endif
                         </div>
                         <div class="flex-1 min-w-0">
-                            <p class="text-sm font-medium text-slate-900 dark:text-stone-50">
+                            <p class="text-sm font-semibold text-slate-950 dark:text-stone-50">
                                 {{ $record->title }}
-                                @if($record->value) <span class="{{ $valueTextClasses }}">({{ $record->value }}{{ $record->unit }})</span> @endif
+                                @if($record->value) <span class="font-medium {{ $valueTextClasses }}">({{ $record->value }}{{ $record->unit }})</span> @endif
                             </p>
-                            <p class="text-xs text-slate-600 dark:text-stone-400">
+                            <p class="text-xs text-slate-700 dark:text-stone-300">
                                 {{ $record->recorded_at->format('d.m.Y H:i') }}
                                 @if($record->description) &middot; {{ Str::limit($record->description, 50) }} @endif
                             </p>

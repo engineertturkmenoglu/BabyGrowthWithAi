@@ -3,7 +3,7 @@
     <div class="hidden lg:flex flex-col w-72 min-w-0 bg-white dark:bg-stone-800/80 rounded-2xl border border-stone-200/90 dark:border-stone-700/75 shadow-sm overflow-hidden">
         <div class="flex items-center justify-between px-4 py-3 border-b border-stone-200/90 dark:border-stone-700/75">
             <h3 class="text-sm font-semibold text-slate-900 dark:text-stone-50">{{ __('messages.conversations') }}</h3>
-            <button wire:click="newConversation" class="p-1.5 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors">
+            <button type="button" wire:click="newConversation" class="p-1.5 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400">
                 <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
                 </svg>
@@ -11,8 +11,8 @@
         </div>
         <div class="flex-1 overflow-y-auto">
             @forelse($conversations as $conv)
-                <button wire:click="loadConversation({{ $conv->id }})"
-                        class="flex items-center gap-3 w-full px-4 py-3 text-left border-b border-stone-100 dark:border-stone-700/50 dark:border-stone-700/75 hover:bg-stone-50 dark:hover:bg-stone-700/55 transition-colors {{ $conversationId === $conv->id ? 'bg-slate-100 dark:bg-slate-800' : '' }}">
+                <button type="button" wire:click="loadConversation({{ $conv->id }})"
+                        class="flex items-center gap-3 w-full px-4 py-3 text-left border-b border-stone-100 dark:border-stone-700/50 dark:border-stone-700/75 hover:bg-stone-50 dark:hover:bg-stone-700/55 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-slate-400 {{ $conversationId === $conv->id ? 'bg-slate-100 dark:bg-slate-800' : '' }}">
                     <div class="flex-1 min-w-0">
                         <p class="text-sm font-medium text-slate-900 dark:text-stone-50 truncate">{{ $conv->title ?? __('messages.new_conversation') }}</p>
                         <p class="text-xs text-slate-500 dark:text-stone-400">{{ $conv->created_at->diffForHumans() }}</p>
@@ -20,7 +20,7 @@
                 </button>
             @empty
                 <div class="px-4 py-8 text-center">
-                    <p class="text-xs text-slate-400 dark:text-stone-500">{{ __('messages.no_data') }}</p>
+                    <p class="text-xs text-slate-600 dark:text-stone-400">{{ __('messages.no_data') }}</p>
                 </div>
             @endforelse
         </div>
@@ -37,11 +37,11 @@
             </div>
             <div class="flex-1">
                 <h3 class="text-sm font-semibold text-slate-900 dark:text-stone-50">{{ __('messages.ai_coach_title') }}</h3>
-                <p class="text-xs text-slate-500 dark:text-stone-400">
+                <p class="text-xs text-slate-600 dark:text-stone-300">
                     {{ __('messages.messages_remaining', ['count' => $remaining]) }}
                 </p>
             </div>
-            <button wire:click="newConversation" class="lg:hidden p-2 text-slate-400 dark:text-stone-500 hover:text-gray-600 dark:hover:text-gray-300 rounded-lg hover:bg-stone-100 dark:hover:bg-stone-700/55 transition-colors">
+            <button type="button" wire:click="newConversation" class="lg:hidden p-2 text-slate-500 dark:text-stone-400 hover:text-slate-800 dark:hover:text-stone-200 rounded-lg hover:bg-stone-100 dark:hover:bg-stone-700/55 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400">
                 <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
                 </svg>
@@ -59,7 +59,7 @@
                     </div>
                     <h3 class="text-lg font-semibold text-slate-900 dark:text-stone-50 mb-2">{{ __('messages.ai_coach_title') }}</h3>
                     @if(__('messages.ai_coach_subtitle'))
-                    <p class="text-sm text-slate-500 dark:text-stone-400 max-w-sm mb-4">{{ __('messages.ai_coach_subtitle') }}</p>
+                    <p class="text-sm text-slate-600 dark:text-stone-300 max-w-sm mb-4">{{ __('messages.ai_coach_subtitle') }}</p>
                     @endif
 
                     <div class="grid gap-2 w-full max-w-md">
@@ -69,8 +69,8 @@
                                 : ['My baby wakes up frequently at night, what should I do?', 'What are wake windows?', 'Tell me about the 4-month sleep regression'];
                         @endphp
                         @foreach($suggestions as $suggestion)
-                            <button wire:click="$set('message', '{{ addslashes($suggestion) }}')"
-                                    class="px-4 py-2.5 text-sm text-left text-slate-700 dark:text-stone-300 bg-stone-50 dark:bg-stone-800/55 hover:bg-stone-100 dark:hover:bg-stone-700 rounded-xl transition-colors border border-stone-200/90 dark:border-stone-600/70">
+                            <button type="button" wire:click="$set('message', '{{ addslashes($suggestion) }}')"
+                                    class="px-4 py-2.5 text-sm text-left font-medium text-slate-800 dark:text-stone-100 bg-white dark:bg-stone-800/90 hover:bg-stone-50 dark:hover:bg-stone-700 rounded-xl transition-colors border border-stone-200 dark:border-stone-600 shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400">
                                 {{ $suggestion }}
                             </button>
                         @endforeach
@@ -94,9 +94,9 @@
                                     </svg>
                                 </div>
                             </div>
-                            <div class="max-w-[80%] px-4 py-3 rounded-2xl rounded-bl-md bg-stone-100 dark:bg-stone-800/55">
-                                <div class="text-sm text-gray-900 dark:text-gray-100 prose prose-sm dark:prose-invert max-w-none whitespace-pre-wrap">{{ $msg->content }}</div>
-                                <p class="text-xs text-slate-400 dark:text-stone-500 mt-1">{{ $msg->created_at->format('H:i') }}</p>
+                            <div class="max-w-[80%] px-4 py-3 rounded-2xl rounded-bl-md bg-stone-100 dark:bg-stone-800/80 border border-stone-200/80 dark:border-stone-600/60">
+                                <div class="text-sm text-slate-900 dark:text-stone-100 leading-relaxed whitespace-pre-wrap break-words">{{ $msg->content }}</div>
+                                <p class="text-xs text-slate-500 dark:text-stone-400 mt-1.5">{{ $msg->created_at->format('H:i') }}</p>
                             </div>
                         </div>
                     @endif
@@ -122,8 +122,8 @@
         </div>
 
         <!-- Disclaimer -->
-        <div class="px-4 py-1.5 bg-amber-50 dark:bg-amber-950 border-t border-amber-200 dark:border-amber-800">
-            <p class="text-xs text-amber-700 dark:text-amber-300 text-center">{{ __('messages.ai_disclaimer') }}</p>
+        <div class="px-4 py-2 bg-amber-50 dark:bg-amber-950/50 border-t border-amber-200 dark:border-amber-800/80">
+            <p class="text-xs font-medium text-amber-950 dark:text-amber-100 text-center leading-snug">{{ __('messages.ai_disclaimer') }}</p>
         </div>
 
         <!-- Input Area -->
