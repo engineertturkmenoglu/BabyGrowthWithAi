@@ -1,43 +1,43 @@
 <div>
     @if(!$baby)
         <div class="text-center py-12">
-            <p class="text-gray-500 dark:text-gray-400">Lutfen once bir bebek ekleyin.</p>
+            <p class="text-slate-500 dark:text-stone-400">Lutfen once bir bebek ekleyin.</p>
         </div>
     @else
         <!-- Summary Stats -->
         <div class="grid grid-cols-3 gap-4 mb-6">
-            <div class="p-4 bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 text-center">
-                <p class="text-3xl font-bold text-gray-900 dark:text-white">{{ $emergedCount }}</p>
-                <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Cikan Dis</p>
+            <div class="p-4 bg-white dark:bg-stone-800/80 rounded-2xl border border-stone-200/90 dark:border-stone-700/75 text-center">
+                <p class="text-3xl font-bold text-slate-900 dark:text-stone-50">{{ $emergedCount }}</p>
+                <p class="text-xs text-slate-500 dark:text-stone-400 mt-1">Cikan Dis</p>
             </div>
-            <div class="p-4 bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 text-center">
+            <div class="p-4 bg-white dark:bg-stone-800/80 rounded-2xl border border-stone-200/90 dark:border-stone-700/75 text-center">
                 <p class="text-3xl font-bold text-amber-600 dark:text-amber-400">{{ $expectedNow }}</p>
-                <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Beklenen</p>
+                <p class="text-xs text-slate-500 dark:text-stone-400 mt-1">Beklenen</p>
             </div>
-            <div class="p-4 bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 text-center">
-                <p class="text-3xl font-bold text-gray-400">{{ $totalTeeth - $emergedCount }}</p>
-                <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Kalan</p>
+            <div class="p-4 bg-white dark:bg-stone-800/80 rounded-2xl border border-stone-200/90 dark:border-stone-700/75 text-center">
+                <p class="text-3xl font-bold text-slate-400 dark:text-stone-500">{{ $totalTeeth - $emergedCount }}</p>
+                <p class="text-xs text-slate-500 dark:text-stone-400 mt-1">Kalan</p>
             </div>
         </div>
 
         <!-- Progress Bar -->
-        <div class="mb-6 p-4 bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800">
+        <div class="mb-6 p-4 bg-white dark:bg-stone-800/80 rounded-2xl border border-stone-200/90 dark:border-stone-700/75">
             <div class="flex items-center justify-between mb-2">
-                <span class="text-sm font-medium text-gray-700 dark:text-gray-300">Dis Gelisimi</span>
-                <span class="text-sm text-gray-500 dark:text-gray-400">{{ $emergedCount }}/{{ $totalTeeth }}</span>
+                <span class="text-sm font-medium text-slate-700 dark:text-stone-300">Dis Gelisimi</span>
+                <span class="text-sm text-slate-500 dark:text-stone-400">{{ $emergedCount }}/{{ $totalTeeth }}</span>
             </div>
-            <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-3">
+            <div class="w-full bg-stone-200 dark:bg-gray-700 rounded-full h-3">
                 @php $progress = $totalTeeth > 0 ? ($emergedCount / $totalTeeth) * 100 : 0; @endphp
                 <div class="h-full rounded-full bg-slate-600 dark:bg-slate-500 transition-all" style="width: {{ $progress }}%"></div>
             </div>
         </div>
 
         <!-- Upper Teeth -->
-        <div class="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm mb-4">
-            <div class="px-5 py-3 border-b border-gray-200 dark:border-gray-800">
-                <h3 class="text-sm font-semibold text-gray-900 dark:text-white">Ust Cene</h3>
+        <div class="bg-white dark:bg-stone-800/80 rounded-2xl border border-stone-200/90 dark:border-stone-700/75 shadow-sm mb-4">
+            <div class="px-5 py-3 border-b border-stone-200/90 dark:border-stone-700/75">
+                <h3 class="text-sm font-semibold text-slate-900 dark:text-stone-50">Ust Cene</h3>
             </div>
-            <div class="divide-y divide-gray-100 dark:divide-gray-800">
+            <div class="divide-y divide-stone-100 dark:divide-stone-700/70">
                 @foreach($upperTeeth as $tooth)
                 @php
                     if ($tooth['emerged']) {
@@ -97,11 +97,11 @@
         </div>
 
         <!-- Lower Teeth -->
-        <div class="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm mb-6">
-            <div class="px-5 py-3 border-b border-gray-200 dark:border-gray-800">
-                <h3 class="text-sm font-semibold text-gray-900 dark:text-white">Alt Cene</h3>
+        <div class="bg-white dark:bg-stone-800/80 rounded-2xl border border-stone-200/90 dark:border-stone-700/75 shadow-sm mb-6">
+            <div class="px-5 py-3 border-b border-stone-200/90 dark:border-stone-700/75">
+                <h3 class="text-sm font-semibold text-slate-900 dark:text-stone-50">Alt Cene</h3>
             </div>
-            <div class="divide-y divide-gray-100 dark:divide-gray-800">
+            <div class="divide-y divide-stone-100 dark:divide-stone-700/70">
                 @foreach($lowerTeeth as $tooth)
                 @php
                     if ($tooth['emerged']) {

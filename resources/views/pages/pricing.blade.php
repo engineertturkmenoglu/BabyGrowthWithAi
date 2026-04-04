@@ -3,17 +3,17 @@
 
     <div class="max-w-4xl mx-auto">
         <div class="text-center mb-10">
-            <h2 class="text-3xl font-bold text-gray-900 dark:text-white">{{ __('messages.pricing') }}</h2>
+            <h2 class="text-3xl font-bold text-slate-900 dark:text-stone-50">{{ __('messages.pricing') }}</h2>
             @if(__('messages.ai_coach_subtitle'))
-            <p class="mt-2 text-gray-500 dark:text-gray-400">{{ __('messages.ai_coach_subtitle') }}</p>
+            <p class="mt-2 text-slate-500 dark:text-stone-400">{{ __('messages.ai_coach_subtitle') }}</p>
             @endif
         </div>
 
         <div class="grid gap-6 sm:grid-cols-2">
             <!-- Free Plan -->
-            <div class="relative p-6 bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm">
-                <h3 class="text-lg font-semibold text-gray-900 dark:text-white">{{ __('messages.free_plan') }}</h3>
-                <p class="mt-2 text-3xl font-bold text-gray-900 dark:text-white">$0</p>
+            <div class="relative p-6 bg-white dark:bg-stone-800/80 rounded-2xl border border-stone-200/90 dark:border-stone-700/75 shadow-sm">
+                <h3 class="text-lg font-semibold text-slate-900 dark:text-stone-50">{{ __('messages.free_plan') }}</h3>
+                <p class="mt-2 text-3xl font-bold text-slate-900 dark:text-stone-50">$0</p>
                 <ul class="mt-6 space-y-3">
                     <li class="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-300">
                         <svg class="w-4 h-4 text-emerald-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>

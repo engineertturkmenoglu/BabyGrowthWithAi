@@ -1,7 +1,7 @@
-<div class="p-5 bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm">
+<div class="p-5 bg-white dark:bg-stone-800/80 rounded-2xl border border-stone-200/90 dark:border-stone-700/75 shadow-sm">
     <div class="flex items-center justify-between mb-4">
-        <h3 class="text-base font-semibold text-gray-900 dark:text-white">{{ __('messages.weekly_overview') }}</h3>
-        <span class="text-xs text-gray-500 dark:text-gray-400">{{ __('messages.last_7_days') }}</span>
+        <h3 class="text-base font-semibold text-slate-900 dark:text-stone-50">{{ __('messages.weekly_overview') }}</h3>
+        <span class="text-xs text-slate-500 dark:text-stone-400">{{ __('messages.last_7_days') }}</span>
     </div>
 
     @if(count($weekData) > 0)
@@ -12,7 +12,7 @@
             @endphp
             @foreach($weekData as $day)
                 <div class="flex-1 flex flex-col items-center gap-1">
-                    <span class="text-xs font-medium text-gray-500 dark:text-gray-400">
+                    <span class="text-xs font-medium text-slate-500 dark:text-stone-400">
                         @if($day['total_minutes'] > 0)
                             {{ intdiv($day['total_minutes'], 60) }}h
                         @endif
@@ -28,10 +28,10 @@
                             <div class="w-full bg-stone-400 dark:bg-stone-500 transition-all duration-300"
                                  style="height: {{ $napHeight }}%"></div>
                         @else
-                            <div class="w-full h-1 rounded bg-gray-200 dark:bg-gray-800"></div>
+                            <div class="w-full h-1 rounded bg-stone-200 dark:bg-stone-800/55"></div>
                         @endif
                     </div>
-                    <span class="text-xs font-medium {{ $day['date']->isToday() ? 'text-slate-800 dark:text-slate-200 font-semibold' : 'text-gray-500 dark:text-gray-400' }}">
+                    <span class="text-xs font-medium {{ $day['date']->isToday() ? 'text-slate-800 dark:text-slate-200 font-semibold' : 'text-slate-500 dark:text-stone-400' }}">
                         {{ $day['day_name'] }}
                     </span>
                 </div>
@@ -42,16 +42,16 @@
         <div class="flex items-center gap-4">
             <div class="flex items-center gap-1.5">
                 <div class="w-3 h-3 rounded-sm bg-slate-600 dark:bg-slate-500"></div>
-                <span class="text-xs text-gray-500 dark:text-gray-400">{{ __('messages.sleep_type_night') }}</span>
+                <span class="text-xs text-slate-500 dark:text-stone-400">{{ __('messages.sleep_type_night') }}</span>
             </div>
             <div class="flex items-center gap-1.5">
                 <div class="w-3 h-3 rounded-sm bg-stone-400 dark:bg-stone-500"></div>
-                <span class="text-xs text-gray-500 dark:text-gray-400">{{ __('messages.sleep_type_nap') }}</span>
+                <span class="text-xs text-slate-500 dark:text-stone-400">{{ __('messages.sleep_type_nap') }}</span>
             </div>
         </div>
     @else
         <div class="flex items-center justify-center h-40">
-            <p class="text-sm text-gray-400 dark:text-gray-500">{{ __('messages.no_data') }}</p>
+            <p class="text-sm text-slate-400 dark:text-stone-500">{{ __('messages.no_data') }}</p>
         </div>
     @endif
 </div>

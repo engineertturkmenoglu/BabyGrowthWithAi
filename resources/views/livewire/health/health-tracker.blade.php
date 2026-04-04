@@ -1,7 +1,7 @@
 <div>
     @if(!$baby)
         <div class="text-center py-12">
-            <p class="text-gray-500 dark:text-gray-400">Lutfen once bir bebek ekleyin.</p>
+            <p class="text-slate-500 dark:text-stone-400">Lutfen once bir bebek ekleyin.</p>
             <a href="{{ route('babies.index') }}" class="mt-4 inline-flex items-center gap-2 px-4 py-2 bg-slate-700 text-white rounded-lg text-sm font-medium hover:bg-slate-800">Bebek Ekle</a>
         </div>
     @else
@@ -33,7 +33,7 @@
                 'illness' => ['Hastalik', 'amber'],
             ] as $tab => [$label, $color])
             <button wire:click="setTab('{{ $tab }}')"
-                class="px-4 py-2 text-sm font-medium rounded-lg transition-colors whitespace-nowrap {{ $activeTab === $tab ? 'bg-slate-200 dark:bg-slate-700 text-slate-900 dark:text-white' : 'text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800' }}">
+                class="px-4 py-2 text-sm font-medium rounded-lg transition-colors whitespace-nowrap {{ $activeTab === $tab ? 'bg-slate-200 dark:bg-slate-700 text-slate-900 dark:text-white' : 'text-slate-600 dark:text-stone-400 hover:bg-stone-100 dark:hover:bg-stone-700/70' }}">
                 {{ $label }}
             </button>
             @endforeach
@@ -41,21 +41,21 @@
 
         <!-- Vaccination Tab -->
         @if($activeTab === 'vaccinations')
-        <div class="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm">
-            <div class="px-5 py-4 border-b border-gray-200 dark:border-gray-800">
+        <div class="bg-white dark:bg-stone-800/75 rounded-2xl border border-stone-200/90 dark:border-stone-700/85 shadow-sm">
+            <div class="px-5 py-4 border-b border-stone-200/90 dark:border-stone-700/85">
                 <div class="flex items-center justify-between">
-                    <h3 class="text-base font-semibold text-gray-900 dark:text-white">Asi Takvimi (TC Saglik Bakanligi)</h3>
-                    <span class="text-xs text-gray-500 dark:text-gray-400">
+                    <h3 class="text-base font-semibold text-slate-900 dark:text-stone-50">Asi Takvimi (TC Saglik Bakanligi)</h3>
+                    <span class="text-xs text-slate-500 dark:text-stone-400">
                         {{ $vaccinations->where('done', true)->count() }}/{{ $vaccinations->count() }} tamamlandi
                     </span>
                 </div>
                 <!-- Progress bar -->
-                <div class="mt-2 w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
+                <div class="mt-2 w-full bg-stone-200 dark:bg-stone-700/80 rounded-full h-2">
                     @php $progress = $vaccinations->count() > 0 ? ($vaccinations->where('done', true)->count() / $vaccinations->count()) * 100 : 0; @endphp
                     <div class="h-full rounded-full bg-green-500 transition-all" style="width: {{ $progress }}%"></div>
                 </div>
             </div>
-            <div class="divide-y divide-gray-100 dark:divide-gray-800">
+            <div class="divide-y divide-gray-100 dark:divide-stone-700/70">
                 @foreach($vaccinations as $vaccine)
                 <div class="flex items-center gap-4 px-5 py-3.5 {{ $vaccine['done'] ? 'bg-green-50/50 dark:bg-green-950/20' : '' }}">
                     @if($vaccine['done'])
@@ -72,22 +72,22 @@
                     </button>
                     @endif
                     <div class="flex-1 min-w-0">
-                        <p class="text-sm font-medium {{ $vaccine['done'] ? 'text-green-700 dark:text-green-400 line-through' : 'text-gray-900 dark:text-white' }}">
+                        <p class="text-sm font-medium {{ $vaccine['done'] ? 'text-green-700 dark:text-green-400 line-through' : 'text-slate-900 dark:text-stone-50' }}">
                             {{ $vaccine['name'] }}
                         </p>
-                        <p class="text-xs text-gray-500 dark:text-gray-400">{{ $vaccine['description'] }}</p>
+                        <p class="text-xs text-slate-500 dark:text-stone-400">{{ $vaccine['description'] }}</p>
                     </div>
                     <div class="text-right shrink-0">
                         <span class="inline-flex px-2 py-0.5 rounded-full text-xs font-medium
                             {{ $vaccine['done'] ? 'bg-green-100 dark:bg-green-900 text-green-700 dark:text-green-300' : '' }}
                             {{ (!$vaccine['done'] && isset($vaccine['is_overdue']) && $vaccine['is_overdue']) ? 'bg-red-100 dark:bg-red-900 text-red-700 dark:text-red-300' : '' }}
                             {{ (!$vaccine['done'] && isset($vaccine['is_upcoming']) && $vaccine['is_upcoming']) ? 'bg-amber-100 dark:bg-amber-900 text-amber-700 dark:text-amber-300' : '' }}
-                            {{ (!$vaccine['done'] && !isset($vaccine['is_overdue']) && !isset($vaccine['is_upcoming'])) ? 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400' : '' }}
-                            {{ (!$vaccine['done'] && isset($vaccine['is_overdue']) && !$vaccine['is_overdue'] && isset($vaccine['is_upcoming']) && !$vaccine['is_upcoming']) ? 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400' : '' }}">
+                            {{ (!$vaccine['done'] && !isset($vaccine['is_overdue']) && !isset($vaccine['is_upcoming'])) ? 'bg-stone-100 dark:bg-stone-800/55 text-slate-600 dark:text-stone-400' : '' }}
+                            {{ (!$vaccine['done'] && isset($vaccine['is_overdue']) && !$vaccine['is_overdue'] && isset($vaccine['is_upcoming']) && !$vaccine['is_upcoming']) ? 'bg-stone-100 dark:bg-stone-800/55 text-slate-600 dark:text-stone-400' : '' }}">
                             {{ $vaccine['age_label'] }}
                         </span>
                         @if(isset($vaccine['due_date']))
-                        <p class="text-xs text-gray-400 dark:text-gray-500 mt-0.5">{{ $vaccine['due_date']->format('d.m.Y') }}</p>
+                        <p class="text-xs text-slate-400 dark:text-stone-500 mt-0.5">{{ $vaccine['due_date']->format('d.m.Y') }}</p>
                         @endif
                     </div>
                 </div>
@@ -107,33 +107,33 @@
 
         <!-- Add Record Form -->
         @if($showForm)
-        <div class="mb-6 p-5 bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm">
-            <h4 class="text-sm font-semibold text-gray-900 dark:text-white mb-4">
+        <div class="mb-6 p-5 bg-white dark:bg-stone-800/75 rounded-2xl border border-stone-200/90 dark:border-stone-700/85 shadow-sm">
+            <h4 class="text-sm font-semibold text-slate-900 dark:text-stone-50 mb-4">
                 Yeni {{ match($type) { 'doctor_visit' => 'Doktor Ziyareti', 'temperature' => 'Ates Kaydi', 'medication' => 'Ilac Kaydi', 'illness' => 'Hastalik Kaydi', default => 'Kayit' } }}
             </h4>
             <form wire:submit="saveRecord" class="space-y-4">
                 <div class="grid grid-cols-2 gap-4">
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Baslik</label>
-                        <input type="text" wire:model="title" class="w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-800 text-sm"
+                        <label class="block text-sm font-medium text-slate-700 dark:text-stone-300 mb-1">Baslik</label>
+                        <input type="text" wire:model="title" class="w-full rounded-lg border-stone-300/90 dark:border-stone-600 dark:bg-stone-800/55 text-sm"
                             placeholder="{{ match($type) { 'doctor_visit' => 'Doktor adi...', 'temperature' => 'Ates olcumu', 'medication' => 'Ilac adi...', 'illness' => 'Hastalik adi...', default => '' } }}">
                     </div>
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Tarih/Saat</label>
-                        <input type="datetime-local" wire:model="recordedAt" class="w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-800 text-sm">
+                        <label class="block text-sm font-medium text-slate-700 dark:text-stone-300 mb-1">Tarih/Saat</label>
+                        <input type="datetime-local" wire:model="recordedAt" class="w-full rounded-lg border-stone-300/90 dark:border-stone-600 dark:bg-stone-800/55 text-sm">
                     </div>
                     @if($type === 'temperature')
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Ates (°C)</label>
-                        <input type="number" wire:model="value" step="0.1" min="35" max="42" class="w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-800 text-sm" placeholder="37.5">
+                        <label class="block text-sm font-medium text-slate-700 dark:text-stone-300 mb-1">Ates (°C)</label>
+                        <input type="number" wire:model="value" step="0.1" min="35" max="42" class="w-full rounded-lg border-stone-300/90 dark:border-stone-600 dark:bg-stone-800/55 text-sm" placeholder="37.5">
                     </div>
                     @endif
                     @if($type === 'medication')
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Doz</label>
+                        <label class="block text-sm font-medium text-slate-700 dark:text-stone-300 mb-1">Doz</label>
                         <div class="flex gap-2">
-                            <input type="number" wire:model="value" step="0.1" class="w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-800 text-sm" placeholder="5">
-                            <select wire:model="unit" class="rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-800 text-sm">
+                            <input type="number" wire:model="value" step="0.1" class="w-full rounded-lg border-stone-300/90 dark:border-stone-600 dark:bg-stone-800/55 text-sm" placeholder="5">
+                            <select wire:model="unit" class="rounded-lg border-stone-300/90 dark:border-stone-600 dark:bg-stone-800/55 text-sm">
                                 <option value="ml">ml</option>
                                 <option value="mg">mg</option>
                                 <option value="damla">damla</option>
@@ -142,21 +142,21 @@
                     </div>
                     @endif
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Sonraki Randevu</label>
-                        <input type="date" wire:model="nextDate" class="w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-800 text-sm">
+                        <label class="block text-sm font-medium text-slate-700 dark:text-stone-300 mb-1">Sonraki Randevu</label>
+                        <input type="date" wire:model="nextDate" class="w-full rounded-lg border-stone-300/90 dark:border-stone-600 dark:bg-stone-800/55 text-sm">
                     </div>
                 </div>
                 <div>
-                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Aciklama</label>
-                    <textarea wire:model="description" rows="2" class="w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-800 text-sm" placeholder="Detaylar..."></textarea>
+                    <label class="block text-sm font-medium text-slate-700 dark:text-stone-300 mb-1">Aciklama</label>
+                    <textarea wire:model="description" rows="2" class="w-full rounded-lg border-stone-300/90 dark:border-stone-600 dark:bg-stone-800/55 text-sm" placeholder="Detaylar..."></textarea>
                 </div>
                 <div>
-                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Not</label>
-                    <textarea wire:model="notes" rows="2" class="w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-800 text-sm" placeholder="Ek notlar..."></textarea>
+                    <label class="block text-sm font-medium text-slate-700 dark:text-stone-300 mb-1">Not</label>
+                    <textarea wire:model="notes" rows="2" class="w-full rounded-lg border-stone-300/90 dark:border-stone-600 dark:bg-stone-800/55 text-sm" placeholder="Ek notlar..."></textarea>
                 </div>
                 <div class="flex gap-3">
                     <button type="submit" class="px-4 py-2 bg-slate-700 hover:bg-slate-800 text-white rounded-lg text-sm font-medium">Kaydet</button>
-                    <button type="button" wire:click="$set('showForm', false)" class="px-4 py-2 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-lg text-sm font-medium hover:bg-gray-200 dark:hover:bg-gray-700">Iptal</button>
+                    <button type="button" wire:click="$set('showForm', false)" class="px-4 py-2 bg-stone-100 dark:bg-stone-800/55 text-slate-700 dark:text-stone-300 rounded-lg text-sm font-medium hover:bg-stone-200 dark:hover:bg-stone-700">Iptal</button>
                 </div>
             </form>
         </div>
@@ -173,16 +173,16 @@
             };
         @endphp
 
-        <div class="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm">
-            <div class="px-5 py-4 border-b border-gray-200 dark:border-gray-800">
-                <h3 class="text-base font-semibold text-gray-900 dark:text-white">
+        <div class="bg-white dark:bg-stone-800/75 rounded-2xl border border-stone-200/90 dark:border-stone-700/85 shadow-sm">
+            <div class="px-5 py-4 border-b border-stone-200/90 dark:border-stone-700/85">
+                <h3 class="text-base font-semibold text-slate-900 dark:text-stone-50">
                     {{ match($activeTab) { 'doctor' => 'Doktor Ziyaretleri', 'temperature' => 'Ates Kayitlari', 'medication' => 'Ilac Kayitlari', 'illness' => 'Hastalik Kayitlari', default => '' } }}
                 </h3>
             </div>
             @if($currentRecords->isEmpty())
-                <div class="p-8 text-center text-gray-500 dark:text-gray-400 text-sm">Henuz kayit yok.</div>
+                <div class="p-8 text-center text-slate-500 dark:text-stone-400 text-sm">Henuz kayit yok.</div>
             @else
-                <div class="divide-y divide-gray-100 dark:divide-gray-800">
+                <div class="divide-y divide-gray-100 dark:divide-stone-700/70">
                     @foreach($currentRecords as $record)
                     <div class="flex items-center gap-4 px-5 py-3.5">
                         <div class="flex items-center justify-center w-10 h-10 rounded-xl shrink-0
@@ -197,11 +197,11 @@
                             @endif
                         </div>
                         <div class="flex-1 min-w-0">
-                            <p class="text-sm font-medium text-gray-900 dark:text-white">
+                            <p class="text-sm font-medium text-slate-900 dark:text-stone-50">
                                 {{ $record->title }}
                                 @if($record->value) <span class="text-{{ $record->getTypeColor() }}-600 dark:text-{{ $record->getTypeColor() }}-400">({{ $record->value }}{{ $record->unit }})</span> @endif
                             </p>
-                            <p class="text-xs text-gray-500 dark:text-gray-400">
+                            <p class="text-xs text-slate-500 dark:text-stone-400">
                                 {{ $record->recorded_at->format('d.m.Y H:i') }}
                                 @if($record->description) &middot; {{ Str::limit($record->description, 50) }} @endif
                             </p>
@@ -209,7 +209,7 @@
                             <p class="text-xs text-amber-600 dark:text-amber-400 mt-0.5">Sonraki: {{ $record->next_date->format('d.m.Y') }}</p>
                             @endif
                         </div>
-                        <button wire:click="deleteRecord({{ $record->id }})" wire:confirm="Bu kaydi silmek istediginize emin misiniz?" class="p-1.5 text-gray-400 hover:text-red-500 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+                        <button wire:click="deleteRecord({{ $record->id }})" wire:confirm="Bu kaydi silmek istediginize emin misiniz?" class="p-1.5 text-slate-400 dark:text-stone-500 hover:text-red-500 rounded-lg hover:bg-stone-100 dark:hover:bg-stone-700/70 transition-colors">
                             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0" /></svg>
                         </button>
                     </div>

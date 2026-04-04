@@ -14,8 +14,8 @@
         <!-- Scripts -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
-    <body class="font-sans text-gray-900 antialiased">
-        <div class="min-h-screen flex flex-col sm:justify-center items-center pt-6 sm:pt-0 bg-stone-50 dark:bg-gray-950">
+    <body class="font-sans text-slate-900 antialiased dark:bg-stone-900 dark:text-stone-100">
+        <div class="min-h-screen flex flex-col sm:justify-center items-center pt-6 sm:pt-0 bg-stone-50 dark:bg-stone-900">
             <div class="mb-6">
                 <a href="/" class="flex items-center gap-3">
                     <div class="flex items-center justify-center w-12 h-12 rounded-2xl bg-slate-700 text-white shadow-sm ring-1 ring-slate-900/10">
@@ -24,13 +24,13 @@
                         </svg>
                     </div>
                     <div>
-                        <h1 class="text-xl font-bold text-gray-900 dark:text-white">BabyGrowthWithAi</h1>
-                        <p class="text-xs text-gray-500 dark:text-gray-400">AI Child Development Coach</p>
+                        <h1 class="text-xl font-bold text-slate-900 dark:text-stone-50">BabyGrowthWithAi</h1>
+                        <p class="text-xs text-slate-500 dark:text-stone-400">AI Child Development Coach</p>
                     </div>
                 </a>
             </div>
 
-            <div class="w-full sm:max-w-md px-6 py-6 bg-white dark:bg-gray-900 shadow-sm overflow-hidden sm:rounded-2xl border border-slate-200/90 dark:border-gray-800">
+            <div class="w-full sm:max-w-md px-6 py-6 bg-white dark:bg-stone-800/80 shadow-sm overflow-hidden sm:rounded-2xl border border-slate-200/90 dark:border-stone-700/75">
                 {{ $slot }}
             </div>
         </div>

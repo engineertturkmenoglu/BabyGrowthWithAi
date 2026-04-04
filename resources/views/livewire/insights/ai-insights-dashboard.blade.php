@@ -1,40 +1,40 @@
 <div>
     @if(!$baby)
         <div class="text-center py-12">
-            <p class="text-gray-500 dark:text-gray-400">Lutfen once bir bebek ekleyin.</p>
+            <p class="text-slate-500 dark:text-stone-400">Lutfen once bir bebek ekleyin.</p>
         </div>
     @else
         <!-- Header Stats -->
         @if($analytics && $analytics['total_questions'] > 0)
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6">
-            <div class="p-4 bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800">
-                <p class="text-2xl font-bold text-gray-900 dark:text-white">{{ $analytics['total_questions'] }}</p>
-                <p class="text-xs text-gray-500 dark:text-gray-400">Toplam Soru</p>
+            <div class="p-4 bg-white dark:bg-stone-800/80 rounded-2xl border border-stone-200/90 dark:border-stone-700/75">
+                <p class="text-2xl font-bold text-slate-900 dark:text-stone-50">{{ $analytics['total_questions'] }}</p>
+                <p class="text-xs text-slate-500 dark:text-stone-400">Toplam Soru</p>
             </div>
-            <div class="p-4 bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800">
-                <p class="text-2xl font-bold text-gray-900 dark:text-white">{{ count($analytics['category_distribution']) }}</p>
-                <p class="text-xs text-gray-500 dark:text-gray-400">Farkli Konu</p>
+            <div class="p-4 bg-white dark:bg-stone-800/80 rounded-2xl border border-stone-200/90 dark:border-stone-700/75">
+                <p class="text-2xl font-bold text-slate-900 dark:text-stone-50">{{ count($analytics['category_distribution']) }}</p>
+                <p class="text-xs text-slate-500 dark:text-stone-400">Farkli Konu</p>
             </div>
-            <div class="p-4 bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800">
+            <div class="p-4 bg-white dark:bg-stone-800/80 rounded-2xl border border-stone-200/90 dark:border-stone-700/75">
                 @php
                     $highConcernCount = ($analytics['concern_distribution'][3] ?? 0) + ($analytics['concern_distribution'][4] ?? 0) + ($analytics['concern_distribution'][5] ?? 0);
                 @endphp
                 <p class="text-2xl font-bold {{ $highConcernCount > 0 ? 'text-slate-800 dark:text-slate-200' : 'text-slate-600 dark:text-slate-400' }}">{{ $highConcernCount }}</p>
-                <p class="text-xs text-gray-500 dark:text-gray-400">Endise Konusu</p>
+                <p class="text-xs text-slate-500 dark:text-stone-400">Endise Konusu</p>
             </div>
-            <div class="p-4 bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800">
+            <div class="p-4 bg-white dark:bg-stone-800/80 rounded-2xl border border-stone-200/90 dark:border-stone-700/75">
                 @php $topCategory = array_key_first($analytics['category_distribution']); @endphp
                 <p class="text-2xl font-bold text-slate-800 dark:text-slate-100">
                     {{ ['sleep' => 'Uyku', 'feeding' => 'Beslenme', 'health' => 'Saglik', 'development' => 'Gelisim', 'behavior' => 'Davranis', 'crying' => 'Aglama', 'growth' => 'Buyume', 'general' => 'Genel'][$topCategory] ?? '-' }}
                 </p>
-                <p class="text-xs text-gray-500 dark:text-gray-400">En Cok Sorulan</p>
+                <p class="text-xs text-slate-500 dark:text-stone-400">En Cok Sorulan</p>
             </div>
         </div>
 
         <!-- Category Distribution Chart (visual bars) -->
-        <div class="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm mb-6">
-            <div class="px-5 py-4 border-b border-gray-200 dark:border-gray-800">
-                <h3 class="text-sm font-semibold text-gray-900 dark:text-white">Konu Dagilimi</h3>
+        <div class="bg-white dark:bg-stone-800/80 rounded-2xl border border-stone-200/90 dark:border-stone-700/75 shadow-sm mb-6">
+            <div class="px-5 py-4 border-b border-stone-200/90 dark:border-stone-700/75">
+                <h3 class="text-sm font-semibold text-slate-900 dark:text-stone-50">Konu Dagilimi</h3>
             </div>
             <div class="p-5">
                 @php
@@ -59,9 +59,9 @@
                     <div class="flex items-center gap-3">
                         <div class="w-24 flex items-center gap-2">
                             <svg class="w-4 h-4 text-{{ $info['color'] }}-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="{{ $info['icon'] }}" /></svg>
-                            <span class="text-xs font-medium text-gray-700 dark:text-gray-300 whitespace-nowrap">{{ $info['label'] }}</span>
+                            <span class="text-xs font-medium text-slate-700 dark:text-stone-300 whitespace-nowrap">{{ $info['label'] }}</span>
                         </div>
-                        <div class="flex-1 h-6 bg-gray-100 dark:bg-gray-800 rounded-lg overflow-hidden">
+                        <div class="flex-1 h-6 bg-stone-100 dark:bg-stone-800/55 rounded-lg overflow-hidden">
                             <div class="h-full bg-{{ $info['color'] }}-500 rounded-lg flex items-center justify-end pr-2 transition-all" style="width: {{ $pct }}%">
                                 @if($pct > 15)
                                 <span class="text-[10px] font-bold text-white">{{ $count }}</span>
@@ -69,7 +69,7 @@
                             </div>
                         </div>
                         @if($pct <= 15)
-                        <span class="text-xs text-gray-500 dark:text-gray-400 w-6 text-right">{{ $count }}</span>
+                        <span class="text-xs text-slate-500 dark:text-stone-400 w-6 text-right">{{ $count }}</span>
                         @endif
                     </div>
                     @endforeach
@@ -79,9 +79,9 @@
 
         <!-- Popular Tags -->
         @if(!empty($analytics['top_tags']))
-        <div class="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm mb-6">
-            <div class="px-5 py-4 border-b border-gray-200 dark:border-gray-800">
-                <h3 class="text-sm font-semibold text-gray-900 dark:text-white">Anahtar Kelimeler & Etiketler</h3>
+        <div class="bg-white dark:bg-stone-800/80 rounded-2xl border border-stone-200/90 dark:border-stone-700/75 shadow-sm mb-6">
+            <div class="px-5 py-4 border-b border-stone-200/90 dark:border-stone-700/75">
+                <h3 class="text-sm font-semibold text-slate-900 dark:text-stone-50">Anahtar Kelimeler & Etiketler</h3>
             </div>
             <div class="p-5 flex flex-wrap gap-2">
                 @foreach($analytics['top_tags'] as $tag => $count)
@@ -97,16 +97,16 @@
         @endif
 
         <!-- Filter & List -->
-        <div class="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm">
-            <div class="px-5 py-4 border-b border-gray-200 dark:border-gray-800">
+        <div class="bg-white dark:bg-stone-800/80 rounded-2xl border border-stone-200/90 dark:border-stone-700/75 shadow-sm">
+            <div class="px-5 py-4 border-b border-stone-200/90 dark:border-stone-700/75">
                 <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-                    <h3 class="text-sm font-semibold text-gray-900 dark:text-white">Soru Gecmisi</h3>
+                    <h3 class="text-sm font-semibold text-slate-900 dark:text-stone-50">Soru Gecmisi</h3>
                     <div class="flex gap-2 flex-wrap">
                         <!-- Category filter -->
                         <div class="flex gap-1 overflow-x-auto">
                             @foreach(['all' => 'Tumu', 'sleep' => 'Uyku', 'feeding' => 'Beslenme', 'health' => 'Saglik', 'development' => 'Gelisim', 'behavior' => 'Davranis', 'growth' => 'Buyume'] as $cat => $label)
                             <button wire:click="setCategory('{{ $cat }}')"
-                                class="px-2.5 py-1 text-xs font-medium rounded-lg transition-colors whitespace-nowrap {{ $filterCategory === $cat ? 'bg-slate-200 dark:bg-slate-700 text-slate-900 dark:text-white' : 'text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800' }}">
+                                class="px-2.5 py-1 text-xs font-medium rounded-lg transition-colors whitespace-nowrap {{ $filterCategory === $cat ? 'bg-slate-200 dark:bg-slate-700 text-slate-900 dark:text-white' : 'text-slate-500 dark:text-stone-400 hover:bg-stone-100 dark:hover:bg-stone-700/55' }}">
                                 {{ $label }}
                             </button>
                             @endforeach
@@ -115,7 +115,7 @@
                         <div class="flex gap-1">
                             @foreach([7 => '7g', 14 => '14g', 30 => '30g', 90 => '90g'] as $d => $label)
                             <button wire:click="setDays({{ $d }})"
-                                class="px-2 py-1 text-xs font-medium rounded transition-colors {{ $filterDays === $d ? 'bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200' : 'text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800' }}">
+                                class="px-2 py-1 text-xs font-medium rounded transition-colors {{ $filterDays === $d ? 'bg-stone-200 dark:bg-stone-700 text-slate-800 dark:text-stone-100' : 'text-slate-500 dark:text-stone-400 hover:bg-stone-100 dark:hover:bg-stone-700/55' }}">
                                 {{ $label }}
                             </button>
                             @endforeach
@@ -123,7 +123,7 @@
                     </div>
                 </div>
             </div>
-            <div class="divide-y divide-gray-100 dark:divide-gray-800">
+            <div class="divide-y divide-stone-100 dark:divide-stone-700/70">
                 @forelse($insights as $insight)
                 @php
                     $catColor = 'slate';
@@ -140,7 +140,7 @@
                                 {{ $insight->getCategoryLabel() }}
                             </span>
                             @if($insight->subcategory)
-                            <span class="text-[10px] text-gray-400 dark:text-gray-500">{{ str_replace('_', ' ', $insight->subcategory) }}</span>
+                            <span class="text-[10px] text-slate-400 dark:text-stone-500">{{ str_replace('_', ' ', $insight->subcategory) }}</span>
                             @endif
                             @if($insight->concern_level >= 3)
                             <span class="inline-flex items-center gap-0.5 text-[10px] font-medium {{ $insight->concern_level >= 4 ? 'text-red-600 dark:text-red-400' : 'text-amber-600 dark:text-amber-400' }}">
@@ -149,16 +149,16 @@
                             </span>
                             @endif
                         </div>
-                        <span class="text-[10px] text-gray-400 dark:text-gray-500 whitespace-nowrap">{{ $insight->created_at->diffForHumans() }}</span>
+                        <span class="text-[10px] text-slate-400 dark:text-stone-500 whitespace-nowrap">{{ $insight->created_at->diffForHumans() }}</span>
                     </div>
-                    <p class="text-sm text-gray-900 dark:text-white mb-1">{{ $insight->question_summary }}</p>
+                    <p class="text-sm text-slate-900 dark:text-stone-50 mb-1">{{ $insight->question_summary }}</p>
                     @if($insight->ai_recommendation)
-                    <p class="text-xs text-gray-500 dark:text-gray-400 line-clamp-2">{{ \Str::limit($insight->ai_recommendation, 200) }}</p>
+                    <p class="text-xs text-slate-500 dark:text-stone-400 line-clamp-2">{{ \Str::limit($insight->ai_recommendation, 200) }}</p>
                     @endif
                     @if($insight->tags && count($insight->tags) > 1)
                     <div class="flex flex-wrap gap-1 mt-2">
                         @foreach(array_slice($insight->tags, 1, 5) as $tag)
-                        <span class="text-[10px] px-1.5 py-0.5 bg-gray-100 dark:bg-gray-800 text-gray-500 dark:text-gray-400 rounded">#{{ str_replace('_', ' ', $tag) }}</span>
+                        <span class="text-[10px] px-1.5 py-0.5 bg-stone-100 dark:bg-stone-800/55 text-slate-500 dark:text-stone-400 rounded">#{{ str_replace('_', ' ', $tag) }}</span>
                         @endforeach
                     </div>
                     @endif
@@ -166,14 +166,14 @@
                 @empty
                 <div class="text-center py-12">
                     <svg class="w-12 h-12 mx-auto text-gray-300 dark:text-gray-600 mb-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z" /></svg>
-                    <p class="text-gray-500 dark:text-gray-400 text-sm">Henuz AI Koca soru sorulmamis.</p>
-                    <p class="text-gray-400 dark:text-gray-500 text-xs mt-1">AI Koca sorular sordukca burada analiz verileri gorunecek.</p>
+                    <p class="text-slate-500 dark:text-stone-400 text-sm">Henuz AI Koca soru sorulmamis.</p>
+                    <p class="text-slate-400 dark:text-stone-500 text-xs mt-1">AI Koca sorular sordukca burada analiz verileri gorunecek.</p>
                 </div>
                 @endforelse
             </div>
 
             @if($insights instanceof \Illuminate\Pagination\LengthAwarePaginator && $insights->hasPages())
-            <div class="px-5 py-3 border-t border-gray-200 dark:border-gray-800">
+            <div class="px-5 py-3 border-t border-stone-200/90 dark:border-stone-700/75">
                 {{ $insights->links() }}
             </div>
             @endif

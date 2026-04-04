@@ -1,7 +1,7 @@
 <div>
     @if(!$baby)
         <div class="text-center py-12">
-            <p class="text-gray-500 dark:text-gray-400">Lutfen once bir bebek ekleyin.</p>
+            <p class="text-slate-500 dark:text-stone-400">Lutfen once bir bebek ekleyin.</p>
         </div>
     @else
         <!-- Weekly Summary Cards -->
@@ -16,13 +16,13 @@
             @endphp
             @foreach($summaryItems as $item)
             @php $data = $weeklySummary[$item['key']]; @endphp
-            <div class="p-5 bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm">
+            <div class="p-5 bg-white dark:bg-stone-800/80 rounded-2xl border border-stone-200/90 dark:border-stone-700/75 shadow-sm">
                 <div class="flex items-center justify-between mb-3">
                     <div class="flex items-center gap-2">
                         <div class="w-8 h-8 rounded-lg bg-{{ $item['color'] }}-100 dark:bg-{{ $item['color'] }}-900 flex items-center justify-center">
                             <svg class="w-4 h-4 text-{{ $item['color'] }}-600 dark:text-{{ $item['color'] }}-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="{{ $item['icon'] }}" /></svg>
                         </div>
-                        <span class="text-sm text-gray-500 dark:text-gray-400">{{ $item['label'] }}</span>
+                        <span class="text-sm text-slate-500 dark:text-stone-400">{{ $item['label'] }}</span>
                     </div>
                     @if($data['change'] != 0)
                     <span class="text-xs font-medium {{ $data['change'] > 0 ? 'text-green-600 dark:text-green-400' : 'text-red-600 dark:text-red-400' }}">
@@ -30,8 +30,8 @@
                     </span>
                     @endif
                 </div>
-                <p class="text-2xl font-bold text-gray-900 dark:text-white">{{ $data['this_week'] }} <span class="text-sm font-normal text-gray-400">{{ $item['unit'] }}</span></p>
-                <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Gecen hafta: {{ $data['last_week'] }} {{ $item['unit'] }}</p>
+                <p class="text-2xl font-bold text-slate-900 dark:text-stone-50">{{ $data['this_week'] }} <span class="text-sm font-normal text-slate-400 dark:text-stone-500">{{ $item['unit'] }}</span></p>
+                <p class="text-xs text-slate-500 dark:text-stone-400 mt-1">Gecen hafta: {{ $data['last_week'] }} {{ $item['unit'] }}</p>
             </div>
             @endforeach
         </div>
@@ -44,19 +44,19 @@
             <div class="grid grid-cols-3 gap-4">
                 @if(isset($growthSummary['weight']))
                 <div>
-                    <p class="text-lg font-bold text-gray-900 dark:text-white">{{ $growthSummary['weight']['value'] }} kg</p>
+                    <p class="text-lg font-bold text-slate-900 dark:text-stone-50">{{ $growthSummary['weight']['value'] }} kg</p>
                     <p class="text-xs text-slate-600 dark:text-slate-400">{{ $growthSummary['weight']['percentile'] }}</p>
                 </div>
                 @endif
                 @if(isset($growthSummary['height']))
                 <div>
-                    <p class="text-lg font-bold text-gray-900 dark:text-white">{{ $growthSummary['height']['value'] }} cm</p>
+                    <p class="text-lg font-bold text-slate-900 dark:text-stone-50">{{ $growthSummary['height']['value'] }} cm</p>
                     <p class="text-xs text-slate-600 dark:text-slate-400">{{ $growthSummary['height']['percentile'] }}</p>
                 </div>
                 @endif
                 @if(isset($growthSummary['head']))
                 <div>
-                    <p class="text-lg font-bold text-gray-900 dark:text-white">{{ $growthSummary['head']['value'] }} cm</p>
+                    <p class="text-lg font-bold text-slate-900 dark:text-stone-50">{{ $growthSummary['head']['value'] }} cm</p>
                     <p class="text-xs text-slate-600 dark:text-slate-400">{{ $growthSummary['head']['percentile'] }}</p>
                 </div>
                 @endif
@@ -65,13 +65,13 @@
         @endif
 
         <!-- Chart Section -->
-        <div class="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm mb-6">
-            <div class="px-5 py-4 border-b border-gray-200 dark:border-gray-800">
+        <div class="bg-white dark:bg-stone-800/80 rounded-2xl border border-stone-200/90 dark:border-stone-700/75 shadow-sm mb-6">
+            <div class="px-5 py-4 border-b border-stone-200/90 dark:border-stone-700/75">
                 <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                     <div class="flex gap-2 overflow-x-auto">
                         @foreach(['sleep' => 'Uyku', 'feeding' => 'Beslenme', 'diaper' => 'Bez', 'temperature' => 'Ates'] as $chart => $label)
                         <button wire:click="setChart('{{ $chart }}')"
-                            class="px-3 py-1.5 text-xs font-medium rounded-lg transition-colors whitespace-nowrap {{ $activeChart === $chart ? 'bg-slate-200 dark:bg-slate-700 text-slate-900 dark:text-white' : 'text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800' }}">
+                            class="px-3 py-1.5 text-xs font-medium rounded-lg transition-colors whitespace-nowrap {{ $activeChart === $chart ? 'bg-slate-200 dark:bg-slate-700 text-slate-900 dark:text-white' : 'text-slate-500 dark:text-stone-400 hover:bg-stone-100 dark:hover:bg-stone-700/55' }}">
                             {{ $label }}
                         </button>
                         @endforeach
@@ -80,7 +80,7 @@
                     <div class="flex gap-1">
                         @foreach([7 => '7g', 14 => '14g', 30 => '30g'] as $d => $label)
                         <button wire:click="setDays({{ $d }})"
-                            class="px-2.5 py-1 text-xs font-medium rounded transition-colors {{ $days === $d ? 'bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200' : 'text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800' }}">
+                            class="px-2.5 py-1 text-xs font-medium rounded transition-colors {{ $days === $d ? 'bg-stone-200 dark:bg-stone-700 text-slate-800 dark:text-stone-100' : 'text-slate-500 dark:text-stone-400 hover:bg-stone-100 dark:hover:bg-stone-700/55' }}">
                             {{ $label }}
                         </button>
                         @endforeach
@@ -99,14 +99,14 @@
                 <!-- Legend -->
                 <div class="mt-3 flex flex-wrap gap-4">
                     @foreach($chartData['datasets'] as $ds)
-                    <span class="flex items-center gap-1.5 text-xs text-gray-500 dark:text-gray-400">
+                    <span class="flex items-center gap-1.5 text-xs text-slate-500 dark:text-stone-400">
                         <span class="w-3 h-3 rounded-full" style="background: {{ $ds['color'] }}"></span>
                         {{ $ds['label'] }}
                     </span>
                     @endforeach
                 </div>
                 @else
-                <div class="text-center py-12 text-gray-500 dark:text-gray-400 text-sm">
+                <div class="text-center py-12 text-slate-500 dark:text-stone-400 text-sm">
                     Bu donem icin veri yok.
                 </div>
                 @endif
@@ -115,22 +115,22 @@
 
         <!-- AI Insights Section -->
         @if($aiAnalytics && $aiAnalytics['total_questions'] > 0)
-        <div class="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm mb-6">
-            <div class="px-5 py-4 border-b border-gray-200 dark:border-gray-800">
+        <div class="bg-white dark:bg-stone-800/80 rounded-2xl border border-stone-200/90 dark:border-stone-700/75 shadow-sm mb-6">
+            <div class="px-5 py-4 border-b border-stone-200/90 dark:border-stone-700/75">
                 <div class="flex items-center gap-3">
                     <div class="w-9 h-9 rounded-xl bg-slate-700 flex items-center justify-center shadow-sm">
                         <svg class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.455 2.456L21.75 6l-1.036.259a3.375 3.375 0 00-2.455 2.456zM16.894 20.567L16.5 21.75l-.394-1.183a2.25 2.25 0 00-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 001.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 001.423 1.423l1.183.394-1.183.394a2.25 2.25 0 00-1.423 1.423z" /></svg>
                     </div>
                     <div>
-                        <h3 class="text-base font-semibold text-gray-900 dark:text-white">AI Koc Analizi</h3>
-                        <p class="text-xs text-gray-500 dark:text-gray-400">Son {{ $days }} gunde {{ $aiAnalytics['total_questions'] }} soru soruldu</p>
+                        <h3 class="text-base font-semibold text-slate-900 dark:text-stone-50">AI Koc Analizi</h3>
+                        <p class="text-xs text-slate-500 dark:text-stone-400">Son {{ $days }} gunde {{ $aiAnalytics['total_questions'] }} soru soruldu</p>
                     </div>
                 </div>
             </div>
             <div class="p-5">
                 <!-- Category Distribution -->
                 <div class="mb-6">
-                    <h4 class="text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">En Cok Sorulan Konular</h4>
+                    <h4 class="text-sm font-medium text-slate-700 dark:text-stone-300 mb-3">En Cok Sorulan Konular</h4>
                     <div class="space-y-2">
                         @php
                             $categoryColors = [
@@ -157,8 +157,8 @@
                         @endphp
                         <div>
                             <div class="flex items-center justify-between mb-1">
-                                <span class="text-xs font-medium text-gray-600 dark:text-gray-400">{{ $categoryLabels[$cat] ?? $cat }}</span>
-                                <span class="text-xs text-gray-500 dark:text-gray-400">{{ $count }} soru</span>
+                                <span class="text-xs font-medium text-slate-600 dark:text-stone-400">{{ $categoryLabels[$cat] ?? $cat }}</span>
+                                <span class="text-xs text-slate-500 dark:text-stone-400">{{ $count }} soru</span>
                             </div>
                             <div class="w-full h-2 rounded-full {{ $color['light'] }}">
                                 <div class="{{ $color['bg'] }} h-2 rounded-full transition-all" style="width: {{ $percentage }}%"></div>
@@ -171,12 +171,12 @@
                 <!-- Popular Tags -->
                 @if(!empty($aiAnalytics['top_tags']))
                 <div class="mb-6">
-                    <h4 class="text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">Sik Gecen Konular</h4>
+                    <h4 class="text-sm font-medium text-slate-700 dark:text-stone-300 mb-3">Sik Gecen Konular</h4>
                     <div class="flex flex-wrap gap-2">
                         @foreach($aiAnalytics['top_tags'] as $tag => $count)
-                        <span class="inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-full text-xs">
+                        <span class="inline-flex items-center gap-1 px-2.5 py-1 bg-stone-100 dark:bg-stone-800/55 text-slate-700 dark:text-stone-300 rounded-full text-xs">
                             #{{ str_replace('_', ' ', $tag) }}
-                            <span class="text-gray-400 dark:text-gray-500 text-[10px]">{{ $count }}</span>
+                            <span class="text-slate-400 dark:text-stone-500 text-[10px]">{{ $count }}</span>
                         </span>
                         @endforeach
                     </div>
@@ -190,7 +190,7 @@
                 @endphp
                 @if(!empty($aiAnalytics['concern_distribution']))
                 <div class="mb-6">
-                    <h4 class="text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">Endise Dagilimi</h4>
+                    <h4 class="text-sm font-medium text-slate-700 dark:text-stone-300 mb-3">Endise Dagilimi</h4>
                     <div class="flex gap-2 flex-wrap">
                         @foreach($aiAnalytics['concern_distribution'] as $level => $count)
                         @php $cColor = $concernColors[$level] ?? 'gray'; @endphp
@@ -233,7 +233,7 @@
 
         <!-- Print Button -->
         <div class="flex justify-end">
-            <button onclick="window.print()" class="inline-flex items-center gap-2 px-4 py-2 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-lg text-sm font-medium hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">
+            <button onclick="window.print()" class="inline-flex items-center gap-2 px-4 py-2 bg-stone-100 dark:bg-stone-800/55 text-slate-700 dark:text-stone-300 rounded-lg text-sm font-medium hover:bg-stone-200 dark:hover:bg-stone-700 transition-colors">
                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M6.72 13.829c-.24.03-.48.062-.72.096m.72-.096a42.415 42.415 0 0110.56 0m-10.56 0L6.34 18m10.94-4.171c.24.03.48.062.72.096m-.72-.096L17.66 18m0 0l.229 2.523a1.125 1.125 0 01-1.12 1.227H7.231c-.662 0-1.18-.568-1.12-1.227L6.34 18m11.318 0h1.091A2.25 2.25 0 0021 15.75V9.456c0-1.081-.768-2.015-1.837-2.175a48.055 48.055 0 00-1.913-.247M6.34 18H5.25A2.25 2.25 0 013 15.75V9.456c0-1.081.768-2.015 1.837-2.175a48.041 48.041 0 011.913-.247m10.5 0a48.536 48.536 0 00-10.5 0m10.5 0V3.375c0-.621-.504-1.125-1.125-1.125h-8.25c-.621 0-1.125.504-1.125 1.125v3.659M18 10.5h.008v.008H18V10.5zm-3 0h.008v.008H15V10.5z" /></svg>
                 Yazdir / PDF
             </button>

@@ -71,29 +71,29 @@
         <div class="space-y-4">
             <!-- Free Sounds -->
             <div>
-                <h3 class="text-sm font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-3">{{ __('messages.free_sounds') }}</h3>
+                <h3 class="text-sm font-semibold text-slate-500 dark:text-stone-400 uppercase tracking-wider mb-3">{{ __('messages.free_sounds') }}</h3>
                 <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                     @foreach($tracks->where('is_premium', false) as $track)
-                        <div class="relative p-4 bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm hover:shadow-md transition-all cursor-pointer group {{ $currentTrackId === $track->id ? 'ring-2 ring-slate-500 border-slate-300 dark:border-slate-600' : '' }}"
+                        <div class="relative p-4 bg-white dark:bg-stone-800/80 rounded-2xl border border-stone-200/90 dark:border-stone-700/75 shadow-sm hover:shadow-md transition-all cursor-pointer group {{ $currentTrackId === $track->id ? 'ring-2 ring-slate-500 border-slate-300 dark:border-slate-600' : '' }}"
                              wire:click="play({{ $track->id }})">
                             <div class="flex items-center gap-3">
-                                <div class="flex items-center justify-center w-12 h-12 rounded-xl bg-gray-100 dark:bg-gray-800 group-hover:bg-slate-200 dark:group-hover:bg-slate-700 transition-colors {{ $currentTrackId === $track->id ? '!bg-slate-200 dark:!bg-slate-700' : '' }}">
+                                <div class="flex items-center justify-center w-12 h-12 rounded-xl bg-stone-100 dark:bg-stone-800/55 group-hover:bg-slate-200 dark:group-hover:bg-slate-700 transition-colors {{ $currentTrackId === $track->id ? '!bg-slate-200 dark:!bg-slate-700' : '' }}">
                                     @switch($track->icon)
                                         @case('cloud-rain')
-                                            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-gray-500 dark:text-gray-400 group-hover:text-slate-700 dark:group-hover:text-slate-200 {{ $currentTrackId === $track->id ? '!text-slate-800 dark:!text-slate-100' : '' }}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15a4.5 4.5 0 004.5 4.5H18a3.75 3.75 0 001.332-7.257 3 3 0 00-3.758-3.848 5.25 5.25 0 00-10.233 2.33A4.502 4.502 0 002.25 15z" /></svg>
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-slate-500 dark:text-stone-400 group-hover:text-slate-700 dark:group-hover:text-slate-200 {{ $currentTrackId === $track->id ? '!text-slate-800 dark:!text-slate-100' : '' }}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15a4.5 4.5 0 004.5 4.5H18a3.75 3.75 0 001.332-7.257 3 3 0 00-3.758-3.848 5.25 5.25 0 00-10.233 2.33A4.502 4.502 0 002.25 15z" /></svg>
                                             @break
                                         @case('wind')
-                                            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-gray-500 dark:text-gray-400 group-hover:text-slate-700 dark:group-hover:text-slate-200 {{ $currentTrackId === $track->id ? '!text-slate-800 dark:!text-slate-100' : '' }}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25H12" /></svg>
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-slate-500 dark:text-stone-400 group-hover:text-slate-700 dark:group-hover:text-slate-200 {{ $currentTrackId === $track->id ? '!text-slate-800 dark:!text-slate-100' : '' }}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25H12" /></svg>
                                             @break
                                         @case('heart-pulse')
-                                            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-gray-500 dark:text-gray-400 group-hover:text-slate-700 dark:group-hover:text-slate-200 {{ $currentTrackId === $track->id ? '!text-slate-800 dark:!text-slate-100' : '' }}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" /></svg>
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-slate-500 dark:text-stone-400 group-hover:text-slate-700 dark:group-hover:text-slate-200 {{ $currentTrackId === $track->id ? '!text-slate-800 dark:!text-slate-100' : '' }}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" /></svg>
                                             @break
                                         @default
-                                            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-gray-500 dark:text-gray-400 group-hover:text-slate-700 dark:group-hover:text-slate-200 {{ $currentTrackId === $track->id ? '!text-slate-800 dark:!text-slate-100' : '' }}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.636a9 9 0 010 12.728M16.463 8.288a5.25 5.25 0 010 7.424M6.75 8.25l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z" /></svg>
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-slate-500 dark:text-stone-400 group-hover:text-slate-700 dark:group-hover:text-slate-200 {{ $currentTrackId === $track->id ? '!text-slate-800 dark:!text-slate-100' : '' }}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.636a9 9 0 010 12.728M16.463 8.288a5.25 5.25 0 010 7.424M6.75 8.25l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z" /></svg>
                                     @endswitch
                                 </div>
                                 <div class="flex-1">
-                                    <p class="text-sm font-semibold text-gray-900 dark:text-white">{{ $track->name }}</p>
+                                    <p class="text-sm font-semibold text-slate-900 dark:text-stone-50">{{ $track->name }}</p>
                                     @if($currentTrackId === $track->id && $isPlaying)
                                         <div class="flex items-center gap-0.5 mt-1">
                                             <div class="w-1 h-3 bg-slate-600 rounded-full animate-pulse"></div>
@@ -112,23 +112,23 @@
             <!-- Premium Sounds -->
             @if($tracks->where('is_premium', true)->count() > 0)
             <div>
-                <h3 class="text-sm font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-3 flex items-center gap-2">
+                <h3 class="text-sm font-semibold text-slate-500 dark:text-stone-400 uppercase tracking-wider mb-3 flex items-center gap-2">
                     {{ __('messages.premium_sounds') }}
                     <span class="px-2 py-0.5 text-xs font-semibold bg-slate-700 text-white rounded-full border border-slate-600">PRO</span>
                 </h3>
                 <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                     @foreach($tracks->where('is_premium', true) as $track)
-                        <div class="relative p-4 bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm hover:shadow-md transition-all cursor-pointer group opacity-75 hover:opacity-100 {{ $currentTrackId === $track->id ? 'ring-2 ring-slate-500' : '' }}"
+                        <div class="relative p-4 bg-white dark:bg-stone-800/80 rounded-2xl border border-stone-200/90 dark:border-stone-700/75 shadow-sm hover:shadow-md transition-all cursor-pointer group opacity-75 hover:opacity-100 {{ $currentTrackId === $track->id ? 'ring-2 ring-slate-500' : '' }}"
                              wire:click="play({{ $track->id }})">
                             <div class="absolute top-3 right-3">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-slate-500 dark:text-slate-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12 1l3.22 6.636 7.28 1.056-5.25 5.18 1.24 7.328L12 17.77l-6.49 3.43 1.24-7.328-5.25-5.18 7.28-1.056z"/></svg>
                             </div>
                             <div class="flex items-center gap-3">
-                                <div class="flex items-center justify-center w-12 h-12 rounded-xl bg-gray-100 dark:bg-gray-800">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 9l10.5-3m0 6.553v3.75a2.25 2.25 0 01-1.632 2.163l-1.32.377a1.803 1.803 0 11-.99-3.467l2.31-.66a2.25 2.25 0 001.632-2.163zm0 0V2.25L9 5.25v10.303m0 0v3.75a2.25 2.25 0 01-1.632 2.163l-1.32.377a1.803 1.803 0 01-.99-3.467l2.31-.66A2.25 2.25 0 009 15.553z" /></svg>
+                                <div class="flex items-center justify-center w-12 h-12 rounded-xl bg-stone-100 dark:bg-stone-800/55">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-slate-400 dark:text-stone-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 9l10.5-3m0 6.553v3.75a2.25 2.25 0 01-1.632 2.163l-1.32.377a1.803 1.803 0 11-.99-3.467l2.31-.66a2.25 2.25 0 001.632-2.163zm0 0V2.25L9 5.25v10.303m0 0v3.75a2.25 2.25 0 01-1.632 2.163l-1.32.377a1.803 1.803 0 01-.99-3.467l2.31-.66A2.25 2.25 0 009 15.553z" /></svg>
                                 </div>
                                 <div>
-                                    <p class="text-sm font-semibold text-gray-900 dark:text-white">{{ $track->name }}</p>
+                                    <p class="text-sm font-semibold text-slate-900 dark:text-stone-50">{{ $track->name }}</p>
                                 </div>
                             </div>
                         </div>

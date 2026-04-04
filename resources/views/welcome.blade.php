@@ -9,10 +9,10 @@
     <link href="https://fonts.bunny.net/css?family=inter:300,400,500,600,700,800&display=swap" rel="stylesheet" />
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="font-sans antialiased bg-stone-50 dark:bg-gray-950" x-data="{ dark: localStorage.getItem('darkMode') === 'true' }" :class="dark ? 'dark' : ''">
+<body class="font-sans antialiased bg-stone-50 dark:bg-stone-900" x-data="{ dark: localStorage.getItem('darkMode') === 'true' }" :class="dark ? 'dark' : ''">
 
     <!-- Navigation -->
-    <nav class="fixed top-0 left-0 right-0 z-50 bg-white/80 dark:bg-gray-950/80 backdrop-blur-sm border-b border-gray-200 dark:border-gray-800">
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-white/80 dark:bg-stone-900/80 backdrop-blur-sm border-b border-stone-200/90 dark:border-stone-700/75">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-16">
                 <div class="flex items-center gap-3">
@@ -21,7 +21,7 @@
                             <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
                         </svg>
                     </div>
-                    <span class="text-lg font-bold text-gray-900 dark:text-white">BabyGrowthWithAi</span>
+                    <span class="text-lg font-bold text-slate-900 dark:text-stone-50">BabyGrowthWithAi</span>
                 </div>
                 <div class="flex items-center gap-3">
                     @auth
@@ -29,7 +29,7 @@
                             {{ __('messages.dashboard') }}
                         </a>
                     @else
-                        <a href="{{ route('login') }}" class="px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors">
+                        <a href="{{ route('login') }}" class="px-4 py-2 text-sm font-medium text-slate-700 dark:text-stone-300 hover:text-slate-900 dark:hover:text-stone-50 transition-colors">
                             {{ __('messages.login') }}
                         </a>
                         <a href="{{ route('register') }}" class="px-4 py-2 text-sm font-medium text-white bg-slate-700 hover:bg-slate-800 rounded-xl transition-colors shadow-sm">
@@ -43,7 +43,7 @@
 
     <!-- Hero Section -->
     <section class="relative pt-32 pb-20 overflow-hidden">
-        <div class="absolute inset-0 bg-stone-50 dark:bg-gray-950"></div>
+        <div class="absolute inset-0 bg-stone-50 dark:bg-stone-900"></div>
         <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-4xl mx-auto">
                 <div class="inline-flex items-center gap-2 px-4 py-1.5 mb-6 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-sm font-medium border border-slate-200/80 dark:border-slate-600">
@@ -52,13 +52,13 @@
                     </svg>
                     AI-Powered Child Development Coaching
                 </div>
-                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-gray-900 dark:text-white leading-tight">
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 dark:text-stone-50 leading-tight">
                     {{ app()->getLocale() === 'tr' ? 'Bebeğinizin Çocuk Gelişim Koçu' : 'Your Baby\'s' }} <br>
                     <span class="text-slate-800 dark:text-slate-100">
                         {{ app()->getLocale() === 'tr' ? 'Yapay Zeka ile' : 'AI Child Development Coach' }}
                     </span>
                 </h1>
-                <p class="mt-6 text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
+                <p class="mt-6 text-lg text-slate-600 dark:text-stone-400 max-w-2xl mx-auto">
                     {{ app()->getLocale() === 'tr'
                         ? 'Bebeğinizin uyku, beslenme ve gelişimi için kişiselleştirilmiş çocuk gelişim koçunuz. Akıllı öneriler ve 7/24 AI desteği.'
                         : 'Your personalized child development coach for sleep, feeding, and milestones. Smart recommendations and 24/7 AI support.' }}
@@ -67,7 +67,7 @@
                     <a href="{{ route('register') }}" class="px-8 py-4 text-base font-semibold text-white bg-slate-700 hover:bg-slate-800 rounded-2xl transition-colors shadow-lg shadow-slate-900/10">
                         {{ app()->getLocale() === 'tr' ? 'Ücretsiz Başla' : 'Start Free' }}
                     </a>
-                    <a href="#features" class="px-8 py-4 text-base font-semibold text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 rounded-2xl transition-colors">
+                    <a href="#features" class="px-8 py-4 text-base font-semibold text-slate-700 dark:text-stone-300 bg-stone-100 dark:bg-stone-800/55 hover:bg-stone-200 dark:hover:bg-stone-700 rounded-2xl transition-colors">
                         {{ app()->getLocale() === 'tr' ? 'Daha Fazla' : 'Learn More' }}
                     </a>
                 </div>
@@ -79,20 +79,20 @@
     <section id="features" class="py-20">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-16">
-                <h2 class="text-3xl font-bold text-gray-900 dark:text-white">
+                <h2 class="text-3xl font-bold text-slate-900 dark:text-stone-50">
                     {{ app()->getLocale() === 'tr' ? 'Neler Sunuyoruz?' : 'What We Offer' }}
                 </h2>
             </div>
             <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
                 <!-- AI Coach -->
-                <div class="p-6 bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm hover:shadow-md transition-shadow">
+                <div class="p-6 bg-white dark:bg-stone-800/80 rounded-2xl border border-stone-200/90 dark:border-stone-700/75 shadow-sm hover:shadow-md transition-shadow">
                     <div class="flex items-center justify-center w-12 h-12 mb-4 rounded-2xl bg-slate-100 dark:bg-slate-800 ring-1 ring-slate-200/80 dark:ring-slate-700">
                         <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-slate-600 dark:text-slate-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 01-2.555-.337A5.972 5.972 0 015.41 20.97a5.969 5.969 0 01-.474-.065 4.48 4.48 0 00.978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25z" />
                         </svg>
                     </div>
-                    <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-2">{{ __('messages.ai_coach') }}</h3>
-                    <p class="text-sm text-gray-600 dark:text-gray-400">
+                    <h3 class="text-lg font-semibold text-slate-900 dark:text-stone-50 mb-2">{{ __('messages.ai_coach') }}</h3>
+                    <p class="text-sm text-slate-600 dark:text-stone-400">
                         {{ app()->getLocale() === 'tr'
                             ? '7/24 anlık uyku tavsiyeleri. Bebeğinize özel, senaryoya göre AI destekli cevaplar.'
                             : '24/7 instant sleep advice. AI-powered answers tailored to your baby and situation.' }}
@@ -100,14 +100,14 @@
                 </div>
 
                 <!-- Sleep Tracking -->
-                <div class="p-6 bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm hover:shadow-md transition-shadow">
+                <div class="p-6 bg-white dark:bg-stone-800/80 rounded-2xl border border-stone-200/90 dark:border-stone-700/75 shadow-sm hover:shadow-md transition-shadow">
                     <div class="flex items-center justify-center w-12 h-12 mb-4 rounded-2xl bg-slate-100 dark:bg-slate-800 ring-1 ring-slate-200/80 dark:ring-slate-700">
                         <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-slate-600 dark:text-slate-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
                         </svg>
                     </div>
-                    <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-2">{{ __('messages.sleep_records') }}</h3>
-                    <p class="text-sm text-gray-600 dark:text-gray-400">
+                    <h3 class="text-lg font-semibold text-slate-900 dark:text-stone-50 mb-2">{{ __('messages.sleep_records') }}</h3>
+                    <p class="text-sm text-slate-600 dark:text-stone-400">
                         {{ app()->getLocale() === 'tr'
                             ? 'Uyku kayıtları, grafikler, günlük/haftalık özet ve trendler. Bir bakışta her şey.'
                             : 'Sleep logs, charts, daily/weekly summaries and trends. Everything at a glance.' }}
@@ -115,14 +115,14 @@
                 </div>
 
                 <!-- Wake Windows -->
-                <div class="p-6 bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm hover:shadow-md transition-shadow">
+                <div class="p-6 bg-white dark:bg-stone-800/80 rounded-2xl border border-stone-200/90 dark:border-stone-700/75 shadow-sm hover:shadow-md transition-shadow">
                     <div class="flex items-center justify-center w-12 h-12 mb-4 rounded-2xl bg-slate-100 dark:bg-slate-800 ring-1 ring-slate-200/80 dark:ring-slate-700">
                         <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-slate-600 dark:text-slate-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
                         </svg>
                     </div>
-                    <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-2">{{ __('messages.sweet_spot') }}</h3>
-                    <p class="text-sm text-gray-600 dark:text-gray-400">
+                    <h3 class="text-lg font-semibold text-slate-900 dark:text-stone-50 mb-2">{{ __('messages.sweet_spot') }}</h3>
+                    <p class="text-sm text-slate-600 dark:text-stone-400">
                         {{ app()->getLocale() === 'tr'
                             ? 'Yaşa göre uyanıklık pencereleri ve ideal uyutma zamanı tahmini. Aşırı yorgun olmasını önleyin.'
                             : 'Age-based wake windows and sweet spot predictions. Prevent overtiredness.' }}
@@ -130,14 +130,14 @@
                 </div>
 
                 <!-- White Noise -->
-                <div class="p-6 bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm hover:shadow-md transition-shadow">
+                <div class="p-6 bg-white dark:bg-stone-800/80 rounded-2xl border border-stone-200/90 dark:border-stone-700/75 shadow-sm hover:shadow-md transition-shadow">
                     <div class="flex items-center justify-center w-12 h-12 mb-4 rounded-2xl bg-slate-100 dark:bg-slate-800 ring-1 ring-slate-200/80 dark:ring-slate-700">
                         <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-slate-600 dark:text-slate-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.636a9 9 0 010 12.728M16.463 8.288a5.25 5.25 0 010 7.424M6.75 8.25l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z" />
                         </svg>
                     </div>
-                    <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-2">{{ __('messages.white_noise') }}</h3>
-                    <p class="text-sm text-gray-600 dark:text-gray-400">
+                    <h3 class="text-lg font-semibold text-slate-900 dark:text-stone-50 mb-2">{{ __('messages.white_noise') }}</h3>
+                    <p class="text-sm text-slate-600 dark:text-stone-400">
                         {{ app()->getLocale() === 'tr'
                             ? 'Yağmur, fan, okyanus, kalp atışı... Arka planda çalan rahatlatıcı sesler.'
                             : 'Rain, fan, ocean, heartbeat... Soothing sounds that play in the background.' }}
@@ -145,14 +145,14 @@
                 </div>
 
                 <!-- Multi-baby -->
-                <div class="p-6 bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm hover:shadow-md transition-shadow">
+                <div class="p-6 bg-white dark:bg-stone-800/80 rounded-2xl border border-stone-200/90 dark:border-stone-700/75 shadow-sm hover:shadow-md transition-shadow">
                     <div class="flex items-center justify-center w-12 h-12 mb-4 rounded-2xl bg-slate-100 dark:bg-slate-800 ring-1 ring-slate-200/80 dark:ring-slate-700">
                         <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-slate-600 dark:text-slate-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M15.182 15.182a4.5 4.5 0 01-6.364 0M21 12a9 9 0 11-18 0 9 9 0 0118 0zM9.75 9.75c0 .414-.168.75-.375.75S9 10.164 9 9.75 9.168 9 9.375 9s.375.336.375.75zm-.375 0h.008v.015h-.008V9.75zm5.625 0c0 .414-.168.75-.375.75s-.375-.336-.375-.75.168-.75.375-.75.375.336.375.75zm-.375 0h.008v.015h-.008V9.75z" />
                         </svg>
                     </div>
-                    <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-2">{{ __('messages.babies') }}</h3>
-                    <p class="text-sm text-gray-600 dark:text-gray-400">
+                    <h3 class="text-lg font-semibold text-slate-900 dark:text-stone-50 mb-2">{{ __('messages.babies') }}</h3>
+                    <p class="text-sm text-slate-600 dark:text-stone-400">
                         {{ app()->getLocale() === 'tr'
                             ? 'Birden fazla bebek profili. İkiz veya kardeşleri ayrı ayrı takip edin.'
                             : 'Multiple baby profiles. Track twins or siblings separately.' }}
@@ -160,14 +160,14 @@
                 </div>
 
                 <!-- Multi-language -->
-                <div class="p-6 bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm hover:shadow-md transition-shadow">
+                <div class="p-6 bg-white dark:bg-stone-800/80 rounded-2xl border border-stone-200/90 dark:border-stone-700/75 shadow-sm hover:shadow-md transition-shadow">
                     <div class="flex items-center justify-center w-12 h-12 mb-4 rounded-2xl bg-slate-100 dark:bg-slate-800 ring-1 ring-slate-200/80 dark:ring-slate-700">
                         <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-slate-600 dark:text-slate-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 21l5.25-11.25L21 21m-9-3h7.5M3 5.621a48.474 48.474 0 016-.371m0 0c1.12 0 2.233.038 3.334.114M9 5.25V3m3.334 2.364C11.176 10.658 7.69 15.08 3 17.502m9.334-12.138c.896.061 1.785.147 2.666.257m-4.589 8.495a18.023 18.023 0 01-3.827-5.802" />
                         </svg>
                     </div>
-                    <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-2">{{ __('messages.language') }}</h3>
-                    <p class="text-sm text-gray-600 dark:text-gray-400">
+                    <h3 class="text-lg font-semibold text-slate-900 dark:text-stone-50 mb-2">{{ __('messages.language') }}</h3>
+                    <p class="text-sm text-slate-600 dark:text-stone-400">
                         {{ app()->getLocale() === 'tr'
                             ? 'Türkçe ve İngilizce dil desteği. AI koç sorunuzu hangi dilde yazarsanız o dilde yanıtlar.'
                             : 'Turkish and English language support. AI coach responds in the language you ask.' }}
@@ -195,7 +195,7 @@
     </section>
 
     <!-- Footer -->
-    <footer class="py-12 bg-gray-50 dark:bg-gray-900 border-t border-gray-200 dark:border-gray-800">
+    <footer class="py-12 bg-stone-50 dark:bg-stone-800/80 border-t border-stone-200/90 dark:border-stone-700/75">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between">
                 <div class="flex items-center gap-3">
@@ -204,9 +204,9 @@
                             <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
                         </svg>
                     </div>
-                    <span class="text-sm font-semibold text-gray-900 dark:text-white">BabyGrowthWithAi</span>
+                    <span class="text-sm font-semibold text-slate-900 dark:text-stone-50">BabyGrowthWithAi</span>
                 </div>
-                <p class="text-sm text-gray-500 dark:text-gray-400">&copy; {{ date('Y') }} BabyGrowthWithAi. All rights reserved.</p>
+                <p class="text-sm text-slate-500 dark:text-stone-400">&copy; {{ date('Y') }} BabyGrowthWithAi. All rights reserved.</p>
             </div>
         </div>
     </footer>

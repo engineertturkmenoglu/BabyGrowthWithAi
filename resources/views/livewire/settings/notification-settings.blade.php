@@ -66,8 +66,8 @@
 @endphp
 
 <div>
-    <div class="max-w-md mx-auto space-y-6 pb-24">
-        <section class="bg-white dark:bg-gray-900 border border-slate-200/90 dark:border-gray-800 rounded-2xl shadow-sm p-5">
+    <div class="max-w-md mx-auto space-y-6 pb-8">
+        <section class="bg-white dark:bg-stone-800/80 border border-slate-200/90 dark:border-stone-700/75 rounded-2xl shadow-sm p-5">
             <div class="flex items-center justify-between gap-3">
                 <div>
                     <p class="text-slate-500 dark:text-slate-400 text-xs font-medium uppercase tracking-wider">Bildirim Merkezi</p>
@@ -82,12 +82,12 @@
         <section class="space-y-3">
             <h3 class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider px-1">Bildirim Tercihleri</h3>
 
-            <div class="bg-white dark:bg-gray-900 rounded-2xl border border-slate-200/90 dark:border-gray-800 shadow-sm p-2">
+            <div class="bg-white dark:bg-stone-800/80 rounded-2xl border border-slate-200/90 dark:border-stone-700/75 shadow-sm p-2">
                 @foreach($notificationTypes as $type => $meta)
                     @php $enabled = !empty($settings[$type]); @endphp
                     <label
                         wire:key="notif-setting-{{ $type }}"
-                        class="w-full flex items-center gap-3 px-3 py-3 rounded-xl hover:bg-slate-50 dark:hover:bg-gray-800/80 transition-colors text-left cursor-pointer select-none"
+                        class="w-full flex items-center gap-3 px-3 py-3 rounded-xl hover:bg-slate-50 dark:hover:bg-stone-700/55/80 transition-colors text-left cursor-pointer select-none"
                     >
                         <div class="w-11 h-11 rounded-xl flex items-center justify-center {{ $iconSoft }}">
                             <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
@@ -97,7 +97,7 @@
 
                         <div class="flex-1 min-w-0">
                             <p class="text-sm font-semibold text-slate-800 dark:text-gray-100 truncate">{{ $meta['label'] }}</p>
-                            <p class="text-xs text-slate-500 dark:text-gray-400 leading-snug">{{ $meta['description'] }}</p>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 dark:text-stone-500 leading-snug">{{ $meta['description'] }}</p>
                         </div>
 
                         <span class="notif-toggle-wrap">
@@ -131,8 +131,8 @@
             </div>
 
             @if($notifications->isEmpty())
-                <div class="bg-white dark:bg-gray-900 rounded-2xl border border-slate-200/90 dark:border-gray-800 shadow-sm p-6 text-center">
-                    <p class="text-sm text-slate-500 dark:text-gray-400">Henüz bildirim bulunmuyor.</p>
+                <div class="bg-white dark:bg-stone-800/80 rounded-2xl border border-slate-200/90 dark:border-stone-700/75 shadow-sm p-6 text-center">
+                    <p class="text-sm text-slate-500 dark:text-slate-400 dark:text-stone-500">Henüz bildirim bulunmuyor.</p>
                 </div>
             @else
                 <div class="space-y-3">
@@ -142,7 +142,7 @@
                             $title = $notification->data['title'] ?? \Illuminate\Support\Str::headline(class_basename($notification->type));
                             $body = $notification->data['message'] ?? ($notification->data['body'] ?? null);
                         @endphp
-                        <div class="bg-white dark:bg-gray-900 rounded-2xl border {{ $isUnread ? 'border-slate-300 dark:border-slate-600' : 'border-slate-200/90 dark:border-gray-800' }} shadow-sm p-4">
+                        <div class="bg-white dark:bg-stone-800/80 rounded-2xl border {{ $isUnread ? 'border-slate-300 dark:border-slate-600' : 'border-slate-200/90 dark:border-stone-700/75' }} shadow-sm p-4">
                             <div class="flex items-start gap-3">
                                 <div class="w-10 h-10 rounded-xl flex items-center justify-center {{ $isUnread ? 'bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200' : 'bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400' }}">
                                     <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
@@ -158,7 +158,7 @@
                                         @endif
                                     </div>
                                     @if($body)
-                                        <p class="text-xs text-slate-500 dark:text-gray-400 mt-1">{{ $body }}</p>
+                                        <p class="text-xs text-slate-500 dark:text-slate-400 dark:text-stone-500 mt-1">{{ $body }}</p>
                                     @endif
                                     <p class="text-[11px] text-slate-400 mt-1">{{ $notification->created_at->diffForHumans() }}</p>
                                 </div>

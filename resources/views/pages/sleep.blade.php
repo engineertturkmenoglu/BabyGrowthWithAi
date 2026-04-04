@@ -30,11 +30,11 @@
 
     <!-- Today's Sleep Target Card -->
     @if($targetTotal > 0)
-    <div class="mb-6 p-5 bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm">
+    <div class="mb-6 p-5 bg-white dark:bg-stone-800/80 rounded-2xl border border-stone-200/90 dark:border-stone-700/75 shadow-sm">
         <div class="flex items-center justify-between mb-3">
             <div class="flex items-center gap-2">
                 <svg class="w-5 h-5 text-slate-600 dark:text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" /></svg>
-                <span class="text-sm font-semibold text-gray-900 dark:text-white">Bugunun Uyku Hedefi</span>
+                <span class="text-sm font-semibold text-slate-900 dark:text-stone-50">Bugunun Uyku Hedefi</span>
             </div>
             <span class="text-sm font-bold px-2.5 py-1 rounded-full" style="background-color: {{ $pctColor }}15; color: {{ $pctColor }};">%{{ $sleepPct }}</span>
         </div>
@@ -43,10 +43,10 @@
         <div class="flex items-end gap-4 mb-3">
             <div class="flex-1">
                 <div class="flex items-baseline gap-1.5">
-                    <span class="text-3xl font-bold text-gray-900 dark:text-white">{{ intdiv($todayTotal, 60) }}s {{ $todayTotal % 60 }}dk</span>
-                    <span class="text-sm text-gray-400">/ {{ intdiv($targetTotal, 60) }}s {{ $targetTotal % 60 }}dk</span>
+                    <span class="text-3xl font-bold text-slate-900 dark:text-stone-50">{{ intdiv($todayTotal, 60) }}s {{ $todayTotal % 60 }}dk</span>
+                    <span class="text-sm text-slate-400 dark:text-stone-500">/ {{ intdiv($targetTotal, 60) }}s {{ $targetTotal % 60 }}dk</span>
                 </div>
-                <div class="w-full bg-gray-100 dark:bg-gray-800 rounded-full h-3 mt-2">
+                <div class="w-full bg-stone-100 dark:bg-stone-800/55 rounded-full h-3 mt-2">
                     <div class="h-full rounded-full transition-all duration-700" style="width: {{ $sleepPct }}%; background-color: {{ $pctColor }};"></div>
                 </div>
             </div>
@@ -61,60 +61,60 @@
         @endif
 
         <!-- Breakdown grid -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-3 border-t border-gray-100 dark:border-gray-800">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-3 border-t border-stone-100 dark:border-stone-700/50 dark:border-stone-700/75">
             <!-- Gece -->
             @php $nPct = $targetNightMin > 0 ? min(100, round(($todayNightMin / $targetNightMin) * 100)) : 0; $nC = $nPct >= 80 ? '#22c55e' : ($nPct >= 50 ? '#ca8a04' : '#475569'); @endphp
             <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-700">
                 <div class="flex items-center justify-between mb-1">
-                    <span class="text-[10px] font-medium text-gray-500">Gece Uykusu</span>
+                    <span class="text-[10px] font-medium text-slate-500 dark:text-stone-400">Gece Uykusu</span>
                     <span class="text-[10px] font-bold" style="color: {{ $nC }};">%{{ $nPct }}</span>
                 </div>
-                <p class="text-sm font-bold text-gray-900 dark:text-white">{{ intdiv($todayNightMin, 60) }}s {{ $todayNightMin % 60 }}dk</p>
-                <div class="w-full bg-white dark:bg-gray-800 rounded-full h-1.5 mt-1.5">
+                <p class="text-sm font-bold text-slate-900 dark:text-stone-50">{{ intdiv($todayNightMin, 60) }}s {{ $todayNightMin % 60 }}dk</p>
+                <div class="w-full bg-white dark:bg-stone-800/55 rounded-full h-1.5 mt-1.5">
                     <div class="h-full rounded-full" style="width: {{ $nPct }}%; background-color: {{ $nC }};"></div>
                 </div>
-                <p class="text-[9px] text-gray-400 mt-1">Hedef: {{ intdiv($targetNightMin, 60) }}s {{ $targetNightMin % 60 }}dk</p>
+                <p class="text-[9px] text-slate-400 dark:text-stone-500 mt-1">Hedef: {{ intdiv($targetNightMin, 60) }}s {{ $targetNightMin % 60 }}dk</p>
             </div>
 
             <!-- Gündüz -->
             @php $dPct = $targetDayMin > 0 ? min(100, round(($todayDayMin / $targetDayMin) * 100)) : 0; $dC = $dPct >= 80 ? '#22c55e' : ($dPct >= 50 ? '#f59e0b' : '#f59e0b'); @endphp
             <div class="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40">
                 <div class="flex items-center justify-between mb-1">
-                    <span class="text-[10px] font-medium text-gray-500">Gunduz Uykusu</span>
+                    <span class="text-[10px] font-medium text-slate-500 dark:text-stone-400">Gunduz Uykusu</span>
                     <span class="text-[10px] font-bold" style="color: {{ $dC }};">%{{ $dPct }}</span>
                 </div>
-                <p class="text-sm font-bold text-gray-900 dark:text-white">{{ intdiv($todayDayMin, 60) }}s {{ $todayDayMin % 60 }}dk</p>
-                <div class="w-full bg-white dark:bg-gray-800 rounded-full h-1.5 mt-1.5">
+                <p class="text-sm font-bold text-slate-900 dark:text-stone-50">{{ intdiv($todayDayMin, 60) }}s {{ $todayDayMin % 60 }}dk</p>
+                <div class="w-full bg-white dark:bg-stone-800/55 rounded-full h-1.5 mt-1.5">
                     <div class="h-full rounded-full" style="width: {{ $dPct }}%; background-color: {{ $dC }};"></div>
                 </div>
-                <p class="text-[9px] text-gray-400 mt-1">Hedef: {{ intdiv($targetDayMin, 60) }}s {{ $targetDayMin % 60 }}dk</p>
+                <p class="text-[9px] text-slate-400 dark:text-stone-500 mt-1">Hedef: {{ intdiv($targetDayMin, 60) }}s {{ $targetDayMin % 60 }}dk</p>
             </div>
 
             <!-- Şekerleme Sayısı -->
             @php $napPct = $targetNapCount > 0 ? min(100, round(($todayNaps->count() / $targetNapCount) * 100)) : 0; $napC = $napPct >= 80 ? '#22c55e' : ($napPct >= 50 ? '#f59e0b' : '#6366f1'); @endphp
             <div class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40">
                 <div class="flex items-center justify-between mb-1">
-                    <span class="text-[10px] font-medium text-gray-500">Sekerleme</span>
+                    <span class="text-[10px] font-medium text-slate-500 dark:text-stone-400">Sekerleme</span>
                     <span class="text-[10px] font-bold" style="color: {{ $napC }};">{{ $todayNaps->count() }}/{{ $targetNapCount }}</span>
                 </div>
-                <p class="text-sm font-bold text-gray-900 dark:text-white">{{ $todayNaps->count() }} kez</p>
-                <div class="w-full bg-white dark:bg-gray-800 rounded-full h-1.5 mt-1.5">
+                <p class="text-sm font-bold text-slate-900 dark:text-stone-50">{{ $todayNaps->count() }} kez</p>
+                <div class="w-full bg-white dark:bg-stone-800/55 rounded-full h-1.5 mt-1.5">
                     <div class="h-full rounded-full" style="width: {{ $napPct }}%; background-color: {{ $napC }};"></div>
                 </div>
-                <p class="text-[9px] text-gray-400 mt-1">Ort: {{ $avgNapDuration }} dk/sekerleme</p>
+                <p class="text-[9px] text-slate-400 dark:text-stone-500 mt-1">Ort: {{ $avgNapDuration }} dk/sekerleme</p>
             </div>
 
             <!-- En Uzun Uyku -->
             <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-700">
                 <div class="flex items-center justify-between mb-1">
-                    <span class="text-[10px] font-medium text-gray-500">En Uzun Uyku</span>
+                    <span class="text-[10px] font-medium text-slate-500 dark:text-stone-400">En Uzun Uyku</span>
                     <svg class="w-3.5 h-3.5 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 18.75h-9m9 0a3 3 0 013 3h-15a3 3 0 013-3m9 0v-3.375c0-.621-.503-1.125-1.125-1.125h-.871M7.5 18.75v-3.375c0-.621.504-1.125 1.125-1.125h.872m5.007 0H9.497" /></svg>
                 </div>
-                <p class="text-sm font-bold text-gray-900 dark:text-white">{{ intdiv($longestSleep, 60) }}s {{ $longestSleep % 60 }}dk</p>
-                <div class="w-full bg-white dark:bg-gray-800 rounded-full h-1.5 mt-1.5">
+                <p class="text-sm font-bold text-slate-900 dark:text-stone-50">{{ intdiv($longestSleep, 60) }}s {{ $longestSleep % 60 }}dk</p>
+                <div class="w-full bg-white dark:bg-stone-800/55 rounded-full h-1.5 mt-1.5">
                     <div class="h-full rounded-full bg-slate-500" style="width: {{ $targetTotal > 0 ? min(100, round(($longestSleep / $targetTotal) * 100)) : 0 }}%;"></div>
                 </div>
-                <p class="text-[9px] text-gray-400 mt-1">Bugunun rekoru</p>
+                <p class="text-[9px] text-slate-400 dark:text-stone-500 mt-1">Bugunun rekoru</p>
             </div>
         </div>
     </div>
