@@ -55,14 +55,18 @@
                     @php
                         $info = $categoryLabels[$cat] ?? ['label' => $cat, 'icon' => '', 'color' => 'gray'];
                         $pct = $maxVal > 0 ? round(($count / $maxVal) * 100) : 0;
+                        $barTone = match ($info['color'] ?? 'slate') {
+                            'gray' => ['icon' => 'text-stone-500', 'fill' => 'bg-stone-500'],
+                            default => ['icon' => 'text-slate-500', 'fill' => 'bg-slate-600'],
+                        };
                     @endphp
                     <div class="flex items-center gap-3">
                         <div class="w-24 flex items-center gap-2">
-                            <svg class="w-4 h-4 text-{{ $info['color'] }}-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="{{ $info['icon'] }}" /></svg>
+                            <svg class="w-4 h-4 {{ $barTone['icon'] }}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="{{ $info['icon'] }}" /></svg>
                             <span class="text-xs font-medium text-slate-700 dark:text-stone-300 whitespace-nowrap">{{ $info['label'] }}</span>
                         </div>
                         <div class="flex-1 h-6 bg-stone-100 dark:bg-stone-800/55 rounded-lg overflow-hidden">
-                            <div class="h-full bg-{{ $info['color'] }}-500 rounded-lg flex items-center justify-end pr-2 transition-all" style="width: {{ $pct }}%">
+                            <div class="h-full {{ $barTone['fill'] }} rounded-lg flex items-center justify-end pr-2 transition-all" style="width: {{ $pct }}%">
                                 @if($pct > 15)
                                 <span class="text-[10px] font-bold text-white">{{ $count }}</span>
                                 @endif
@@ -105,8 +109,8 @@
                         <!-- Category filter -->
                         <div class="flex gap-1 overflow-x-auto">
                             @foreach(['all' => 'Tumu', 'sleep' => 'Uyku', 'feeding' => 'Beslenme', 'health' => 'Saglik', 'development' => 'Gelisim', 'behavior' => 'Davranis', 'growth' => 'Buyume'] as $cat => $label)
-                            <button wire:click="setCategory('{{ $cat }}')"
-                                class="px-2.5 py-1 text-xs font-medium rounded-lg transition-colors whitespace-nowrap {{ $filterCategory === $cat ? 'bg-slate-200 dark:bg-slate-700 text-slate-900 dark:text-white' : 'text-slate-500 dark:text-stone-400 hover:bg-stone-100 dark:hover:bg-stone-700/55' }}">
+                            <button type="button" wire:click="setCategory('{{ $cat }}')"
+                                class="px-2.5 py-1 text-xs font-medium rounded-lg transition-colors whitespace-nowrap border border-transparent {{ $filterCategory === $cat ? 'bg-slate-200 dark:bg-slate-700 text-slate-900 dark:text-stone-50 border-slate-300/60 dark:border-slate-600' : 'text-slate-700 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-700/55' }}">
                                 {{ $label }}
                             </button>
                             @endforeach
@@ -114,8 +118,8 @@
                         <!-- Days filter -->
                         <div class="flex gap-1">
                             @foreach([7 => '7g', 14 => '14g', 30 => '30g', 90 => '90g'] as $d => $label)
-                            <button wire:click="setDays({{ $d }})"
-                                class="px-2 py-1 text-xs font-medium rounded transition-colors {{ $filterDays === $d ? 'bg-stone-200 dark:bg-stone-700 text-slate-800 dark:text-stone-100' : 'text-slate-500 dark:text-stone-400 hover:bg-stone-100 dark:hover:bg-stone-700/55' }}">
+                            <button type="button" wire:click="setDays({{ $d }})"
+                                class="px-2 py-1 text-xs font-medium rounded transition-colors {{ $filterDays === $d ? 'bg-stone-200 dark:bg-stone-700 text-slate-800 dark:text-stone-100' : 'text-slate-700 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-700/55' }}">
                                 {{ $label }}
                             </button>
                             @endforeach
@@ -126,7 +130,6 @@
             <div class="divide-y divide-stone-100 dark:divide-stone-700/70">
                 @forelse($insights as $insight)
                 @php
-                    $catColor = 'slate';
                     $concernBg = match(true) {
                         $insight->concern_level >= 4 => 'bg-red-50 dark:bg-red-950/10',
                         $insight->concern_level === 3 => 'bg-amber-50 dark:bg-amber-950/10',
@@ -136,7 +139,7 @@
                 <div class="px-5 py-4 {{ $concernBg }}">
                     <div class="flex items-start justify-between mb-2">
                         <div class="flex items-center gap-2">
-                            <span class="inline-flex items-center px-2 py-0.5 bg-{{ $catColor }}-100 dark:bg-{{ $catColor }}-900/30 text-{{ $catColor }}-700 dark:text-{{ $catColor }}-300 rounded text-[10px] font-semibold uppercase tracking-wide">
+                            <span class="inline-flex items-center px-2 py-0.5 bg-slate-100 dark:bg-slate-800/70 text-slate-800 dark:text-slate-100 rounded text-[10px] font-semibold uppercase tracking-wide">
                                 {{ $insight->getCategoryLabel() }}
                             </span>
                             @if($insight->subcategory)

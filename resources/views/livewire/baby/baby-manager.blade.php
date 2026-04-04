@@ -188,12 +188,12 @@
 
                         <!-- Warnings -->
                         @if(!empty($devInfo['warnings']))
-                        <div class="p-4 rounded-xl bg-red-50 dark:bg-red-950/30 border border-red-100 dark:border-red-900/50">
-                            <h5 class="text-sm font-semibold text-red-800 dark:text-red-300 mb-2">Dikkat Edilmesi Gerekenler</h5>
+                        <div class="p-4 rounded-xl bg-amber-50 dark:bg-amber-950/35 border border-amber-200/90 dark:border-amber-800/80">
+                            <h5 class="text-sm font-semibold text-amber-950 dark:text-amber-100 mb-2">Dikkat Edilmesi Gerekenler</h5>
                             <ul class="space-y-1">
                                 @foreach($devInfo['warnings'] as $w)
-                                <li class="flex items-start gap-2 text-xs text-red-700 dark:text-red-400">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-red-400 shrink-0 mt-1"></span>
+                                <li class="flex items-start gap-2 text-xs text-stone-900 dark:text-stone-100">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-amber-600 dark:bg-amber-400 shrink-0 mt-1"></span>
                                     {{ $w }}
                                 </li>
                                 @endforeach

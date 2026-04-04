@@ -19,8 +19,8 @@
             <div class="p-5 bg-white dark:bg-stone-800/80 rounded-2xl border border-stone-200/90 dark:border-stone-700/75 shadow-sm">
                 <div class="flex items-center justify-between mb-3">
                     <div class="flex items-center gap-2">
-                        <div class="w-8 h-8 rounded-lg bg-{{ $item['color'] }}-100 dark:bg-{{ $item['color'] }}-900 flex items-center justify-center">
-                            <svg class="w-4 h-4 text-{{ $item['color'] }}-600 dark:text-{{ $item['color'] }}-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="{{ $item['icon'] }}" /></svg>
+                        <div class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center">
+                            <svg class="w-4 h-4 text-slate-600 dark:text-slate-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="{{ $item['icon'] }}" /></svg>
                         </div>
                         <span class="text-sm text-slate-500 dark:text-stone-400">{{ $item['label'] }}</span>
                     </div>
@@ -70,8 +70,8 @@
                 <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                     <div class="flex gap-2 overflow-x-auto">
                         @foreach(['sleep' => 'Uyku', 'feeding' => 'Beslenme', 'diaper' => 'Bez', 'temperature' => 'Ates'] as $chart => $label)
-                        <button wire:click="setChart('{{ $chart }}')"
-                            class="px-3 py-1.5 text-xs font-medium rounded-lg transition-colors whitespace-nowrap {{ $activeChart === $chart ? 'bg-slate-200 dark:bg-slate-700 text-slate-900 dark:text-white' : 'text-slate-500 dark:text-stone-400 hover:bg-stone-100 dark:hover:bg-stone-700/55' }}">
+                        <button type="button" wire:click="setChart('{{ $chart }}')"
+                            class="px-3 py-1.5 text-xs font-medium rounded-lg transition-colors whitespace-nowrap border border-transparent {{ $activeChart === $chart ? 'bg-slate-200 dark:bg-slate-700 text-slate-900 dark:text-stone-50 border-slate-300/60 dark:border-slate-600' : 'text-slate-700 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-700/55' }}">
                             {{ $label }}
                         </button>
                         @endforeach
@@ -79,8 +79,8 @@
                     @if($activeChart !== 'temperature')
                     <div class="flex gap-1">
                         @foreach([7 => '7g', 14 => '14g', 30 => '30g'] as $d => $label)
-                        <button wire:click="setDays({{ $d }})"
-                            class="px-2.5 py-1 text-xs font-medium rounded transition-colors {{ $days === $d ? 'bg-stone-200 dark:bg-stone-700 text-slate-800 dark:text-stone-100' : 'text-slate-500 dark:text-stone-400 hover:bg-stone-100 dark:hover:bg-stone-700/55' }}">
+                        <button type="button" wire:click="setDays({{ $d }})"
+                            class="px-2.5 py-1 text-xs font-medium rounded transition-colors {{ $days === $d ? 'bg-stone-200 dark:bg-stone-700 text-slate-800 dark:text-stone-100' : 'text-slate-700 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-700/55' }}">
                             {{ $label }}
                         </button>
                         @endforeach
@@ -186,18 +186,26 @@
                 <!-- Concern Level Distribution -->
                 @php
                     $concernLabels = [1 => 'Bilgi', 2 => 'Hafif Endise', 3 => 'Orta Endise', 4 => 'Dikkat Gerekli', 5 => 'Acil'];
-                    $concernColors = [1 => 'emerald', 2 => 'blue', 3 => 'amber', 4 => 'orange', 5 => 'red'];
                 @endphp
                 @if(!empty($aiAnalytics['concern_distribution']))
                 <div class="mb-6">
                     <h4 class="text-sm font-medium text-slate-700 dark:text-stone-300 mb-3">Endise Dagilimi</h4>
                     <div class="flex gap-2 flex-wrap">
                         @foreach($aiAnalytics['concern_distribution'] as $level => $count)
-                        @php $cColor = $concernColors[$level] ?? 'gray'; @endphp
-                        <div class="flex items-center gap-1.5 px-3 py-2 bg-{{ $cColor }}-50 dark:bg-{{ $cColor }}-900/20 border border-{{ $cColor }}-200 dark:border-{{ $cColor }}-800 rounded-xl">
-                            <span class="w-2 h-2 rounded-full bg-{{ $cColor }}-500"></span>
-                            <span class="text-xs font-medium text-{{ $cColor }}-700 dark:text-{{ $cColor }}-300">{{ $concernLabels[$level] ?? 'Diger' }}</span>
-                            <span class="text-xs text-{{ $cColor }}-500 dark:text-{{ $cColor }}-400">({{ $count }})</span>
+                        @php
+                            $concernChip = match ((int) $level) {
+                                1 => ['box' => 'bg-emerald-50 dark:bg-emerald-950/25 border-emerald-200 dark:border-emerald-800', 'dot' => 'bg-emerald-500', 'label' => 'text-emerald-900 dark:text-emerald-100', 'count' => 'text-emerald-700 dark:text-emerald-300'],
+                                2 => ['box' => 'bg-blue-50 dark:bg-blue-950/25 border-blue-200 dark:border-blue-800', 'dot' => 'bg-blue-500', 'label' => 'text-blue-900 dark:text-blue-100', 'count' => 'text-blue-700 dark:text-blue-300'],
+                                3 => ['box' => 'bg-amber-50 dark:bg-amber-950/25 border-amber-200 dark:border-amber-800', 'dot' => 'bg-amber-500', 'label' => 'text-amber-950 dark:text-amber-100', 'count' => 'text-amber-800 dark:text-amber-300'],
+                                4 => ['box' => 'bg-orange-50 dark:bg-orange-950/25 border-orange-200 dark:border-orange-800', 'dot' => 'bg-orange-500', 'label' => 'text-orange-950 dark:text-orange-100', 'count' => 'text-orange-800 dark:text-orange-300'],
+                                5 => ['box' => 'bg-red-50 dark:bg-red-950/25 border-red-200 dark:border-red-800', 'dot' => 'bg-red-500', 'label' => 'text-red-950 dark:text-red-100', 'count' => 'text-red-800 dark:text-red-300'],
+                                default => ['box' => 'bg-stone-100 dark:bg-stone-800 border-stone-200 dark:border-stone-600', 'dot' => 'bg-stone-500', 'label' => 'text-stone-800 dark:text-stone-200', 'count' => 'text-stone-600 dark:text-stone-400'],
+                            };
+                        @endphp
+                        <div class="flex items-center gap-1.5 px-3 py-2 border rounded-xl {{ $concernChip['box'] }}">
+                            <span class="w-2 h-2 rounded-full shrink-0 {{ $concernChip['dot'] }}"></span>
+                            <span class="text-xs font-medium {{ $concernChip['label'] }}">{{ $concernLabels[$level] ?? 'Diger' }}</span>
+                            <span class="text-xs {{ $concernChip['count'] }}">({{ $count }})</span>
                         </div>
                         @endforeach
                     </div>

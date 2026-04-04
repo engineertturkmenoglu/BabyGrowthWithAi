@@ -32,8 +32,8 @@
                 'medication' => ['Ilac', 'slate'],
                 'illness' => ['Hastalik', 'amber'],
             ] as $tab => [$label, $color])
-            <button wire:click="setTab('{{ $tab }}')"
-                class="px-4 py-2 text-sm font-medium rounded-lg transition-colors whitespace-nowrap {{ $activeTab === $tab ? 'bg-slate-200 dark:bg-slate-700 text-slate-900 dark:text-white' : 'text-slate-600 dark:text-stone-400 hover:bg-stone-100 dark:hover:bg-stone-700/70' }}">
+            <button type="button" wire:click="setTab('{{ $tab }}')"
+                class="px-4 py-2 text-sm font-medium rounded-lg transition-colors whitespace-nowrap border border-transparent {{ $activeTab === $tab ? 'bg-slate-200 dark:bg-slate-700 text-slate-900 dark:text-stone-50 border-slate-300/60 dark:border-slate-600' : 'text-slate-700 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-700/70' }}">
                 {{ $label }}
             </button>
             @endforeach
@@ -55,7 +55,7 @@
                     <div class="h-full rounded-full bg-green-500 transition-all" style="width: {{ $progress }}%"></div>
                 </div>
             </div>
-            <div class="divide-y divide-gray-100 dark:divide-stone-700/70">
+            <div class="divide-y divide-stone-100 dark:divide-stone-700/70">
                 @foreach($vaccinations as $vaccine)
                 <div class="flex items-center gap-4 px-5 py-3.5 {{ $vaccine['done'] ? 'bg-green-50/50 dark:bg-green-950/20' : '' }}">
                     @if($vaccine['done'])
@@ -115,25 +115,25 @@
                 <div class="grid grid-cols-2 gap-4">
                     <div>
                         <label class="block text-sm font-medium text-slate-700 dark:text-stone-300 mb-1">Baslik</label>
-                        <input type="text" wire:model="title" class="w-full rounded-lg border-stone-300/90 dark:border-stone-600 dark:bg-stone-800/55 text-sm"
+                        <input type="text" wire:model="title" class="w-full rounded-lg border-stone-300/90 dark:border-stone-600 bg-white dark:bg-stone-800/55 text-slate-900 dark:text-stone-50 text-sm"
                             placeholder="{{ match($type) { 'doctor_visit' => 'Doktor adi...', 'temperature' => 'Ates olcumu', 'medication' => 'Ilac adi...', 'illness' => 'Hastalik adi...', default => '' } }}">
                     </div>
                     <div>
                         <label class="block text-sm font-medium text-slate-700 dark:text-stone-300 mb-1">Tarih/Saat</label>
-                        <input type="datetime-local" wire:model="recordedAt" class="w-full rounded-lg border-stone-300/90 dark:border-stone-600 dark:bg-stone-800/55 text-sm">
+                        <input type="datetime-local" wire:model="recordedAt" class="w-full rounded-lg border-stone-300/90 dark:border-stone-600 bg-white dark:bg-stone-800/55 text-slate-900 dark:text-stone-50 text-sm">
                     </div>
                     @if($type === 'temperature')
                     <div>
                         <label class="block text-sm font-medium text-slate-700 dark:text-stone-300 mb-1">Ates (°C)</label>
-                        <input type="number" wire:model="value" step="0.1" min="35" max="42" class="w-full rounded-lg border-stone-300/90 dark:border-stone-600 dark:bg-stone-800/55 text-sm" placeholder="37.5">
+                        <input type="number" wire:model="value" step="0.1" min="35" max="42" class="w-full rounded-lg border-stone-300/90 dark:border-stone-600 bg-white dark:bg-stone-800/55 text-slate-900 dark:text-stone-50 text-sm" placeholder="37.5">
                     </div>
                     @endif
                     @if($type === 'medication')
                     <div>
                         <label class="block text-sm font-medium text-slate-700 dark:text-stone-300 mb-1">Doz</label>
                         <div class="flex gap-2">
-                            <input type="number" wire:model="value" step="0.1" class="w-full rounded-lg border-stone-300/90 dark:border-stone-600 dark:bg-stone-800/55 text-sm" placeholder="5">
-                            <select wire:model="unit" class="rounded-lg border-stone-300/90 dark:border-stone-600 dark:bg-stone-800/55 text-sm">
+                            <input type="number" wire:model="value" step="0.1" class="w-full rounded-lg border-stone-300/90 dark:border-stone-600 bg-white dark:bg-stone-800/55 text-slate-900 dark:text-stone-50 text-sm" placeholder="5">
+                            <select wire:model="unit" class="rounded-lg border-stone-300/90 dark:border-stone-600 bg-white dark:bg-stone-800/55 text-slate-900 dark:text-stone-50 text-sm">
                                 <option value="ml">ml</option>
                                 <option value="mg">mg</option>
                                 <option value="damla">damla</option>
@@ -143,16 +143,16 @@
                     @endif
                     <div>
                         <label class="block text-sm font-medium text-slate-700 dark:text-stone-300 mb-1">Sonraki Randevu</label>
-                        <input type="date" wire:model="nextDate" class="w-full rounded-lg border-stone-300/90 dark:border-stone-600 dark:bg-stone-800/55 text-sm">
+                        <input type="date" wire:model="nextDate" class="w-full rounded-lg border-stone-300/90 dark:border-stone-600 bg-white dark:bg-stone-800/55 text-slate-900 dark:text-stone-50 text-sm">
                     </div>
                 </div>
                 <div>
                     <label class="block text-sm font-medium text-slate-700 dark:text-stone-300 mb-1">Aciklama</label>
-                    <textarea wire:model="description" rows="2" class="w-full rounded-lg border-stone-300/90 dark:border-stone-600 dark:bg-stone-800/55 text-sm" placeholder="Detaylar..."></textarea>
+                    <textarea wire:model="description" rows="2" class="w-full rounded-lg border-stone-300/90 dark:border-stone-600 bg-white dark:bg-stone-800/55 text-slate-900 dark:text-stone-50 text-sm" placeholder="Detaylar..."></textarea>
                 </div>
                 <div>
                     <label class="block text-sm font-medium text-slate-700 dark:text-stone-300 mb-1">Not</label>
-                    <textarea wire:model="notes" rows="2" class="w-full rounded-lg border-stone-300/90 dark:border-stone-600 dark:bg-stone-800/55 text-sm" placeholder="Ek notlar..."></textarea>
+                    <textarea wire:model="notes" rows="2" class="w-full rounded-lg border-stone-300/90 dark:border-stone-600 bg-white dark:bg-stone-800/55 text-slate-900 dark:text-stone-50 text-sm" placeholder="Ek notlar..."></textarea>
                 </div>
                 <div class="flex gap-3">
                     <button type="submit" class="px-4 py-2 bg-slate-700 hover:bg-slate-800 text-white rounded-lg text-sm font-medium">Kaydet</button>
@@ -182,12 +182,24 @@
             @if($currentRecords->isEmpty())
                 <div class="p-8 text-center text-slate-500 dark:text-stone-400 text-sm">Henuz kayit yok.</div>
             @else
-                <div class="divide-y divide-gray-100 dark:divide-stone-700/70">
+                <div class="divide-y divide-stone-100 dark:divide-stone-700/70">
                     @foreach($currentRecords as $record)
+                    @php
+                        $recordIconClasses = match ($record->type) {
+                            'temperature' => 'bg-red-100 dark:bg-red-950/50 text-red-600 dark:text-red-300',
+                            'doctor_visit' => 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200',
+                            'medication' => 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200',
+                            'illness' => 'bg-amber-100 dark:bg-amber-950/40 text-amber-800 dark:text-amber-200',
+                            'vaccination' => 'bg-green-100 dark:bg-green-950/40 text-green-700 dark:text-green-300',
+                            default => 'bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300',
+                        };
+                        $valueTextClasses = match ($record->type) {
+                            'temperature' => 'text-red-600 dark:text-red-300',
+                            default => 'text-slate-600 dark:text-stone-400',
+                        };
+                    @endphp
                     <div class="flex items-center gap-4 px-5 py-3.5">
-                        <div class="flex items-center justify-center w-10 h-10 rounded-xl shrink-0
-                            bg-{{ $record->getTypeColor() }}-100 dark:bg-{{ $record->getTypeColor() }}-900
-                            text-{{ $record->getTypeColor() }}-600 dark:text-{{ $record->getTypeColor() }}-400">
+                        <div class="flex items-center justify-center w-10 h-10 rounded-xl shrink-0 {{ $recordIconClasses }}">
                             @if($record->type === 'temperature')
                                 <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15.362 5.214A8.252 8.252 0 0112 21 8.25 8.25 0 016.038 7.048 8.287 8.287 0 009 9.6a8.983 8.983 0 013.361-6.867 8.21 8.21 0 003 2.48z" /></svg>
                             @elseif($record->type === 'doctor_visit')
@@ -199,9 +211,9 @@
                         <div class="flex-1 min-w-0">
                             <p class="text-sm font-medium text-slate-900 dark:text-stone-50">
                                 {{ $record->title }}
-                                @if($record->value) <span class="text-{{ $record->getTypeColor() }}-600 dark:text-{{ $record->getTypeColor() }}-400">({{ $record->value }}{{ $record->unit }})</span> @endif
+                                @if($record->value) <span class="{{ $valueTextClasses }}">({{ $record->value }}{{ $record->unit }})</span> @endif
                             </p>
-                            <p class="text-xs text-slate-500 dark:text-stone-400">
+                            <p class="text-xs text-slate-600 dark:text-stone-400">
                                 {{ $record->recorded_at->format('d.m.Y H:i') }}
                                 @if($record->description) &middot; {{ Str::limit($record->description, 50) }} @endif
                             </p>

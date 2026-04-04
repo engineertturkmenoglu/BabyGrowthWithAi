@@ -99,8 +99,8 @@
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
             <div class="flex gap-2 overflow-x-auto">
                 @foreach(['all' => 'Tumu', 'breast' => 'Emzirme', 'bottle' => 'Biberon', 'solid' => 'Ek Gida'] as $tab => $label)
-                <button wire:click="setTab('{{ $tab }}')"
-                    class="px-4 py-2 text-sm font-medium rounded-lg transition-colors whitespace-nowrap {{ $activeTab === $tab ? 'bg-slate-200 dark:bg-slate-700 text-slate-900 dark:text-white' : 'text-slate-600 dark:text-stone-400 hover:bg-stone-100 dark:hover:bg-stone-700/55' }}">
+                <button type="button" wire:click="setTab('{{ $tab }}')"
+                    class="px-4 py-2 text-sm font-medium rounded-lg transition-colors whitespace-nowrap border border-transparent {{ $activeTab === $tab ? 'bg-slate-200 dark:bg-slate-700 text-slate-900 dark:text-stone-50 border-slate-300/60 dark:border-slate-600' : 'text-slate-700 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-700/55' }}">
                     {{ $label }}
                 </button>
                 @endforeach
@@ -119,7 +119,7 @@
                 <div class="grid grid-cols-2 gap-4">
                     <div>
                         <label class="block text-sm font-medium text-slate-700 dark:text-stone-300 mb-1">Tur</label>
-                        <select wire:model.live="type" class="w-full rounded-lg border-stone-300/90 dark:border-stone-600/60 dark:bg-stone-800/55 text-sm">
+                        <select wire:model.live="type" class="w-full rounded-lg border-stone-300/90 dark:border-stone-600/60 bg-white dark:bg-stone-800/55 text-slate-900 dark:text-stone-50 text-sm">
                             <option value="breast_left">Sol Gogus</option>
                             <option value="breast_right">Sag Gogus</option>
                             <option value="bottle">Biberon</option>
@@ -128,28 +128,28 @@
                     </div>
                     <div>
                         <label class="block text-sm font-medium text-slate-700 dark:text-stone-300 mb-1">Baslangic</label>
-                        <input type="datetime-local" wire:model="startedAt" class="w-full rounded-lg border-stone-300/90 dark:border-stone-600/60 dark:bg-stone-800/55 text-sm">
+                        <input type="datetime-local" wire:model="startedAt" class="w-full rounded-lg border-stone-300/90 dark:border-stone-600/60 bg-white dark:bg-stone-800/55 text-slate-900 dark:text-stone-50 text-sm">
                     </div>
                     <div>
                         <label class="block text-sm font-medium text-slate-700 dark:text-stone-300 mb-1">Bitis</label>
-                        <input type="datetime-local" wire:model="endedAt" class="w-full rounded-lg border-stone-300/90 dark:border-stone-600/60 dark:bg-stone-800/55 text-sm">
+                        <input type="datetime-local" wire:model="endedAt" class="w-full rounded-lg border-stone-300/90 dark:border-stone-600/60 bg-white dark:bg-stone-800/55 text-slate-900 dark:text-stone-50 text-sm">
                     </div>
                     @if($type === 'bottle' || $type === 'solid')
                     <div>
                         <label class="block text-sm font-medium text-slate-700 dark:text-stone-300 mb-1">Miktar (ml)</label>
-                        <input type="number" wire:model="amountMl" class="w-full rounded-lg border-stone-300/90 dark:border-stone-600/60 dark:bg-stone-800/55 text-sm" min="0" step="10" placeholder="{{ $type === 'solid' ? 'Opsiyonel' : '' }}">
+                        <input type="number" wire:model="amountMl" class="w-full rounded-lg border-stone-300/90 dark:border-stone-600/60 bg-white dark:bg-stone-800/55 text-slate-900 dark:text-stone-50 text-sm" min="0" step="10" placeholder="{{ $type === 'solid' ? 'Opsiyonel' : '' }}">
                     </div>
                     @endif
                     @if($type === 'solid')
                     <div>
                         <label class="block text-sm font-medium text-slate-700 dark:text-stone-300 mb-1">Yemek</label>
-                        <input type="text" wire:model="foodName" class="w-full rounded-lg border-stone-300/90 dark:border-stone-600/60 dark:bg-stone-800/55 text-sm" placeholder="Havuc puresi...">
+                        <input type="text" wire:model="foodName" class="w-full rounded-lg border-stone-300/90 dark:border-stone-600/60 bg-white dark:bg-stone-800/55 text-slate-900 dark:text-stone-50 text-sm" placeholder="Havuc puresi...">
                     </div>
                     @endif
                 </div>
                 <div>
                     <label class="block text-sm font-medium text-slate-700 dark:text-stone-300 mb-1">Not</label>
-                    <textarea wire:model="notes" rows="2" class="w-full rounded-lg border-stone-300/90 dark:border-stone-600/60 dark:bg-stone-800/55 text-sm" placeholder="Opsiyonel not..."></textarea>
+                    <textarea wire:model="notes" rows="2" class="w-full rounded-lg border-stone-300/90 dark:border-stone-600/60 bg-white dark:bg-stone-800/55 text-slate-900 dark:text-stone-50 text-sm" placeholder="Opsiyonel not..."></textarea>
                 </div>
                 <div class="flex gap-3">
                     <button type="submit" class="px-4 py-2 bg-slate-700 hover:bg-slate-800 text-white rounded-lg text-sm font-medium">Kaydet</button>

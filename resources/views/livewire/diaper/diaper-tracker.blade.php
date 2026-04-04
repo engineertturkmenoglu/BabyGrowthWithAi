@@ -88,7 +88,7 @@
                 <div class="grid grid-cols-2 gap-4">
                     <div>
                         <label class="block text-sm font-medium text-slate-700 dark:text-stone-300 mb-1">Tur</label>
-                        <select wire:model="type" class="w-full rounded-lg border-stone-300/90 dark:border-stone-600/60 dark:bg-stone-800/55 text-sm">
+                        <select wire:model="type" class="w-full rounded-lg border-stone-300/90 dark:border-stone-600/60 bg-white dark:bg-stone-800/55 text-slate-900 dark:text-stone-50 text-sm">
                             <option value="wet">Islak</option>
                             <option value="dirty">Kirli</option>
                             <option value="both">Islak + Kirli</option>
@@ -97,11 +97,11 @@
                     </div>
                     <div>
                         <label class="block text-sm font-medium text-slate-700 dark:text-stone-300 mb-1">Zaman</label>
-                        <input type="datetime-local" wire:model="changedAt" class="w-full rounded-lg border-stone-300/90 dark:border-stone-600/60 dark:bg-stone-800/55 text-sm">
+                        <input type="datetime-local" wire:model="changedAt" class="w-full rounded-lg border-stone-300/90 dark:border-stone-600/60 bg-white dark:bg-stone-800/55 text-slate-900 dark:text-stone-50 text-sm">
                     </div>
                     <div>
                         <label class="block text-sm font-medium text-slate-700 dark:text-stone-300 mb-1">Renk</label>
-                        <select wire:model="color" class="w-full rounded-lg border-stone-300/90 dark:border-stone-600/60 dark:bg-stone-800/55 text-sm">
+                        <select wire:model="color" class="w-full rounded-lg border-stone-300/90 dark:border-stone-600/60 bg-white dark:bg-stone-800/55 text-slate-900 dark:text-stone-50 text-sm">
                             <option value="">Belirtilmemis</option>
                             <option value="yellow">Sari</option>
                             <option value="green">Yesil</option>
@@ -113,7 +113,7 @@
                 </div>
                 <div>
                     <label class="block text-sm font-medium text-slate-700 dark:text-stone-300 mb-1">Not</label>
-                    <textarea wire:model="notes" rows="2" class="w-full rounded-lg border-stone-300/90 dark:border-stone-600/60 dark:bg-stone-800/55 text-sm" placeholder="Opsiyonel not..."></textarea>
+                    <textarea wire:model="notes" rows="2" class="w-full rounded-lg border-stone-300/90 dark:border-stone-600/60 bg-white dark:bg-stone-800/55 text-slate-900 dark:text-stone-50 text-sm" placeholder="Opsiyonel not..."></textarea>
                 </div>
                 <div class="flex gap-3">
                     <button type="submit" class="px-4 py-2 bg-slate-700 hover:bg-slate-800 text-white rounded-lg text-sm font-medium">Kaydet</button>

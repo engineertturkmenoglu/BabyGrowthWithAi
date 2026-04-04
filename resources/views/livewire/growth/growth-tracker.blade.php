@@ -62,8 +62,8 @@
                     <h3 class="text-base font-semibold text-slate-900 dark:text-stone-50 shrink-0">Buyume Grafigi (WHO)</h3>
                     <div class="flex gap-2 overflow-x-auto pb-1 sm:pb-0 -mx-1 px-1 sm:mx-0 sm:px-0">
                         @foreach(['weight' => 'Kilo', 'height' => 'Boy', 'head_circumference' => 'Bas'] as $key => $label)
-                        <button wire:click="setChart('{{ $key }}')"
-                            class="shrink-0 px-3 py-1.5 text-xs font-medium rounded-lg transition-colors {{ $activeChart === $key ? 'bg-slate-200 dark:bg-slate-700 text-slate-900 dark:text-white' : 'text-slate-500 dark:text-stone-400 hover:bg-stone-100 dark:hover:bg-stone-700/55' }}">
+                        <button type="button" wire:click="setChart('{{ $key }}')"
+                            class="shrink-0 px-3 py-1.5 text-xs font-medium rounded-lg transition-colors border border-transparent {{ $activeChart === $key ? 'bg-slate-200 dark:bg-slate-700 text-slate-900 dark:text-stone-50 border-slate-300/60 dark:border-slate-600' : 'text-slate-700 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-700/55' }}">
                             {{ $label }}
                         </button>
                         @endforeach
@@ -103,24 +103,24 @@
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
                     <div>
                         <label class="block text-sm font-medium text-slate-700 dark:text-stone-300 mb-1">Tarih</label>
-                        <input type="date" wire:model="measuredAt" class="w-full rounded-lg border-stone-300/90 dark:border-stone-600/60 dark:bg-stone-800/55 text-sm">
+                        <input type="date" wire:model="measuredAt" class="w-full rounded-lg border-stone-300/90 dark:border-stone-600/60 bg-white dark:bg-stone-800/55 text-slate-900 dark:text-stone-50 text-sm">
                     </div>
                     <div>
                         <label class="block text-sm font-medium text-slate-700 dark:text-stone-300 mb-1">Kilo (kg)</label>
-                        <input type="number" wire:model="weightKg" step="0.01" min="0" max="30" class="w-full rounded-lg border-stone-300/90 dark:border-stone-600/60 dark:bg-stone-800/55 text-sm" placeholder="3.50">
+                        <input type="number" wire:model="weightKg" step="0.01" min="0" max="30" class="w-full rounded-lg border-stone-300/90 dark:border-stone-600/60 bg-white dark:bg-stone-800/55 text-slate-900 dark:text-stone-50 text-sm" placeholder="3.50">
                     </div>
                     <div>
                         <label class="block text-sm font-medium text-slate-700 dark:text-stone-300 mb-1">Boy (cm)</label>
-                        <input type="number" wire:model="heightCm" step="0.1" min="0" max="120" class="w-full rounded-lg border-stone-300/90 dark:border-stone-600/60 dark:bg-stone-800/55 text-sm" placeholder="50.0">
+                        <input type="number" wire:model="heightCm" step="0.1" min="0" max="120" class="w-full rounded-lg border-stone-300/90 dark:border-stone-600/60 bg-white dark:bg-stone-800/55 text-slate-900 dark:text-stone-50 text-sm" placeholder="50.0">
                     </div>
                     <div>
                         <label class="block text-sm font-medium text-slate-700 dark:text-stone-300 mb-1">Bas Cevresi (cm)</label>
-                        <input type="number" wire:model="headCircumferenceCm" step="0.1" min="0" max="60" class="w-full rounded-lg border-stone-300/90 dark:border-stone-600/60 dark:bg-stone-800/55 text-sm" placeholder="34.5">
+                        <input type="number" wire:model="headCircumferenceCm" step="0.1" min="0" max="60" class="w-full rounded-lg border-stone-300/90 dark:border-stone-600/60 bg-white dark:bg-stone-800/55 text-slate-900 dark:text-stone-50 text-sm" placeholder="34.5">
                     </div>
                 </div>
                 <div>
                     <label class="block text-sm font-medium text-slate-700 dark:text-stone-300 mb-1">Not</label>
-                    <textarea wire:model="notes" rows="2" class="w-full rounded-lg border-stone-300/90 dark:border-stone-600/60 dark:bg-stone-800/55 text-sm" placeholder="Doktor kontrolu notlari..."></textarea>
+                    <textarea wire:model="notes" rows="2" class="w-full rounded-lg border-stone-300/90 dark:border-stone-600/60 bg-white dark:bg-stone-800/55 text-slate-900 dark:text-stone-50 text-sm" placeholder="Doktor kontrolu notlari..."></textarea>
                 </div>
                 <div class="flex gap-3">
                     <button type="submit" class="px-4 py-2 bg-slate-700 hover:bg-slate-800 text-white rounded-lg text-sm font-medium">Kaydet</button>
