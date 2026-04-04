@@ -3,7 +3,7 @@
         <div>
             <h3 class="text-lg font-semibold text-gray-900 dark:text-white">{{ __('messages.babies') }}</h3>
         </div>
-        <button wire:click="openForm" class="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl transition-colors shadow-sm">
+        <button wire:click="openForm" class="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-slate-700 hover:bg-slate-800 rounded-xl transition-colors shadow-sm">
             <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
             </svg>
@@ -13,14 +13,14 @@
 
     @if($babies->isEmpty())
         <div class="flex flex-col items-center justify-center py-16 text-center">
-            <div class="flex items-center justify-center w-20 h-20 mb-6 rounded-3xl bg-indigo-100 dark:bg-indigo-900">
-                <svg xmlns="http://www.w3.org/2000/svg" class="w-10 h-10 text-indigo-600 dark:text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+            <div class="flex items-center justify-center w-20 h-20 mb-6 rounded-3xl bg-slate-100 dark:bg-slate-800 ring-1 ring-slate-200/80 dark:ring-slate-600">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-10 h-10 text-slate-600 dark:text-slate-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M15.182 15.182a4.5 4.5 0 01-6.364 0M21 12a9 9 0 11-18 0 9 9 0 0118 0zM9.75 9.75c0 .414-.168.75-.375.75S9 10.164 9 9.75 9.168 9 9.375 9s.375.336.375.75zm-.375 0h.008v.015h-.008V9.75zm5.625 0c0 .414-.168.75-.375.75s-.375-.336-.375-.75.168-.75.375-.75.375.336.375.75zm-.375 0h.008v.015h-.008V9.75z" />
                 </svg>
             </div>
             <h2 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">{{ __('messages.no_babies') }}</h2>
             <p class="text-gray-500 dark:text-gray-400 mb-6 max-w-sm">Bebeginizi ekleyin ve yasina uygun uyku programini hemen gorun.</p>
-            <button wire:click="openForm" class="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl transition-colors shadow-lg shadow-indigo-500/25">
+            <button wire:click="openForm" class="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-slate-700 hover:bg-slate-800 rounded-xl transition-colors shadow-lg shadow-slate-900/15 dark:shadow-black/30">
                 {{ __('messages.add_baby') }}
             </button>
         </div>
@@ -38,7 +38,7 @@
                 <!-- Baby Card -->
                 <div class="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm overflow-hidden">
                     <!-- Header with Age -->
-                    <div class="p-5 bg-gradient-to-r {{ $baby->gender === 'female' ? 'from-pink-500 to-rose-500' : 'from-blue-500 to-indigo-500' }} text-white relative overflow-hidden">
+                    <div class="p-5 bg-slate-800 dark:bg-slate-900 text-white relative overflow-hidden border-b border-slate-700">
                         <div class="absolute top-0 right-0 w-40 h-40 bg-white/5 rounded-full -translate-y-1/2 translate-x-1/4"></div>
                         <div class="relative z-10 flex items-center justify-between">
                             <div class="flex items-center gap-4">
@@ -115,13 +115,13 @@
                     <!-- Info Sections -->
                     <div class="p-5 grid gap-4 sm:grid-cols-2">
                         <!-- Milestones -->
-                        <div class="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-100 dark:border-emerald-900/50">
+                        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700">
                             <h5 class="text-sm font-semibold text-gray-900 dark:text-white mb-2">{{ __('messages.milestones') }}</h5>
                             @if(!empty($devInfo['milestones']))
                             <div class="space-y-1.5">
                                 @foreach($devInfo['milestones'] as $ms)
                                 <label class="flex items-center gap-2 text-xs text-gray-600 dark:text-gray-400 cursor-pointer">
-                                    <input type="checkbox" class="w-3.5 h-3.5 rounded border-gray-300 text-emerald-500 focus:ring-emerald-500">
+                                    <input type="checkbox" class="w-3.5 h-3.5 rounded border-gray-300 text-slate-600 focus:ring-slate-500">
                                     {{ $ms['text'] }}
                                 </label>
                                 @endforeach
@@ -130,7 +130,7 @@
                         </div>
 
                         <!-- Feeding Info -->
-                        <div class="p-4 rounded-xl bg-orange-50 dark:bg-orange-950/30 border border-orange-100 dark:border-orange-900/50">
+                        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700">
                             <h5 class="text-sm font-semibold text-gray-900 dark:text-white mb-2">Beslenme</h5>
                             @php $feeding = $devInfo['feeding']; @endphp
                             <div class="space-y-1.5 text-xs text-gray-600 dark:text-gray-400">
@@ -143,14 +143,14 @@
                         </div>
 
                         <!-- Development Overview -->
-                        <div class="p-4 rounded-xl bg-purple-50 dark:bg-purple-950/30 border border-purple-100 dark:border-purple-900/50">
+                        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700">
                             <h5 class="text-sm font-semibold text-gray-900 dark:text-white mb-2">{{ __('messages.development_stage') }}</h5>
                             <div class="space-y-2">
                                 @foreach(['motor' => 'Motor', 'cognitive' => 'Bilissel', 'social' => 'Sosyal', 'language' => 'Dil'] as $key => $label)
                                     @php $items = $devInfo['development'][$key] ?? []; @endphp
                                     @if(!empty($items))
                                     <div>
-                                        <p class="text-xs font-medium text-purple-700 dark:text-purple-400">{{ $label }}:</p>
+                                        <p class="text-xs font-medium text-slate-700 dark:text-slate-300">{{ $label }}:</p>
                                         <p class="text-xs text-gray-600 dark:text-gray-400">{{ $items[0] ?? '' }}</p>
                                     </div>
                                     @endif
@@ -159,12 +159,12 @@
                         </div>
 
                         <!-- Tips -->
-                        <div class="p-4 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-100 dark:border-amber-900/50">
+                        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700">
                             <h5 class="text-sm font-semibold text-gray-900 dark:text-white mb-2">{{ __('messages.age_based_tips') }}</h5>
                             <ul class="space-y-1.5">
                                 @foreach($devInfo['tips'] as $tip)
                                 <li class="flex items-start gap-2 text-xs text-gray-600 dark:text-gray-400">
-                                    <svg class="w-3.5 h-3.5 text-amber-500 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18v-5.25m0 0a6.01 6.01 0 001.5-.189m-1.5.189a6.01 6.01 0 01-1.5-.189m3.75 7.478a12.06 12.06 0 01-4.5 0m3.75 2.383a14.406 14.406 0 01-3 0M14.25 18v-.192c0-.983.658-1.823 1.508-2.316a7.5 7.5 0 10-7.517 0c.85.493 1.509 1.333 1.509 2.316V18" /></svg>
+                                    <svg class="w-3.5 h-3.5 text-slate-500 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18v-5.25m0 0a6.01 6.01 0 001.5-.189m-1.5.189a6.01 6.01 0 01-1.5-.189m3.75 7.478a12.06 12.06 0 01-4.5 0m3.75 2.383a14.406 14.406 0 01-3 0M14.25 18v-.192c0-.983.658-1.823 1.508-2.316a7.5 7.5 0 10-7.517 0c.85.493 1.509 1.333 1.509 2.316V18" /></svg>
                                     {{ $tip }}
                                 </li>
                                 @endforeach
@@ -176,11 +176,11 @@
                     <div class="px-5 pb-5 grid gap-4 sm:grid-cols-2">
                         <!-- Recommended Activities -->
                         @if(!empty($devInfo['activities']))
-                        <div class="p-4 rounded-xl bg-violet-50 dark:bg-violet-950/30 border border-violet-100 dark:border-violet-900/50">
+                        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700">
                             <h5 class="text-sm font-semibold text-gray-900 dark:text-white mb-2">Onerilen Aktiviteler</h5>
                             <div class="flex flex-wrap gap-1.5">
                                 @foreach($devInfo['activities'] as $act)
-                                <span class="inline-flex items-center px-2 py-1 rounded-full text-xs bg-violet-100 dark:bg-violet-900/50 text-violet-700 dark:text-violet-400">{{ $act }}</span>
+                                <span class="inline-flex items-center px-2 py-1 rounded-full text-xs bg-slate-200/80 dark:bg-slate-700 text-slate-800 dark:text-slate-100">{{ $act }}</span>
                                 @endforeach
                             </div>
                         </div>
@@ -205,15 +205,15 @@
                     <!-- Quick Links -->
                     <div class="px-5 pb-5">
                         <div class="flex flex-wrap gap-2">
-                            <a href="{{ route('daily-plan') }}" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-indigo-700 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/30 rounded-lg hover:bg-indigo-100 dark:hover:bg-indigo-950/50 transition-colors">
+                            <a href="{{ route('daily-plan') }}" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
                                 <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" /></svg>
                                 Gunluk Plan
                             </a>
-                            <a href="{{ route('development.index') }}" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/30 rounded-lg hover:bg-emerald-100 dark:hover:bg-emerald-950/50 transition-colors">
+                            <a href="{{ route('development.index') }}" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
                                 <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" /></svg>
                                 Gelisim Takvimi
                             </a>
-                            <a href="{{ route('sleep.index') }}" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-purple-700 dark:text-purple-400 bg-purple-50 dark:bg-purple-950/30 rounded-lg hover:bg-purple-100 dark:hover:bg-purple-950/50 transition-colors">
+                            <a href="{{ route('sleep.index') }}" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
                                 <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" /></svg>
                                 Uyku Takibi
                             </a>
@@ -241,22 +241,22 @@
             <form wire:submit="save" class="p-6 space-y-4">
                 <div>
                     <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{{ __('messages.baby_name') }}</label>
-                    <input type="text" wire:model="name" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-colors" placeholder="{{ __('messages.baby_name') }}">
+                    <input type="text" wire:model="name" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-slate-500 focus:border-slate-500 transition-colors" placeholder="{{ __('messages.baby_name') }}">
                     @error('name') <p class="mt-1 text-sm text-red-500">{{ $message }}</p> @enderror
                 </div>
                 <div>
                     <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{{ __('messages.birth_date') }}</label>
-                    <input type="date" wire:model="birth_date" max="{{ date('Y-m-d') }}" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-colors">
+                    <input type="date" wire:model="birth_date" max="{{ date('Y-m-d') }}" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-slate-500 focus:border-slate-500 transition-colors">
                     @error('birth_date') <p class="mt-1 text-sm text-red-500">{{ $message }}</p> @enderror
                 </div>
                 <div>
                     <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{{ __('messages.gender') }}</label>
                     <div class="flex gap-3">
-                        <label class="flex-1 flex items-center gap-3 px-4 py-3 rounded-xl border cursor-pointer transition-colors {{ $gender === 'male' ? 'border-blue-500 bg-blue-50 dark:bg-blue-950' : 'border-gray-300 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800' }}">
+                        <label class="flex-1 flex items-center gap-3 px-4 py-3 rounded-xl border cursor-pointer transition-colors {{ $gender === 'male' ? 'border-slate-600 bg-slate-100 dark:bg-slate-800' : 'border-gray-300 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800' }}">
                             <input type="radio" wire:model="gender" value="male" class="sr-only">
                             <span class="text-sm font-medium text-gray-700 dark:text-gray-300">{{ __('messages.gender_male') }}</span>
                         </label>
-                        <label class="flex-1 flex items-center gap-3 px-4 py-3 rounded-xl border cursor-pointer transition-colors {{ $gender === 'female' ? 'border-pink-500 bg-pink-50 dark:bg-pink-950' : 'border-gray-300 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800' }}">
+                        <label class="flex-1 flex items-center gap-3 px-4 py-3 rounded-xl border cursor-pointer transition-colors {{ $gender === 'female' ? 'border-slate-600 bg-slate-100 dark:bg-slate-800' : 'border-gray-300 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800' }}">
                             <input type="radio" wire:model="gender" value="female" class="sr-only">
                             <span class="text-sm font-medium text-gray-700 dark:text-gray-300">{{ __('messages.gender_female') }}</span>
                         </label>
@@ -266,7 +266,7 @@
                     <button type="button" wire:click="$set('showForm', false)" class="flex-1 px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 rounded-xl transition-colors">
                         {{ __('messages.cancel') }}
                     </button>
-                    <button type="submit" class="flex-1 px-4 py-2.5 text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl transition-colors shadow-sm">
+                    <button type="submit" class="flex-1 px-4 py-2.5 text-sm font-medium text-white bg-slate-700 hover:bg-slate-800 rounded-xl transition-colors shadow-sm">
                         {{ $editing ? __('messages.update') : __('messages.create') }}
                     </button>
                 </div>

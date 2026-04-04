@@ -16,7 +16,7 @@
 
         @livewireStyles
     </head>
-    <body class="h-full font-sans antialiased bg-gray-50 dark:bg-gray-950" x-data="{ sidebarOpen: false }">
+    <body class="h-full font-sans antialiased bg-stone-50 dark:bg-gray-950" x-data="{ sidebarOpen: false }">
         <div class="min-h-full">
             <!-- Mobile sidebar overlay -->
             <div x-show="sidebarOpen" x-transition:enter="transition-opacity ease-linear duration-300"
@@ -33,7 +33,7 @@
 
                 <!-- Logo -->
                 <div style="flex-shrink:0;" class="flex items-center gap-3 h-14 px-5 border-b border-gray-200 dark:border-gray-800">
-                    <div class="flex items-center justify-center w-8 h-8 rounded-lg bg-indigo-600 text-white">
+                    <div class="flex items-center justify-center w-8 h-8 rounded-lg bg-slate-700 text-white shadow-sm">
                         <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
                         </svg>
@@ -54,7 +54,7 @@
                 <!-- Navigation - sadece Dashboard (modüller dashboard'da) -->
                 <nav style="flex:1;min-height:0;overflow-y:auto;" class="px-3 py-3 space-y-0.5">
                     <a href="{{ route('dashboard') }}"
-                       class="flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-lg transition-colors {{ request()->routeIs('dashboard') ? 'bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300' : 'text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800' }}">
+                       class="flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-lg transition-colors {{ request()->routeIs('dashboard') ? 'bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white' : 'text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800' }}">
                         <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
                             <path stroke-linecap="round" stroke-linejoin="round" d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />
                         </svg>
@@ -66,11 +66,11 @@
                 @auth
                 @unless(auth()->user()->isPremium())
                 <div style="flex-shrink:0;" class="px-3 pb-2">
-                    <a href="{{ route('pricing') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-gradient-to-r from-indigo-500 to-purple-600 text-white hover:from-indigo-600 hover:to-purple-700 transition-all">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.455 2.456L21.75 6l-1.036.259a3.375 3.375 0 00-2.455 2.456z" /></svg>
+                    <a href="{{ route('pricing') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-800/80 text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-slate-600 dark:text-slate-300 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.455 2.456L21.75 6l-1.036.259a3.375 3.375 0 00-2.455 2.456z" /></svg>
                         <div>
                             <p class="text-xs font-semibold">{{ __('messages.upgrade_premium') }}</p>
-                            <p class="text-xs text-indigo-200">Sinirsiz AI Koc</p>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">Sınırsız AI Koç</p>
                         </div>
                     </a>
                 </div>
@@ -80,7 +80,7 @@
                 <!-- User Info - compact -->
                 @auth
                 <div style="flex-shrink:0;" class="flex items-center gap-3 px-4 py-3 border-t border-gray-200 dark:border-gray-800">
-                    <div class="flex items-center justify-center w-8 h-8 rounded-full bg-indigo-100 dark:bg-indigo-900 text-indigo-600 dark:text-indigo-400 text-xs font-semibold">
+                    <div class="flex items-center justify-center w-8 h-8 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold">
                         {{ substr(auth()->user()->name, 0, 1) }}
                     </div>
                     <div class="flex-1 min-w-0">
@@ -121,8 +121,8 @@
 
                     <!-- Language Switcher -->
                     <div class="flex items-center gap-2">
-                        <a href="?lang=tr" class="px-2 py-1 text-xs font-medium rounded {{ app()->getLocale() === 'tr' ? 'bg-indigo-100 dark:bg-indigo-900 text-indigo-700 dark:text-indigo-300' : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300' }}">TR</a>
-                        <a href="?lang=en" class="px-2 py-1 text-xs font-medium rounded {{ app()->getLocale() === 'en' ? 'bg-indigo-100 dark:bg-indigo-900 text-indigo-700 dark:text-indigo-300' : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300' }}">EN</a>
+                        <a href="?lang=tr" class="px-2 py-1 text-xs font-medium rounded {{ app()->getLocale() === 'tr' ? 'bg-slate-200 dark:bg-slate-600 text-slate-900 dark:text-white' : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300' }}">TR</a>
+                        <a href="?lang=en" class="px-2 py-1 text-xs font-medium rounded {{ app()->getLocale() === 'en' ? 'bg-slate-200 dark:bg-slate-600 text-slate-900 dark:text-white' : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300' }}">EN</a>
                     </div>
 
                     <!-- Dark Mode Toggle -->

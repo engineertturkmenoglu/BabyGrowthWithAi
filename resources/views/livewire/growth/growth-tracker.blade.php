@@ -2,7 +2,7 @@
     @if(!$baby)
         <div class="text-center py-12">
             <p class="text-gray-500 dark:text-gray-400">Lutfen once bir bebek ekleyin.</p>
-            <a href="{{ route('babies.index') }}" class="mt-4 inline-flex items-center gap-2 px-4 py-2 bg-indigo-600 text-white rounded-lg text-sm font-medium hover:bg-indigo-700">Bebek Ekle</a>
+            <a href="{{ route('babies.index') }}" class="mt-4 inline-flex items-center gap-2 px-4 py-2 bg-slate-700 text-white rounded-lg text-sm font-medium hover:bg-slate-800">Bebek Ekle</a>
         </div>
     @else
         <!-- Latest Summary -->
@@ -11,23 +11,23 @@
             @if(isset($summary['weight']))
             <div class="p-5 bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm">
                 <div class="flex items-center gap-3 mb-2">
-                    <div class="w-10 h-10 rounded-xl bg-blue-100 dark:bg-blue-900 flex items-center justify-center">
-                        <svg class="w-5 h-5 text-blue-600 dark:text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v17.25m0 0c-1.472 0-2.882.265-4.185.75M12 20.25c1.472 0 2.882.265 4.185.75M18.75 4.97A48.416 48.416 0 0012 4.5c-2.291 0-4.545.16-6.75.47m13.5 0c1.01.143 2.01.317 3 .52m-3-.52l2.62 10.726c.122.499-.106 1.028-.589 1.202a5.988 5.988 0 01-2.031.352 5.988 5.988 0 01-2.031-.352c-.483-.174-.711-.703-.59-1.202L18.75 4.971zm-16.5.52c.99-.203 1.99-.377 3-.52m0 0l2.62 10.726c.122.499-.106 1.028-.589 1.202a5.989 5.989 0 01-2.031.352 5.989 5.989 0 01-2.031-.352c-.483-.174-.711-.703-.59-1.202L5.25 4.971z" /></svg>
+                    <div class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 ring-1 ring-slate-200/80 dark:ring-slate-600 flex items-center justify-center">
+                        <svg class="w-5 h-5 text-slate-600 dark:text-slate-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v17.25m0 0c-1.472 0-2.882.265-4.185.75M12 20.25c1.472 0 2.882.265 4.185.75M18.75 4.97A48.416 48.416 0 0012 4.5c-2.291 0-4.545.16-6.75.47m13.5 0c1.01.143 2.01.317 3 .52m-3-.52l2.62 10.726c.122.499-.106 1.028-.589 1.202a5.988 5.988 0 01-2.031.352 5.988 5.988 0 01-2.031-.352c-.483-.174-.711-.703-.59-1.202L18.75 4.971zm-16.5.52c.99-.203 1.99-.377 3-.52m0 0l2.62 10.726c.122.499-.106 1.028-.589 1.202a5.989 5.989 0 01-2.031.352 5.989 5.989 0 01-2.031-.352c-.483-.174-.711-.703-.59-1.202L5.25 4.971z" /></svg>
                     </div>
                     <div>
                         <p class="text-xs text-gray-500 dark:text-gray-400">Kilo</p>
                         <p class="text-xl font-bold text-gray-900 dark:text-white">{{ $summary['weight']['value'] }} kg</p>
                     </div>
                 </div>
-                <p class="text-xs font-medium text-blue-600 dark:text-blue-400">Persentil: {{ $summary['weight']['percentile'] }}</p>
+                <p class="text-xs font-medium text-slate-600 dark:text-slate-400">Persentil: {{ $summary['weight']['percentile'] }}</p>
             </div>
             @endif
 
             @if(isset($summary['height']))
             <div class="p-5 bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm">
                 <div class="flex items-center gap-3 mb-2">
-                    <div class="w-10 h-10 rounded-xl bg-green-100 dark:bg-green-900 flex items-center justify-center">
-                        <svg class="w-5 h-5 text-green-600 dark:text-green-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7.5L7.5 3m0 0L12 7.5M7.5 3v13.5m13.5-4.5L16.5 7.5m0 0L12 12m4.5-4.5V21" /></svg>
+                    <div class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 ring-1 ring-slate-200/80 dark:ring-slate-600 flex items-center justify-center">
+                        <svg class="w-5 h-5 text-slate-600 dark:text-slate-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7.5L7.5 3m0 0L12 7.5M7.5 3v13.5m13.5-4.5L16.5 7.5m0 0L12 12m4.5-4.5V21" /></svg>
                     </div>
                     <div>
                         <p class="text-xs text-gray-500 dark:text-gray-400">Boy</p>
@@ -41,15 +41,15 @@
             @if(isset($summary['head']))
             <div class="p-5 bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm">
                 <div class="flex items-center gap-3 mb-2">
-                    <div class="w-10 h-10 rounded-xl bg-purple-100 dark:bg-purple-900 flex items-center justify-center">
-                        <svg class="w-5 h-5 text-purple-600 dark:text-purple-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15.182 15.182a4.5 4.5 0 01-6.364 0M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                    <div class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 ring-1 ring-slate-200/80 dark:ring-slate-600 flex items-center justify-center">
+                        <svg class="w-5 h-5 text-slate-600 dark:text-slate-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15.182 15.182a4.5 4.5 0 01-6.364 0M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
                     </div>
                     <div>
                         <p class="text-xs text-gray-500 dark:text-gray-400">Bas Cevresi</p>
                         <p class="text-xl font-bold text-gray-900 dark:text-white">{{ $summary['head']['value'] }} cm</p>
                     </div>
                 </div>
-                <p class="text-xs font-medium text-purple-600 dark:text-purple-400">Persentil: {{ $summary['head']['percentile'] }}</p>
+                <p class="text-xs font-medium text-slate-600 dark:text-slate-400">Persentil: {{ $summary['head']['percentile'] }}</p>
             </div>
             @endif
         </div>
@@ -63,7 +63,7 @@
                     <div class="flex gap-2 overflow-x-auto pb-1 sm:pb-0 -mx-1 px-1 sm:mx-0 sm:px-0">
                         @foreach(['weight' => 'Kilo', 'height' => 'Boy', 'head_circumference' => 'Bas'] as $key => $label)
                         <button wire:click="setChart('{{ $key }}')"
-                            class="shrink-0 px-3 py-1.5 text-xs font-medium rounded-lg transition-colors {{ $activeChart === $key ? 'bg-indigo-100 dark:bg-indigo-900 text-indigo-700 dark:text-indigo-300' : 'text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800' }}">
+                            class="shrink-0 px-3 py-1.5 text-xs font-medium rounded-lg transition-colors {{ $activeChart === $key ? 'bg-slate-200 dark:bg-slate-700 text-slate-900 dark:text-white' : 'text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800' }}">
                             {{ $label }}
                         </button>
                         @endforeach
@@ -81,15 +81,15 @@
                 </div>
                 <div class="mt-3 flex flex-wrap items-center gap-4 text-xs text-gray-500 dark:text-gray-400">
                     <span class="flex items-center gap-1"><span class="w-3 h-0.5 bg-gray-300 rounded"></span>P3 - P97 Araligi</span>
-                    <span class="flex items-center gap-1"><span class="w-3 h-0.5 bg-indigo-400 rounded"></span>P50 (Ortalama)</span>
-                    <span class="flex items-center gap-1"><span class="w-3 h-3 bg-indigo-600 rounded-full"></span>Bebeginiz</span>
+                    <span class="flex items-center gap-1"><span class="w-3 h-0.5 bg-slate-400 rounded"></span>P50 (Ortalama)</span>
+                    <span class="flex items-center gap-1"><span class="w-3 h-3 bg-slate-700 rounded-full"></span>Bebeginiz</span>
                 </div>
             </div>
         </div>
 
         <!-- Add Record Button -->
         <div class="flex justify-end mb-4">
-            <button wire:click="$toggle('showForm')" class="inline-flex items-center gap-2 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-sm font-medium transition-colors">
+            <button wire:click="$toggle('showForm')" class="inline-flex items-center gap-2 px-4 py-2 bg-slate-700 hover:bg-slate-800 text-white rounded-lg text-sm font-medium transition-colors">
                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" /></svg>
                 Olcum Ekle
             </button>
@@ -123,7 +123,7 @@
                     <textarea wire:model="notes" rows="2" class="w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-800 text-sm" placeholder="Doktor kontrolu notlari..."></textarea>
                 </div>
                 <div class="flex gap-3">
-                    <button type="submit" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-sm font-medium">Kaydet</button>
+                    <button type="submit" class="px-4 py-2 bg-slate-700 hover:bg-slate-800 text-white rounded-lg text-sm font-medium">Kaydet</button>
                     <button type="button" wire:click="$set('showForm', false)" class="px-4 py-2 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-lg text-sm font-medium hover:bg-gray-200 dark:hover:bg-gray-700">Iptal</button>
                 </div>
             </form>
@@ -133,11 +133,11 @@
         <!-- Records Table -->
         <!-- Growth Predictions -->
         @if($predictions)
-        <div class="bg-gradient-to-r from-violet-50 to-purple-50 dark:from-violet-950/20 dark:to-purple-950/20 rounded-2xl border border-violet-200 dark:border-violet-800 shadow-sm mb-6">
-            <div class="px-5 py-4 border-b border-violet-200 dark:border-violet-800">
+        <div class="bg-slate-50 dark:bg-slate-800/30 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm mb-6">
+            <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-700">
                 <div class="flex items-center gap-2">
-                    <svg class="w-5 h-5 text-violet-600 dark:text-violet-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3m0 0l.5 1.5m-.5-1.5h-9.5m0 0l-.5 1.5m.75-9l3-3 2.148 2.148A12.061 12.061 0 0116.5 7.605" /></svg>
-                    <h3 class="text-base font-semibold text-violet-800 dark:text-violet-300">Buyume Tahmini (6 Ay)</h3>
+                    <svg class="w-5 h-5 text-slate-600 dark:text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3m0 0l.5 1.5m-.5-1.5h-9.5m0 0l-.5 1.5m.75-9l3-3 2.148 2.148A12.061 12.061 0 0116.5 7.605" /></svg>
+                    <h3 class="text-base font-semibold text-slate-800 dark:text-slate-100">Buyume Tahmini (6 Ay)</h3>
                 </div>
             </div>
             <div class="p-5">
@@ -145,12 +145,12 @@
                     @foreach(['weight' => 'Kilo', 'height' => 'Boy', 'head' => 'Bas Cevresi'] as $key => $label)
                     @if(isset($predictions[$key]))
                     @php $p = $predictions[$key]; @endphp
-                    <div class="p-4 bg-white dark:bg-gray-900 rounded-xl border border-violet-100 dark:border-violet-900">
-                        <p class="text-xs text-violet-600 dark:text-violet-400 font-medium mb-1">{{ $label }}</p>
+                    <div class="p-4 bg-white dark:bg-gray-900 rounded-xl border border-slate-200 dark:border-slate-700">
+                        <p class="text-xs text-slate-600 dark:text-slate-400 font-medium mb-1">{{ $label }}</p>
                         <div class="flex items-end gap-2 mb-2">
                             <span class="text-lg font-bold text-gray-900 dark:text-white">{{ $p['current_value'] }}</span>
-                            <svg class="w-4 h-4 text-violet-400 mb-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" /></svg>
-                            <span class="text-lg font-bold text-violet-600 dark:text-violet-400">{{ $p['six_month_estimate'] }}</span>
+                            <svg class="w-4 h-4 text-slate-400 mb-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" /></svg>
+                            <span class="text-lg font-bold text-slate-700 dark:text-slate-200">{{ $p['six_month_estimate'] }}</span>
                             <span class="text-xs text-gray-500 dark:text-gray-400 mb-0.5">{{ $p['unit'] }}</span>
                         </div>
                         <p class="text-[10px] text-gray-400 dark:text-gray-500">Aylik artis: {{ $p['growth_rate'] > 0 ? '+' : '' }}{{ round($p['growth_rate'], 2) }} {{ $p['unit'] }}</p>
@@ -158,7 +158,7 @@
                     @endif
                     @endforeach
                 </div>
-                <p class="text-[10px] text-violet-500 dark:text-violet-500 mt-3 text-center">* Tahminler mevcut buyume hizina dayanmaktadir, kesin sonuc degildir.</p>
+                <p class="text-[10px] text-slate-500 dark:text-slate-400 mt-3 text-center">* Tahminler mevcut buyume hizina dayanmaktadir, kesin sonuc degildir.</p>
             </div>
         </div>
         @endif

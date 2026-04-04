@@ -92,10 +92,10 @@
     <div class="max-w-5xl mx-auto space-y-8">
 
         <!-- Hero -->
-        <div class="relative overflow-hidden p-6 sm:p-8 bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 rounded-2xl text-white">
+        <div class="relative overflow-hidden p-6 sm:p-8 bg-white dark:bg-gray-900 rounded-2xl border border-slate-200 dark:border-gray-800 shadow-sm">
             <div class="relative">
-                <h1 class="text-2xl sm:text-3xl font-bold mb-2">{{ __('messages.sleep_guide_title') }}</h1>
-                <p class="text-indigo-100 text-sm sm:text-base max-w-xl">{{ __('messages.sleep_guide_subtitle') }}</p>
+                <h1 class="text-2xl sm:text-3xl font-bold mb-2 text-gray-900 dark:text-white">{{ __('messages.sleep_guide_title') }}</h1>
+                <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base max-w-xl">{{ __('messages.sleep_guide_subtitle') }}</p>
             </div>
         </div>
 
@@ -105,7 +105,7 @@
             <div class="px-6 py-5 border-b border-gray-200 dark:border-gray-800">
                 <div class="flex items-center justify-between">
                     <h2 class="text-lg font-semibold text-gray-900 dark:text-white flex items-center gap-2">
-                        <svg class="w-5 h-5 text-violet-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z" /></svg>
+                        <svg class="w-5 h-5 text-slate-600 dark:text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z" /></svg>
                         {{ $baby->name }} - Uyku Rehberine Uyum
                     </h2>
                     <span class="text-xs text-gray-400">Son {{ $compliance['data_days'] }} gunluk veri</span>
@@ -265,13 +265,13 @@
             </div>
         </div>
         @elseif($baby)
-        <div class="p-5 rounded-2xl border border-indigo-200 dark:border-indigo-800" style="background-color: #eef2ff;">
+        <div class="p-5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/40">
             <div class="flex items-start gap-3">
-                <svg class="w-5 h-5 text-indigo-600 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" /></svg>
+                <svg class="w-5 h-5 text-slate-600 dark:text-slate-400 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" /></svg>
                 <div>
-                    <p class="text-sm font-semibold text-indigo-800 dark:text-indigo-300">Kisisel Uyum Raporu</p>
-                    <p class="text-xs text-indigo-700 dark:text-indigo-400 mt-1">Uyku kaydi eklemeye baslayin! En az 3 gunluk veri toplandiktan sonra bebeginizin uyku rehberine ne kadar uyum sagladigini burada goreceksiniz.</p>
-                    <a href="{{ route('sleep.index') }}" class="inline-flex items-center gap-1 mt-2 text-xs font-medium text-indigo-600 hover:underline">
+                    <p class="text-sm font-semibold text-slate-800 dark:text-slate-200">Kisisel Uyum Raporu</p>
+                    <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">Uyku kaydi eklemeye baslayin! En az 3 gunluk veri toplandiktan sonra bebeginizin uyku rehberine ne kadar uyum sagladigini burada goreceksiniz.</p>
+                    <a href="{{ route('sleep.index') }}" class="inline-flex items-center gap-1 mt-2 text-xs font-medium text-slate-700 dark:text-slate-300 hover:underline">
                         <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" /></svg>
                         Uyku Kaydi Ekle
                     </a>
@@ -284,7 +284,7 @@
         <div class="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm overflow-hidden">
             <div class="px-6 py-5 border-b border-gray-200 dark:border-gray-800">
                 <h2 class="text-lg font-semibold text-gray-900 dark:text-white flex items-center gap-2">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-indigo-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-slate-600 dark:text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
                     {{ __('messages.sleep_needs') }} - {{ __('messages.age_groups') }}
                 </h2>
             </div>
@@ -316,17 +316,17 @@
                 @endphp
                 @foreach($ageGroups as $idx => $group)
                 @php $isActive = ($idx === $babyAgeGroup); @endphp
-                <div class="px-6 py-4 transition-colors {{ $isActive ? 'bg-indigo-50 dark:bg-indigo-950/50 ring-1 ring-indigo-200 dark:ring-indigo-800' : 'hover:bg-gray-50 dark:hover:bg-gray-800/50' }}" x-data="{ open: {{ $isActive ? 'true' : 'false' }} }">
+                <div class="px-6 py-4 transition-colors {{ $isActive ? 'bg-slate-50 dark:bg-slate-800/40 ring-1 ring-slate-200 dark:ring-slate-600' : 'hover:bg-gray-50 dark:hover:bg-gray-800/50' }}" x-data="{ open: {{ $isActive ? 'true' : 'false' }} }">
                     <button @click="open = !open" class="flex items-center justify-between w-full text-left">
                         <div class="flex items-center gap-4">
-                            <div class="flex items-center justify-center w-12 h-12 rounded-xl {{ $isActive ? 'bg-indigo-200 dark:bg-indigo-800 ring-2 ring-indigo-500' : 'bg-indigo-100 dark:bg-indigo-900' }}">
-                                <span class="text-xs font-bold {{ $isActive ? 'text-indigo-800 dark:text-indigo-200' : 'text-indigo-600 dark:text-indigo-400' }} text-center leading-tight">{{ $group['age'] }}</span>
+                            <div class="flex items-center justify-center w-12 h-12 rounded-xl {{ $isActive ? 'bg-slate-200 dark:bg-slate-600 ring-2 ring-slate-400' : 'bg-slate-100 dark:bg-slate-800' }}">
+                                <span class="text-xs font-bold {{ $isActive ? 'text-slate-900 dark:text-white' : 'text-slate-700 dark:text-slate-300' }} text-center leading-tight">{{ $group['age'] }}</span>
                             </div>
                             <div>
                                 <p class="text-sm font-semibold text-gray-900 dark:text-white flex items-center gap-2">
                                     {{ $group['emoji'] }} ({{ $group['age'] }})
                                     @if($isActive)
-                                    <span class="text-[10px] px-2 py-0.5 rounded-full font-bold bg-indigo-600 text-white">{{ $baby->name }}</span>
+                                    <span class="text-[10px] px-2 py-0.5 rounded-full font-bold bg-slate-700 text-white">{{ $baby->name }}</span>
                                     @endif
                                 </p>
                                 <p class="text-xs text-gray-500 dark:text-gray-400">Toplam: {{ $group['total'] }} | Gunduz uykusu: {{ $group['naps'] }}</p>
@@ -335,19 +335,19 @@
                         <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-gray-400 transition-transform" :class="open && 'rotate-180'" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" /></svg>
                     </button>
                     <div x-show="open" x-collapse class="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-3">
-                        <div class="p-3 rounded-xl bg-indigo-50 dark:bg-indigo-950">
+                        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-700">
                             <p class="text-xs text-gray-500 dark:text-gray-400">Toplam Uyku</p>
                             <p class="text-sm font-bold text-gray-900 dark:text-white mt-0.5">{{ $group['total'] }}</p>
                         </div>
-                        <div class="p-3 rounded-xl bg-purple-50 dark:bg-purple-950">
+                        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-700">
                             <p class="text-xs text-gray-500 dark:text-gray-400">Gece Uykusu</p>
                             <p class="text-sm font-bold text-gray-900 dark:text-white mt-0.5">{{ $group['night'] }}</p>
                         </div>
-                        <div class="p-3 rounded-xl bg-amber-50 dark:bg-amber-950">
+                        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-700">
                             <p class="text-xs text-gray-500 dark:text-gray-400">Gündüz Uykusu</p>
                             <p class="text-sm font-bold text-gray-900 dark:text-white mt-0.5">{{ $group['day'] }}</p>
                         </div>
-                        <div class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950">
+                        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-700">
                             <p class="text-xs text-gray-500 dark:text-gray-400">Uyanıklık Süresi</p>
                             <p class="text-sm font-bold text-gray-900 dark:text-white mt-0.5">{{ $group['wake'] }}</p>
                         </div>
@@ -361,16 +361,16 @@
         <div class="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm overflow-hidden">
             <div class="px-6 py-5 border-b border-gray-200 dark:border-gray-800">
                 <h2 class="text-lg font-semibold text-gray-900 dark:text-white flex items-center gap-2">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-purple-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342" /></svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-slate-600 dark:text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342" /></svg>
                     {{ __('messages.sleep_training_methods') }}
                 </h2>
             </div>
             <div class="p-6 grid gap-4 sm:grid-cols-2">
                 <!-- Ferber Method -->
-                <div class="p-5 rounded-xl border border-gray-200 dark:border-gray-700 hover:border-indigo-300 dark:hover:border-indigo-700 hover:shadow-md transition-all">
+                <div class="p-5 rounded-xl border border-gray-200 dark:border-gray-700 hover:border-slate-300 dark:hover:border-slate-600 hover:shadow-md transition-all">
                     <div class="flex items-center gap-3 mb-3">
-                        <div class="flex items-center justify-center w-10 h-10 rounded-xl bg-indigo-100 dark:bg-indigo-900">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-indigo-600 dark:text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                        <div class="flex items-center justify-center w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 ring-1 ring-slate-200/80 dark:ring-slate-600">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-slate-600 dark:text-slate-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
                         </div>
                         <div>
                             <h3 class="text-sm font-semibold text-gray-900 dark:text-white">{{ __('messages.method_ferber') }}</h3>
@@ -385,10 +385,10 @@
                 </div>
 
                 <!-- CIO Method -->
-                <div class="p-5 rounded-xl border border-gray-200 dark:border-gray-700 hover:border-rose-300 dark:hover:border-rose-700 hover:shadow-md transition-all">
+                <div class="p-5 rounded-xl border border-gray-200 dark:border-gray-700 hover:border-slate-300 dark:hover:border-slate-600 hover:shadow-md transition-all">
                     <div class="flex items-center gap-3 mb-3">
-                        <div class="flex items-center justify-center w-10 h-10 rounded-xl bg-rose-100 dark:bg-rose-900">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-rose-600 dark:text-rose-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15.182 15.182a4.5 4.5 0 01-6.364 0M21 12a9 9 0 11-18 0 9 9 0 0118 0zM9.75 9.75c0 .414-.168.75-.375.75S9 10.164 9 9.75 9.168 9 9.375 9s.375.336.375.75zm-.375 0h.008v.015h-.008V9.75zm5.625 0c0 .414-.168.75-.375.75s-.375-.336-.375-.75.168-.75.375-.75.375.336.375.75zm-.375 0h.008v.015h-.008V9.75z" /></svg>
+                        <div class="flex items-center justify-center w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 ring-1 ring-slate-200/80 dark:ring-slate-600">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-slate-600 dark:text-slate-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15.182 15.182a4.5 4.5 0 01-6.364 0M21 12a9 9 0 11-18 0 9 9 0 0118 0zM9.75 9.75c0 .414-.168.75-.375.75S9 10.164 9 9.75 9.168 9 9.375 9s.375.336.375.75zm-.375 0h.008v.015h-.008V9.75zm5.625 0c0 .414-.168.75-.375.75s-.375-.336-.375-.75.168-.75.375-.75.375.336.375.75zm-.375 0h.008v.015h-.008V9.75z" /></svg>
                         </div>
                         <div>
                             <h3 class="text-sm font-semibold text-gray-900 dark:text-white">{{ __('messages.method_cio') }}</h3>
@@ -403,10 +403,10 @@
                 </div>
 
                 <!-- Chair Method -->
-                <div class="p-5 rounded-xl border border-gray-200 dark:border-gray-700 hover:border-amber-300 dark:hover:border-amber-700 hover:shadow-md transition-all">
+                <div class="p-5 rounded-xl border border-gray-200 dark:border-gray-700 hover:border-slate-300 dark:hover:border-slate-600 hover:shadow-md transition-all">
                     <div class="flex items-center gap-3 mb-3">
-                        <div class="flex items-center justify-center w-10 h-10 rounded-xl bg-amber-100 dark:bg-amber-900">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-amber-600 dark:text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z" /></svg>
+                        <div class="flex items-center justify-center w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 ring-1 ring-slate-200/80 dark:ring-slate-600">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-slate-600 dark:text-slate-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z" /></svg>
                         </div>
                         <div>
                             <h3 class="text-sm font-semibold text-gray-900 dark:text-white">{{ __('messages.method_chair') }}</h3>
@@ -421,10 +421,10 @@
                 </div>
 
                 <!-- Pick Up/Put Down -->
-                <div class="p-5 rounded-xl border border-gray-200 dark:border-gray-700 hover:border-pink-300 dark:hover:border-pink-700 hover:shadow-md transition-all">
+                <div class="p-5 rounded-xl border border-gray-200 dark:border-gray-700 hover:border-slate-300 dark:hover:border-slate-600 hover:shadow-md transition-all">
                     <div class="flex items-center gap-3 mb-3">
-                        <div class="flex items-center justify-center w-10 h-10 rounded-xl bg-pink-100 dark:bg-pink-900">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-pink-600 dark:text-pink-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" /></svg>
+                        <div class="flex items-center justify-center w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 ring-1 ring-slate-200/80 dark:ring-slate-600">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-slate-600 dark:text-slate-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" /></svg>
                         </div>
                         <div>
                             <h3 class="text-sm font-semibold text-gray-900 dark:text-white">{{ __('messages.method_pickup') }}</h3>
@@ -439,10 +439,10 @@
                 </div>
 
                 <!-- Gentle Methods -->
-                <div class="p-5 rounded-xl border border-gray-200 dark:border-gray-700 hover:border-emerald-300 dark:hover:border-emerald-700 hover:shadow-md transition-all sm:col-span-2">
+                <div class="p-5 rounded-xl border border-gray-200 dark:border-gray-700 hover:border-slate-300 dark:hover:border-slate-600 hover:shadow-md transition-all sm:col-span-2">
                     <div class="flex items-center gap-3 mb-3">
-                        <div class="flex items-center justify-center w-10 h-10 rounded-xl bg-emerald-100 dark:bg-emerald-900">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-emerald-600 dark:text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z" /></svg>
+                        <div class="flex items-center justify-center w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 ring-1 ring-slate-200/80 dark:ring-slate-600">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-slate-600 dark:text-slate-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z" /></svg>
                         </div>
                         <div>
                             <h3 class="text-sm font-semibold text-gray-900 dark:text-white">{{ __('messages.method_gentle') }}</h3>
@@ -462,35 +462,35 @@
         <div class="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm overflow-hidden">
             <div class="px-6 py-5 border-b border-gray-200 dark:border-gray-800">
                 <h2 class="text-lg font-semibold text-gray-900 dark:text-white flex items-center gap-2">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-emerald-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" /></svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-slate-600 dark:text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" /></svg>
                     {{ __('messages.sleep_environment') }}
                 </h2>
             </div>
             <div class="p-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                <div class="p-4 rounded-xl bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-100 dark:border-indigo-900">
+                <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700">
                     <div class="flex items-center gap-2 mb-2">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-indigo-600 dark:text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" /></svg>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-slate-600 dark:text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" /></svg>
                         <h3 class="text-sm font-semibold text-gray-900 dark:text-white">Karanlık Oda</h3>
                     </div>
                     <p class="text-xs text-gray-600 dark:text-gray-400 leading-relaxed">Melatonin üretimi için odayı mümkün olduğunca karanlık yapın. Karartma perdeleri kullanın.</p>
                 </div>
-                <div class="p-4 rounded-xl bg-cyan-50 dark:bg-cyan-950/50 border border-cyan-100 dark:border-cyan-900">
+                <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700">
                     <div class="flex items-center gap-2 mb-2">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-cyan-600 dark:text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" /></svg>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-slate-600 dark:text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" /></svg>
                         <h3 class="text-sm font-semibold text-gray-900 dark:text-white">Serin Oda</h3>
                     </div>
                     <p class="text-xs text-gray-600 dark:text-gray-400 leading-relaxed">İdeal oda sıcaklığı 18-22°C arasında olmalı. Aşırı sıcak veya soğuk uykuyu bozar.</p>
                 </div>
-                <div class="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-100 dark:border-emerald-900">
+                <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700">
                     <div class="flex items-center gap-2 mb-2">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-emerald-600 dark:text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.636a9 9 0 010 12.728M16.463 8.288a5.25 5.25 0 010 7.424M6.75 8.25l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z" /></svg>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-slate-600 dark:text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.636a9 9 0 010 12.728M16.463 8.288a5.25 5.25 0 010 7.424M6.75 8.25l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z" /></svg>
                         <h3 class="text-sm font-semibold text-gray-900 dark:text-white">Beyaz Gürültü</h3>
                     </div>
                     <p class="text-xs text-gray-600 dark:text-gray-400 leading-relaxed">Düşük frekanslı sesler bebeği sakinleştirir ve dış sesleri maskeler. 50-60 dB idealdir.</p>
                 </div>
-                <div class="p-4 rounded-xl bg-pink-50 dark:bg-pink-950/50 border border-pink-100 dark:border-pink-900">
+                <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700">
                     <div class="flex items-center gap-2 mb-2">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-pink-600 dark:text-pink-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007zM8.625 10.5a.375.375 0 11-.75 0 .375.375 0 01.75 0zm7.5 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" /></svg>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-slate-600 dark:text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007zM8.625 10.5a.375.375 0 11-.75 0 .375.375 0 01.75 0zm7.5 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" /></svg>
                         <h3 class="text-sm font-semibold text-gray-900 dark:text-white">Uyku Kıyafeti</h3>
                     </div>
                     <p class="text-xs text-gray-600 dark:text-gray-400 leading-relaxed">Bebeği rahat ve mevsime uygun giydirin. Uyku tulumu kullanmak güvenli bir alternatiftir.</p>
@@ -502,9 +502,9 @@
                     </div>
                     <p class="text-xs text-gray-600 dark:text-gray-400 leading-relaxed">Sırt üstü yatırın, sert yatak kullanın, yatakta ekstra yastık/battaniye bırakmayın (AAP).</p>
                 </div>
-                <div class="p-4 rounded-xl bg-purple-50 dark:bg-purple-950/50 border border-purple-100 dark:border-purple-900">
+                <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700">
                     <div class="flex items-center gap-2 mb-2">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-purple-600 dark:text-purple-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182" /></svg>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-slate-600 dark:text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182" /></svg>
                         <h3 class="text-sm font-semibold text-gray-900 dark:text-white">Tutarlı Rutin</h3>
                     </div>
                     <p class="text-xs text-gray-600 dark:text-gray-400 leading-relaxed">Her gece aynı sırayla: banyo, masaj, ninni, uyku. 20-30 dakikalık bir rutin yeterlidir.</p>
@@ -516,7 +516,7 @@
         <div class="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm overflow-hidden">
             <div class="px-6 py-5 border-b border-gray-200 dark:border-gray-800">
                 <h2 class="text-lg font-semibold text-gray-900 dark:text-white flex items-center gap-2">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-amber-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9.879 7.519c1.171-1.025 3.071-1.025 4.242 0 1.172 1.025 1.172 2.687 0 3.712-.203.179-.43.326-.67.442-.745.361-1.45.999-1.45 1.827v.75M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9 5.25h.008v.008H12v-.008z" /></svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-slate-600 dark:text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9.879 7.519c1.171-1.025 3.071-1.025 4.242 0 1.172 1.025 1.172 2.687 0 3.712-.203.179-.43.326-.67.442-.745.361-1.45.999-1.45 1.827v.75M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9 5.25h.008v.008H12v-.008z" /></svg>
                     {{ __('messages.faq') }}
                 </h2>
             </div>
@@ -565,10 +565,10 @@
         </div>
 
         <!-- CTA: Ask AI Coach -->
-        <div class="p-6 bg-gradient-to-r from-purple-500 to-indigo-600 rounded-2xl text-white text-center">
+        <div class="p-6 bg-slate-800 dark:bg-slate-900 rounded-2xl text-white text-center border border-slate-700">
             <h3 class="text-xl font-bold mb-2">Daha Kişisel Tavsiye İster Misiniz?</h3>
-            <p class="text-indigo-100 text-sm mb-4">AI Çocuk Gelişim Koçumuza bebeğinizin uyku düzeni hakkında sorular sorun.</p>
-            <a href="{{ route('ai-coach.index') }}" class="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold bg-white text-indigo-600 rounded-xl hover:bg-indigo-50 transition-colors shadow-lg">
+            <p class="text-slate-300 text-sm mb-4">AI Çocuk Gelişim Koçumuza bebeğinizin uyku düzeni hakkında sorular sorun.</p>
+            <a href="{{ route('ai-coach.index') }}" class="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold bg-white text-slate-800 rounded-xl hover:bg-slate-100 transition-colors shadow-lg">
                 <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 01-2.555-.337A5.972 5.972 0 015.41 20.97a5.969 5.969 0 01-.474-.065 4.48 4.48 0 00.978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25z" /></svg>
                 AI Koçu ile Konuş
             </a>

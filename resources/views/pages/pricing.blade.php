@@ -31,29 +31,29 @@
             </div>
 
             <!-- Premium Plan -->
-            <div class="relative p-6 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-2xl text-white shadow-xl shadow-indigo-500/25">
-                <div class="absolute -top-3 right-6 px-3 py-1 text-xs font-semibold bg-amber-400 text-amber-900 rounded-full">Popular</div>
+            <div class="relative p-6 bg-slate-800 dark:bg-slate-900 rounded-2xl text-white border border-slate-700 shadow-sm">
+                <div class="absolute -top-3 right-6 px-3 py-1 text-xs font-semibold bg-slate-100 text-slate-800 rounded-full border border-slate-200">Popular</div>
                 <h3 class="text-lg font-semibold">{{ __('messages.premium_plan') }}</h3>
-                <p class="mt-2 text-3xl font-bold">$4.99<span class="text-base font-normal text-indigo-200">{{ __('messages.per_month') }}</span></p>
+                <p class="mt-2 text-3xl font-bold">$4.99<span class="text-base font-normal text-slate-400">{{ __('messages.per_month') }}</span></p>
                 <ul class="mt-6 space-y-3">
-                    <li class="flex items-center gap-2 text-sm text-indigo-100">
-                        <svg class="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+                    <li class="flex items-center gap-2 text-sm text-slate-200">
+                        <svg class="w-4 h-4 text-slate-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
                         {{ __('messages.ai_coach') }} - Unlimited
                     </li>
-                    <li class="flex items-center gap-2 text-sm text-indigo-100">
-                        <svg class="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+                    <li class="flex items-center gap-2 text-sm text-slate-200">
+                        <svg class="w-4 h-4 text-slate-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
                         {{ __('messages.white_noise') }} - All sounds
                     </li>
-                    <li class="flex items-center gap-2 text-sm text-indigo-100">
-                        <svg class="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+                    <li class="flex items-center gap-2 text-sm text-slate-200">
+                        <svg class="w-4 h-4 text-slate-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
                         {{ __('messages.sweet_spot') }} Notifications
                     </li>
-                    <li class="flex items-center gap-2 text-sm text-indigo-100">
-                        <svg class="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+                    <li class="flex items-center gap-2 text-sm text-slate-200">
+                        <svg class="w-4 h-4 text-slate-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
                         Advanced Charts & Reports
                     </li>
                 </ul>
-                <button class="w-full mt-6 px-4 py-3 text-sm font-semibold bg-white text-indigo-600 rounded-xl hover:bg-indigo-50 transition-colors">
+                <button class="w-full mt-6 px-4 py-3 text-sm font-semibold bg-white text-slate-800 rounded-xl hover:bg-slate-100 transition-colors">
                     {{ __('messages.subscribe') }}
                 </button>
             </div>

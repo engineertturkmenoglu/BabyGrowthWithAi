@@ -1,7 +1,7 @@
 <div class="p-5 bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm" wire:poll.30s>
     <div class="flex items-center gap-3 mb-4">
-        <div class="flex items-center justify-center w-10 h-10 rounded-xl bg-purple-100 dark:bg-purple-900">
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-purple-600 dark:text-purple-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+        <div class="flex items-center justify-center w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 ring-1 ring-slate-200/80 dark:ring-slate-600">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-slate-600 dark:text-slate-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z" />
             </svg>
         </div>
@@ -9,9 +9,9 @@
     </div>
 
     @if($baby?->is_currently_sleeping)
-        <div class="flex items-center gap-3 p-4 rounded-xl bg-indigo-50 dark:bg-indigo-950">
-            <div class="w-3 h-3 rounded-full bg-indigo-500 animate-pulse"></div>
-            <p class="text-sm font-medium text-indigo-700 dark:text-indigo-300">{{ __('messages.currently_sleeping') }}</p>
+        <div class="flex items-center gap-3 p-4 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-600">
+            <div class="w-3 h-3 rounded-full bg-slate-600 dark:bg-slate-400 animate-pulse"></div>
+            <p class="text-sm font-medium text-slate-800 dark:text-slate-100">{{ __('messages.currently_sleeping') }}</p>
         </div>
     @elseif($sweetSpot)
         <div class="space-y-3">
@@ -36,10 +36,10 @@
                     $isOverdue = $progress >= 100;
                 @endphp
                 <div class="w-full bg-gray-200 dark:bg-gray-800 rounded-full h-2.5 overflow-hidden">
-                    <div class="h-full rounded-full transition-all duration-500 {{ $isOverdue ? 'bg-red-500' : ($progress > 75 ? 'bg-amber-500' : 'bg-emerald-500') }}"
+                    <div class="h-full rounded-full transition-all duration-500 {{ $isOverdue ? 'bg-slate-700' : ($progress > 75 ? 'bg-slate-500' : 'bg-slate-400') }}"
                          style="width: {{ min($progress, 100) }}%"></div>
                 </div>
-                <p class="text-xs {{ $isOverdue ? 'text-red-500' : ($progress > 75 ? 'text-amber-500' : 'text-emerald-500') }}">
+                <p class="text-xs {{ $isOverdue ? 'text-slate-700 dark:text-slate-300' : ($progress > 75 ? 'text-slate-600 dark:text-slate-400' : 'text-slate-500 dark:text-slate-400') }}">
                     @if($isOverdue)
                         {{ __('messages.sweet_spot_passed') }}
                     @elseif($progress > 75)

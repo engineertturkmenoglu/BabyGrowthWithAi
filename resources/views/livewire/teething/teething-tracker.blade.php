@@ -28,7 +28,7 @@
             </div>
             <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-3">
                 @php $progress = $totalTeeth > 0 ? ($emergedCount / $totalTeeth) * 100 : 0; @endphp
-                <div class="h-full rounded-full bg-gradient-to-r from-pink-400 to-pink-600 transition-all" style="width: {{ $progress }}%"></div>
+                <div class="h-full rounded-full bg-slate-600 dark:bg-slate-500 transition-all" style="width: {{ $progress }}%"></div>
             </div>
         </div>
 
@@ -161,19 +161,19 @@
         </div>
 
         <!-- Info Card -->
-        <div class="p-5 bg-gradient-to-r from-pink-50 to-rose-50 dark:from-pink-950/20 dark:to-rose-950/20 rounded-2xl border border-pink-200 dark:border-pink-800">
+        <div class="p-5 bg-slate-50 dark:bg-slate-800/40 rounded-2xl border border-slate-200 dark:border-slate-700">
             <div class="flex items-start gap-3">
                 <span class="text-2xl">💡</span>
                 <div>
-                    <h4 class="text-sm font-semibold text-pink-800 dark:text-pink-300 mb-2">Dis Cikarma Belirtileri</h4>
-                    <ul class="space-y-1 text-xs text-pink-700 dark:text-pink-400">
+                    <h4 class="text-sm font-semibold text-slate-800 dark:text-slate-100 mb-2">Dis Cikarma Belirtileri</h4>
+                    <ul class="space-y-1 text-xs text-slate-600 dark:text-slate-400">
                         <li>• Asiri salya akisi ve agza elini gotorme</li>
                         <li>• Huzursuzluk, aglama ve uyku bozuklugu</li>
                         <li>• Dis etlerinde sislik ve kizariklik</li>
                         <li>• Isirma istegi ve beslenme sorunlari</li>
                         <li>• Hafif ates (38°C altinda normal)</li>
                     </ul>
-                    <p class="text-xs text-pink-600 dark:text-pink-400 mt-2 font-medium">Dis uzerine tiklayin cikmis olarak isaretleyin.</p>
+                    <p class="text-xs text-slate-600 dark:text-slate-400 mt-2 font-medium">Dis uzerine tiklayin cikmis olarak isaretleyin.</p>
                 </div>
             </div>
         </div>

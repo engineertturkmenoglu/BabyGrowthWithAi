@@ -28,11 +28,11 @@
                     </div>
                     <div class="inline-flex rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden bg-white dark:bg-gray-950">
                         <a href="?lang=tr"
-                           class="px-4 py-2 text-sm font-semibold {{ app()->getLocale() === 'tr' ? 'bg-indigo-600 text-white' : 'text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-900' }}">
+                           class="px-4 py-2 text-sm font-semibold {{ app()->getLocale() === 'tr' ? 'bg-slate-700 text-white' : 'text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-900' }}">
                             TR
                         </a>
                         <a href="?lang=en"
-                           class="px-4 py-2 text-sm font-semibold {{ app()->getLocale() === 'en' ? 'bg-indigo-600 text-white' : 'text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-900' }}">
+                           class="px-4 py-2 text-sm font-semibold {{ app()->getLocale() === 'en' ? 'bg-slate-700 text-white' : 'text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-900' }}">
                             EN
                         </a>
                     </div>

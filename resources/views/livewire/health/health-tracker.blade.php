@@ -2,7 +2,7 @@
     @if(!$baby)
         <div class="text-center py-12">
             <p class="text-gray-500 dark:text-gray-400">Lutfen once bir bebek ekleyin.</p>
-            <a href="{{ route('babies.index') }}" class="mt-4 inline-flex items-center gap-2 px-4 py-2 bg-indigo-600 text-white rounded-lg text-sm font-medium hover:bg-indigo-700">Bebek Ekle</a>
+            <a href="{{ route('babies.index') }}" class="mt-4 inline-flex items-center gap-2 px-4 py-2 bg-slate-700 text-white rounded-lg text-sm font-medium hover:bg-slate-800">Bebek Ekle</a>
         </div>
     @else
         <!-- Upcoming Reminders -->
@@ -29,11 +29,11 @@
                 'vaccinations' => ['Asi Takvimi', 'green'],
                 'doctor' => ['Doktor', 'blue'],
                 'temperature' => ['Ates', 'red'],
-                'medication' => ['Ilac', 'purple'],
+                'medication' => ['Ilac', 'slate'],
                 'illness' => ['Hastalik', 'amber'],
             ] as $tab => [$label, $color])
             <button wire:click="setTab('{{ $tab }}')"
-                class="px-4 py-2 text-sm font-medium rounded-lg transition-colors whitespace-nowrap {{ $activeTab === $tab ? 'bg-indigo-100 dark:bg-indigo-900 text-indigo-700 dark:text-indigo-300' : 'text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800' }}">
+                class="px-4 py-2 text-sm font-medium rounded-lg transition-colors whitespace-nowrap {{ $activeTab === $tab ? 'bg-slate-200 dark:bg-slate-700 text-slate-900 dark:text-white' : 'text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800' }}">
                 {{ $label }}
             </button>
             @endforeach
@@ -99,7 +99,7 @@
         <!-- Doctor / Temperature / Medication / Illness Tabs -->
         @if(in_array($activeTab, ['doctor', 'temperature', 'medication', 'illness']))
         <div class="flex justify-end mb-4">
-            <button wire:click="openForm('{{ $type }}')" class="inline-flex items-center gap-2 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-sm font-medium transition-colors">
+            <button wire:click="openForm('{{ $type }}')" class="inline-flex items-center gap-2 px-4 py-2 bg-slate-700 hover:bg-slate-800 text-white rounded-lg text-sm font-medium transition-colors">
                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" /></svg>
                 Kayit Ekle
             </button>
@@ -155,7 +155,7 @@
                     <textarea wire:model="notes" rows="2" class="w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-800 text-sm" placeholder="Ek notlar..."></textarea>
                 </div>
                 <div class="flex gap-3">
-                    <button type="submit" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-sm font-medium">Kaydet</button>
+                    <button type="submit" class="px-4 py-2 bg-slate-700 hover:bg-slate-800 text-white rounded-lg text-sm font-medium">Kaydet</button>
                     <button type="button" wire:click="$set('showForm', false)" class="px-4 py-2 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-lg text-sm font-medium hover:bg-gray-200 dark:hover:bg-gray-700">Iptal</button>
                 </div>
             </form>

@@ -2,14 +2,14 @@
     @if(!$babyId)
         <div class="flex flex-col items-center justify-center py-16 text-center">
             <p class="text-gray-500 dark:text-gray-400">{{ __('messages.no_babies') }}</p>
-            <a href="{{ route('babies.index') }}" class="mt-4 inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950 rounded-xl transition-colors">
+            <a href="{{ route('babies.index') }}" class="mt-4 inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-600 transition-colors">
                 {{ __('messages.add_baby') }}
             </a>
         </div>
     @else
         <!-- Quick Sleep Button -->
         <div class="flex items-center gap-4 mb-6">
-            <button wire:click="quickSleep" class="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl transition-colors shadow-lg shadow-indigo-500/25">
+            <button wire:click="quickSleep" class="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-slate-700 hover:bg-slate-800 rounded-xl transition-colors shadow-lg shadow-slate-900/15 dark:shadow-black/30">
                 <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
                 </svg>
@@ -36,7 +36,7 @@
                 <div class="divide-y divide-gray-100 dark:divide-gray-800">
                     @foreach($records as $record)
                         <div class="flex items-center gap-4 px-5 py-4 hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors">
-                            <div class="flex items-center justify-center w-10 h-10 rounded-xl {{ $record->type === 'night' ? 'bg-indigo-100 dark:bg-indigo-900 text-indigo-600 dark:text-indigo-400' : 'bg-amber-100 dark:bg-amber-900 text-amber-600 dark:text-amber-400' }}">
+                            <div class="flex items-center justify-center w-10 h-10 rounded-xl {{ $record->type === 'night' ? 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 ring-1 ring-slate-200/80 dark:ring-slate-600' : 'bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300 ring-1 ring-stone-200/80 dark:ring-stone-600' }}">
                                 @if($record->type === 'night')
                                     <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
@@ -110,22 +110,22 @@
                 <form wire:submit="save" class="p-6 space-y-4">
                     <div>
                         <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{{ __('messages.sleep_start') }}</label>
-                        <input type="datetime-local" wire:model="started_at" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-colors">
+                        <input type="datetime-local" wire:model="started_at" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-slate-500 focus:border-slate-500 transition-colors">
                         @error('started_at') <p class="mt-1 text-sm text-red-500">{{ $message }}</p> @enderror
                     </div>
                     <div>
                         <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{{ __('messages.sleep_end') }}</label>
-                        <input type="datetime-local" wire:model="ended_at" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-colors">
+                        <input type="datetime-local" wire:model="ended_at" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-slate-500 focus:border-slate-500 transition-colors">
                         @error('ended_at') <p class="mt-1 text-sm text-red-500">{{ $message }}</p> @enderror
                     </div>
                     <div>
                         <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{{ __('messages.sleep_type') }}</label>
                         <div class="flex gap-3">
-                            <label class="flex-1 flex items-center justify-center gap-2 px-4 py-3 rounded-xl border cursor-pointer transition-colors {{ $type === 'nap' ? 'border-amber-500 bg-amber-50 dark:bg-amber-950' : 'border-gray-300 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800' }}">
+                            <label class="flex-1 flex items-center justify-center gap-2 px-4 py-3 rounded-xl border cursor-pointer transition-colors {{ $type === 'nap' ? 'border-stone-400 bg-stone-50 dark:bg-stone-900/40' : 'border-gray-300 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800' }}">
                                 <input type="radio" wire:model="type" value="nap" class="sr-only">
                                 <span class="text-sm font-medium text-gray-700 dark:text-gray-300">{{ __('messages.sleep_type_nap') }}</span>
                             </label>
-                            <label class="flex-1 flex items-center justify-center gap-2 px-4 py-3 rounded-xl border cursor-pointer transition-colors {{ $type === 'night' ? 'border-indigo-500 bg-indigo-50 dark:bg-indigo-950' : 'border-gray-300 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800' }}">
+                            <label class="flex-1 flex items-center justify-center gap-2 px-4 py-3 rounded-xl border cursor-pointer transition-colors {{ $type === 'night' ? 'border-slate-500 bg-slate-50 dark:bg-slate-800/60' : 'border-gray-300 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800' }}">
                                 <input type="radio" wire:model="type" value="night" class="sr-only">
                                 <span class="text-sm font-medium text-gray-700 dark:text-gray-300">{{ __('messages.sleep_type_night') }}</span>
                             </label>
@@ -145,13 +145,13 @@
                     </div>
                     <div>
                         <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{{ __('messages.sleep_notes') }}</label>
-                        <textarea wire:model="notes" rows="2" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-colors resize-none" placeholder="{{ __('messages.sleep_notes') }}..."></textarea>
+                        <textarea wire:model="notes" rows="2" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-slate-500 focus:border-slate-500 transition-colors resize-none" placeholder="{{ __('messages.sleep_notes') }}..."></textarea>
                     </div>
                     <div class="flex gap-3 pt-2">
                         <button type="button" wire:click="$set('showForm', false)" class="flex-1 px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 rounded-xl transition-colors">
                             {{ __('messages.cancel') }}
                         </button>
-                        <button type="submit" class="flex-1 px-4 py-2.5 text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl transition-colors shadow-sm">
+                        <button type="submit" class="flex-1 px-4 py-2.5 text-sm font-medium text-white bg-slate-700 hover:bg-slate-800 rounded-xl transition-colors shadow-sm">
                             {{ $recordId ? __('messages.update') : __('messages.create') }}
                         </button>
                     </div>

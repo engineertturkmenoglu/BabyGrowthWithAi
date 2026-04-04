@@ -2,7 +2,7 @@
     @if(!$baby)
         <div class="text-center py-12">
             <p class="text-gray-500 dark:text-gray-400">Lutfen once bir bebek ekleyin.</p>
-            <a href="{{ route('babies.index') }}" class="mt-4 inline-flex items-center gap-2 px-4 py-2 bg-indigo-600 text-white rounded-lg text-sm font-medium hover:bg-indigo-700">Bebek Ekle</a>
+            <a href="{{ route('babies.index') }}" class="mt-4 inline-flex items-center gap-2 px-4 py-2 bg-slate-700 text-white rounded-lg text-sm font-medium hover:bg-slate-800">Bebek Ekle</a>
         </div>
     @else
         <!-- Quick Record Section -->
@@ -23,11 +23,11 @@
                     <span class="text-sm font-semibold text-amber-700 dark:text-amber-300">Kirli</span>
                 </button>
 
-                <button wire:click="quickRecord('both')" class="flex flex-col items-center gap-3 p-5 rounded-xl bg-purple-50 dark:bg-purple-950/30 border-2 border-purple-200 dark:border-purple-800 hover:border-purple-400 dark:hover:border-purple-600 transition-all group">
-                    <div class="w-14 h-14 rounded-full bg-purple-100 dark:bg-purple-900 flex items-center justify-center group-hover:scale-110 transition-transform">
-                        <svg class="w-7 h-7 text-purple-600 dark:text-purple-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z" /></svg>
+                <button wire:click="quickRecord('both')" class="flex flex-col items-center gap-3 p-5 rounded-xl bg-slate-50 dark:bg-slate-800/40 border-2 border-slate-200 dark:border-slate-600 hover:border-slate-400 dark:hover:border-slate-500 transition-all group">
+                    <div class="w-14 h-14 rounded-full bg-slate-200 dark:bg-slate-700 flex items-center justify-center group-hover:scale-110 transition-transform">
+                        <svg class="w-7 h-7 text-slate-700 dark:text-slate-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z" /></svg>
                     </div>
-                    <span class="text-sm font-semibold text-purple-700 dark:text-purple-300">Her Ikisi</span>
+                    <span class="text-sm font-semibold text-slate-800 dark:text-slate-100">Her Ikisi</span>
                 </button>
 
                 <button wire:click="quickRecord('dry')" class="flex flex-col items-center gap-3 p-5 rounded-xl bg-gray-50 dark:bg-gray-800/50 border-2 border-gray-200 dark:border-gray-700 hover:border-gray-400 dark:hover:border-gray-500 transition-all group">
@@ -61,12 +61,12 @@
 
         <!-- Last Diaper Info -->
         @if($lastDiaper)
-        <div class="mb-6 p-4 bg-indigo-50 dark:bg-indigo-950/30 rounded-2xl border border-indigo-200 dark:border-indigo-800">
+        <div class="mb-6 p-4 bg-slate-50 dark:bg-slate-800/40 rounded-2xl border border-slate-200 dark:border-slate-700">
             <div class="flex items-center gap-3">
-                <svg class="w-5 h-5 text-indigo-600 dark:text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                <svg class="w-5 h-5 text-slate-600 dark:text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
                 <div>
-                    <p class="text-sm font-medium text-indigo-800 dark:text-indigo-300">Son bez degisimi: {{ $lastDiaper->getTypeLabel() }}</p>
-                    <p class="text-xs text-indigo-600 dark:text-indigo-400">{{ $lastDiaper->changed_at->diffForHumans() }}</p>
+                    <p class="text-sm font-medium text-slate-800 dark:text-slate-100">Son bez degisimi: {{ $lastDiaper->getTypeLabel() }}</p>
+                    <p class="text-xs text-slate-600 dark:text-slate-400">{{ $lastDiaper->changed_at->diffForHumans() }}</p>
                 </div>
             </div>
         </div>
@@ -74,7 +74,7 @@
 
         <!-- Manual Record Button -->
         <div class="flex justify-end mb-4">
-            <button wire:click="$toggle('showForm')" class="inline-flex items-center gap-2 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-sm font-medium transition-colors">
+            <button wire:click="$toggle('showForm')" class="inline-flex items-center gap-2 px-4 py-2 bg-slate-700 hover:bg-slate-800 text-white rounded-lg text-sm font-medium transition-colors">
                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" /></svg>
                 Detayli Kayit
             </button>
@@ -116,7 +116,7 @@
                     <textarea wire:model="notes" rows="2" class="w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-800 text-sm" placeholder="Opsiyonel not..."></textarea>
                 </div>
                 <div class="flex gap-3">
-                    <button type="submit" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-sm font-medium">Kaydet</button>
+                    <button type="submit" class="px-4 py-2 bg-slate-700 hover:bg-slate-800 text-white rounded-lg text-sm font-medium">Kaydet</button>
                     <button type="button" wire:click="$set('showForm', false)" class="px-4 py-2 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-lg text-sm font-medium hover:bg-gray-200 dark:hover:bg-gray-700">Iptal</button>
                 </div>
             </form>

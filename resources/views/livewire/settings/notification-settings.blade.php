@@ -1,15 +1,10 @@
 @once
 <style>
-    /* Dashboard ile aynı alt bar stilleri */
-    .grad-hero {
-        background: linear-gradient(135deg, #8B5CF6 0%, #EC4899 100%);
-    }
-
     .bottom-nav-glass {
-        background: rgba(255, 255, 255, 0.85);
-        backdrop-filter: blur(15px);
-        -webkit-backdrop-filter: blur(15px);
-        border-top: 1px solid rgba(0, 0, 0, 0.05);
+        background: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-top: 1px solid rgb(226 232 240 / 0.9);
     }
 
     .notif-toggle-wrap {
@@ -35,9 +30,9 @@
         display: inline-flex;
         align-items: center;
         border-radius: 9999px;
-        border: 1px solid rgba(0, 0, 0, 0.08);
-        background: #d1d5db;
-        transition: background-color 0.2s ease;
+        border: 1px solid rgb(226 232 240);
+        background: #e2e8f0;
+        transition: background-color 0.2s ease, border-color 0.2s ease;
     }
 
     .notif-toggle-knob {
@@ -45,13 +40,14 @@
         height: 20px;
         border-radius: 9999px;
         background: #fff;
-        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.12);
         transform: translateX(0);
         transition: transform 0.2s ease;
     }
 
     .notif-toggle-input:checked + .notif-toggle {
-        background: #f97316;
+        background: #334155;
+        border-color: #334155;
     }
 
     .notif-toggle-input:checked + .notif-toggle .notif-toggle-knob {
@@ -59,58 +55,49 @@
     }
 
     .notif-toggle-input:focus-visible + .notif-toggle {
-        outline: 3px solid rgba(249, 115, 22, 0.35);
+        outline: 3px solid rgba(51, 65, 85, 0.25);
         outline-offset: 2px;
     }
 </style>
 @endonce
 
 @php
-    $iconStyles = [
-        'purple' => 'bg-violet-100 text-violet-600 dark:bg-violet-900/40 dark:text-violet-300',
-        'green' => 'bg-emerald-100 text-emerald-600 dark:bg-emerald-900/40 dark:text-emerald-300',
-        'pink' => 'bg-pink-100 text-pink-600 dark:bg-pink-900/40 dark:text-pink-300',
-        'blue' => 'bg-blue-100 text-blue-600 dark:bg-blue-900/40 dark:text-blue-300',
-        'amber' => 'bg-amber-100 text-amber-600 dark:bg-amber-900/40 dark:text-amber-300',
-        'emerald' => 'bg-emerald-100 text-emerald-600 dark:bg-emerald-900/40 dark:text-emerald-300',
-        'orange' => 'bg-orange-100 text-orange-600 dark:bg-orange-900/40 dark:text-orange-300',
-        'gray' => 'bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-300',
-    ];
+    $iconSoft = 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300';
 @endphp
 
 <div>
     <div class="max-w-md mx-auto space-y-6 pb-24">
-        <section class="grad-hero p-5 rounded-3xl shadow-lg shadow-violet-200/60">
-            <div class="flex items-center justify-between">
+        <section class="bg-white dark:bg-gray-900 border border-slate-200/90 dark:border-gray-800 rounded-2xl shadow-sm p-5">
+            <div class="flex items-center justify-between gap-3">
                 <div>
-                    <p class="text-white/80 text-xs font-semibold uppercase tracking-wider">Bildirim Merkezi</p>
-                    <h2 class="text-white text-xl font-extrabold">Bildirim Ayarlari</h2>
+                    <p class="text-slate-500 dark:text-slate-400 text-xs font-medium uppercase tracking-wider">Bildirim Merkezi</p>
+                    <h2 class="text-slate-900 dark:text-white text-lg font-semibold mt-0.5">Bildirim Ayarları</h2>
                 </div>
-                <div class="px-3 py-1 rounded-full bg-white/20 text-white text-xs font-bold">
-                    {{ $unreadCount }} okunmamis
+                <div class="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-medium border border-slate-200/80 dark:border-slate-600">
+                    {{ $unreadCount }} okunmamış
                 </div>
             </div>
         </section>
 
         <section class="space-y-3">
-            <h3 class="text-xs font-extrabold text-gray-400 uppercase tracking-widest px-1">Bildirim Tercihleri</h3>
+            <h3 class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider px-1">Bildirim Tercihleri</h3>
 
-            <div class="bg-white dark:bg-gray-900 rounded-3xl border border-gray-200 dark:border-gray-800 shadow-sm p-2">
+            <div class="bg-white dark:bg-gray-900 rounded-2xl border border-slate-200/90 dark:border-gray-800 shadow-sm p-2">
                 @foreach($notificationTypes as $type => $meta)
                     @php $enabled = !empty($settings[$type]); @endphp
                     <label
                         wire:key="notif-setting-{{ $type }}"
-                        class="w-full flex items-center gap-3 px-3 py-3 rounded-2xl hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors text-left cursor-pointer select-none"
+                        class="w-full flex items-center gap-3 px-3 py-3 rounded-xl hover:bg-slate-50 dark:hover:bg-gray-800/80 transition-colors text-left cursor-pointer select-none"
                     >
-                        <div class="w-11 h-11 rounded-2xl flex items-center justify-center {{ $iconStyles[$meta['color']] ?? $iconStyles['gray'] }}">
+                        <div class="w-11 h-11 rounded-xl flex items-center justify-center {{ $iconSoft }}">
                             <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="{{ $meta['icon'] }}" />
                             </svg>
                         </div>
 
                         <div class="flex-1 min-w-0">
-                            <p class="text-sm font-bold text-gray-800 dark:text-gray-100 truncate">{{ $meta['label'] }}</p>
-                            <p class="text-xs text-gray-500 dark:text-gray-400 leading-snug">{{ $meta['description'] }}</p>
+                            <p class="text-sm font-semibold text-slate-800 dark:text-gray-100 truncate">{{ $meta['label'] }}</p>
+                            <p class="text-xs text-slate-500 dark:text-gray-400 leading-snug">{{ $meta['description'] }}</p>
                         </div>
 
                         <span class="notif-toggle-wrap">
@@ -131,21 +118,21 @@
 
         <section class="space-y-3">
             <div class="flex items-center justify-between px-1">
-                <h3 class="text-xs font-extrabold text-gray-400 uppercase tracking-widest">Son Bildirimler</h3>
+                <h3 class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Son Bildirimler</h3>
                 @if($unreadCount > 0)
                     <button
                         type="button"
                         wire:click="markAllRead"
-                        class="text-[11px] font-extrabold text-orange-500 hover:text-orange-600"
+                        class="text-[11px] font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white"
                     >
-                        Tumunu Okundu Isaretle
+                        Tümünü Okundu İşaretle
                     </button>
                 @endif
             </div>
 
             @if($notifications->isEmpty())
-                <div class="bg-white dark:bg-gray-900 rounded-3xl border border-gray-200 dark:border-gray-800 shadow-sm p-6 text-center">
-                    <p class="text-sm text-gray-500 dark:text-gray-400">Henuz bildirim bulunmuyor.</p>
+                <div class="bg-white dark:bg-gray-900 rounded-2xl border border-slate-200/90 dark:border-gray-800 shadow-sm p-6 text-center">
+                    <p class="text-sm text-slate-500 dark:text-gray-400">Henüz bildirim bulunmuyor.</p>
                 </div>
             @else
                 <div class="space-y-3">
@@ -155,9 +142,9 @@
                             $title = $notification->data['title'] ?? \Illuminate\Support\Str::headline(class_basename($notification->type));
                             $body = $notification->data['message'] ?? ($notification->data['body'] ?? null);
                         @endphp
-                        <div class="bg-white dark:bg-gray-900 rounded-3xl border {{ $isUnread ? 'border-orange-200 dark:border-orange-900/50' : 'border-gray-200 dark:border-gray-800' }} shadow-sm p-4">
+                        <div class="bg-white dark:bg-gray-900 rounded-2xl border {{ $isUnread ? 'border-slate-300 dark:border-slate-600' : 'border-slate-200/90 dark:border-gray-800' }} shadow-sm p-4">
                             <div class="flex items-start gap-3">
-                                <div class="w-10 h-10 rounded-xl flex items-center justify-center {{ $isUnread ? 'bg-orange-100 text-orange-600 dark:bg-orange-900/40 dark:text-orange-300' : 'bg-gray-100 text-gray-500 dark:bg-gray-800 dark:text-gray-300' }}">
+                                <div class="w-10 h-10 rounded-xl flex items-center justify-center {{ $isUnread ? 'bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200' : 'bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400' }}">
                                     <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0" />
                                     </svg>
@@ -165,15 +152,15 @@
 
                                 <div class="flex-1 min-w-0">
                                     <div class="flex items-center gap-2">
-                                        <p class="text-sm font-bold text-gray-800 dark:text-gray-100 truncate">{{ $title }}</p>
+                                        <p class="text-sm font-semibold text-slate-800 dark:text-gray-100 truncate">{{ $title }}</p>
                                         @if($isUnread)
-                                            <span class="w-2 h-2 rounded-full bg-orange-500"></span>
+                                            <span class="w-2 h-2 rounded-full bg-slate-500 dark:bg-slate-400"></span>
                                         @endif
                                     </div>
                                     @if($body)
-                                        <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">{{ $body }}</p>
+                                        <p class="text-xs text-slate-500 dark:text-gray-400 mt-1">{{ $body }}</p>
                                     @endif
-                                    <p class="text-[11px] text-gray-400 mt-1">{{ $notification->created_at->diffForHumans() }}</p>
+                                    <p class="text-[11px] text-slate-400 mt-1">{{ $notification->created_at->diffForHumans() }}</p>
                                 </div>
                             </div>
                         </div>

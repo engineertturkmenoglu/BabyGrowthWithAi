@@ -25,7 +25,7 @@
         $targetNapCount = $ww?->nap_count ?? 0;
         $sleepPct = $targetTotal > 0 ? min(100, round(($todayTotal / $targetTotal) * 100)) : 0;
         $remainMin = max(0, $targetTotal - $todayTotal);
-        $pctColor = $sleepPct >= 80 ? '#22c55e' : ($sleepPct >= 50 ? '#f59e0b' : '#6366f1');
+        $pctColor = $sleepPct >= 80 ? '#22c55e' : ($sleepPct >= 50 ? '#ca8a04' : '#475569');
     @endphp
 
     <!-- Today's Sleep Target Card -->
@@ -33,7 +33,7 @@
     <div class="mb-6 p-5 bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm">
         <div class="flex items-center justify-between mb-3">
             <div class="flex items-center gap-2">
-                <svg class="w-5 h-5 text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" /></svg>
+                <svg class="w-5 h-5 text-slate-600 dark:text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" /></svg>
                 <span class="text-sm font-semibold text-gray-900 dark:text-white">Bugunun Uyku Hedefi</span>
             </div>
             <span class="text-sm font-bold px-2.5 py-1 rounded-full" style="background-color: {{ $pctColor }}15; color: {{ $pctColor }};">%{{ $sleepPct }}</span>
@@ -57,14 +57,14 @@
             Bugun {{ intdiv($remainMin, 60) }} saat {{ $remainMin % 60 }} dakika daha uyku gerekiyor
         </p>
         @else
-        <p class="text-xs text-emerald-600 font-medium mb-3">Bugunun uyku hedefi tamamlandi!</p>
+        <p class="text-xs text-slate-700 dark:text-slate-300 font-medium mb-3">Bugunun uyku hedefi tamamlandi!</p>
         @endif
 
         <!-- Breakdown grid -->
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-3 border-t border-gray-100 dark:border-gray-800">
             <!-- Gece -->
-            @php $nPct = $targetNightMin > 0 ? min(100, round(($todayNightMin / $targetNightMin) * 100)) : 0; $nC = $nPct >= 80 ? '#22c55e' : ($nPct >= 50 ? '#f59e0b' : '#6366f1'); @endphp
-            <div class="p-3 rounded-xl bg-indigo-50 dark:bg-indigo-950/40">
+            @php $nPct = $targetNightMin > 0 ? min(100, round(($todayNightMin / $targetNightMin) * 100)) : 0; $nC = $nPct >= 80 ? '#22c55e' : ($nPct >= 50 ? '#ca8a04' : '#475569'); @endphp
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-700">
                 <div class="flex items-center justify-between mb-1">
                     <span class="text-[10px] font-medium text-gray-500">Gece Uykusu</span>
                     <span class="text-[10px] font-bold" style="color: {{ $nC }};">%{{ $nPct }}</span>
@@ -105,14 +105,14 @@
             </div>
 
             <!-- En Uzun Uyku -->
-            <div class="p-3 rounded-xl bg-purple-50 dark:bg-purple-950/40">
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-700">
                 <div class="flex items-center justify-between mb-1">
                     <span class="text-[10px] font-medium text-gray-500">En Uzun Uyku</span>
-                    <svg class="w-3.5 h-3.5 text-purple-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 18.75h-9m9 0a3 3 0 013 3h-15a3 3 0 013-3m9 0v-3.375c0-.621-.503-1.125-1.125-1.125h-.871M7.5 18.75v-3.375c0-.621.504-1.125 1.125-1.125h.872m5.007 0H9.497" /></svg>
+                    <svg class="w-3.5 h-3.5 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 18.75h-9m9 0a3 3 0 013 3h-15a3 3 0 013-3m9 0v-3.375c0-.621-.503-1.125-1.125-1.125h-.871M7.5 18.75v-3.375c0-.621.504-1.125 1.125-1.125h.872m5.007 0H9.497" /></svg>
                 </div>
                 <p class="text-sm font-bold text-gray-900 dark:text-white">{{ intdiv($longestSleep, 60) }}s {{ $longestSleep % 60 }}dk</p>
                 <div class="w-full bg-white dark:bg-gray-800 rounded-full h-1.5 mt-1.5">
-                    <div class="h-full rounded-full bg-purple-400" style="width: {{ $targetTotal > 0 ? min(100, round(($longestSleep / $targetTotal) * 100)) : 0 }}%;"></div>
+                    <div class="h-full rounded-full bg-slate-500" style="width: {{ $targetTotal > 0 ? min(100, round(($longestSleep / $targetTotal) * 100)) : 0 }}%;"></div>
                 </div>
                 <p class="text-[9px] text-gray-400 mt-1">Bugunun rekoru</p>
             </div>

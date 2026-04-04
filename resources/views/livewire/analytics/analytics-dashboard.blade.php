@@ -9,9 +9,9 @@
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
             @php
                 $summaryItems = [
-                    ['key' => 'sleep', 'label' => 'Haftalik Uyku', 'unit' => 'saat', 'icon' => 'M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z', 'color' => 'indigo'],
-                    ['key' => 'feeding', 'label' => 'Haftalik Beslenme', 'unit' => 'sefer', 'icon' => 'M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z', 'color' => 'pink'],
-                    ['key' => 'diaper', 'label' => 'Haftalik Bez', 'unit' => 'adet', 'icon' => 'M15.362 5.214A8.252 8.252 0 0112 21 8.25 8.25 0 016.038 7.048 8.287 8.287 0 009 9.6a8.983 8.983 0 013.361-6.867 8.21 8.21 0 003 2.48z', 'color' => 'blue'],
+                    ['key' => 'sleep', 'label' => 'Haftalik Uyku', 'unit' => 'saat', 'icon' => 'M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z', 'color' => 'slate'],
+                    ['key' => 'feeding', 'label' => 'Haftalik Beslenme', 'unit' => 'sefer', 'icon' => 'M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z', 'color' => 'slate'],
+                    ['key' => 'diaper', 'label' => 'Haftalik Bez', 'unit' => 'adet', 'icon' => 'M15.362 5.214A8.252 8.252 0 0112 21 8.25 8.25 0 016.038 7.048 8.287 8.287 0 009 9.6a8.983 8.983 0 013.361-6.867 8.21 8.21 0 003 2.48z', 'color' => 'slate'],
                 ];
             @endphp
             @foreach($summaryItems as $item)
@@ -39,25 +39,25 @@
 
         <!-- Growth Summary -->
         @if($growthSummary)
-        <div class="mb-6 p-5 bg-gradient-to-r from-emerald-50 to-teal-50 dark:from-emerald-950/30 dark:to-teal-950/30 rounded-2xl border border-emerald-200 dark:border-emerald-800">
-            <h3 class="text-sm font-semibold text-emerald-800 dark:text-emerald-300 mb-3">Son Buyume Olcumu ({{ $growthSummary['date'] }})</h3>
+        <div class="mb-6 p-5 bg-slate-50 dark:bg-slate-800/40 rounded-2xl border border-slate-200 dark:border-slate-700">
+            <h3 class="text-sm font-semibold text-slate-800 dark:text-slate-100 mb-3">Son Buyume Olcumu ({{ $growthSummary['date'] }})</h3>
             <div class="grid grid-cols-3 gap-4">
                 @if(isset($growthSummary['weight']))
                 <div>
                     <p class="text-lg font-bold text-gray-900 dark:text-white">{{ $growthSummary['weight']['value'] }} kg</p>
-                    <p class="text-xs text-emerald-600 dark:text-emerald-400">{{ $growthSummary['weight']['percentile'] }}</p>
+                    <p class="text-xs text-slate-600 dark:text-slate-400">{{ $growthSummary['weight']['percentile'] }}</p>
                 </div>
                 @endif
                 @if(isset($growthSummary['height']))
                 <div>
                     <p class="text-lg font-bold text-gray-900 dark:text-white">{{ $growthSummary['height']['value'] }} cm</p>
-                    <p class="text-xs text-emerald-600 dark:text-emerald-400">{{ $growthSummary['height']['percentile'] }}</p>
+                    <p class="text-xs text-slate-600 dark:text-slate-400">{{ $growthSummary['height']['percentile'] }}</p>
                 </div>
                 @endif
                 @if(isset($growthSummary['head']))
                 <div>
                     <p class="text-lg font-bold text-gray-900 dark:text-white">{{ $growthSummary['head']['value'] }} cm</p>
-                    <p class="text-xs text-emerald-600 dark:text-emerald-400">{{ $growthSummary['head']['percentile'] }}</p>
+                    <p class="text-xs text-slate-600 dark:text-slate-400">{{ $growthSummary['head']['percentile'] }}</p>
                 </div>
                 @endif
             </div>
@@ -71,7 +71,7 @@
                     <div class="flex gap-2 overflow-x-auto">
                         @foreach(['sleep' => 'Uyku', 'feeding' => 'Beslenme', 'diaper' => 'Bez', 'temperature' => 'Ates'] as $chart => $label)
                         <button wire:click="setChart('{{ $chart }}')"
-                            class="px-3 py-1.5 text-xs font-medium rounded-lg transition-colors whitespace-nowrap {{ $activeChart === $chart ? 'bg-indigo-100 dark:bg-indigo-900 text-indigo-700 dark:text-indigo-300' : 'text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800' }}">
+                            class="px-3 py-1.5 text-xs font-medium rounded-lg transition-colors whitespace-nowrap {{ $activeChart === $chart ? 'bg-slate-200 dark:bg-slate-700 text-slate-900 dark:text-white' : 'text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800' }}">
                             {{ $label }}
                         </button>
                         @endforeach
@@ -118,7 +118,7 @@
         <div class="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm mb-6">
             <div class="px-5 py-4 border-b border-gray-200 dark:border-gray-800">
                 <div class="flex items-center gap-3">
-                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-violet-500 to-purple-600 flex items-center justify-center">
+                    <div class="w-9 h-9 rounded-xl bg-slate-700 flex items-center justify-center shadow-sm">
                         <svg class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.455 2.456L21.75 6l-1.036.259a3.375 3.375 0 00-2.455 2.456zM16.894 20.567L16.5 21.75l-.394-1.183a2.25 2.25 0 00-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 001.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 001.423 1.423l1.183.394-1.183.394a2.25 2.25 0 00-1.423 1.423z" /></svg>
                     </div>
                     <div>
@@ -134,14 +134,14 @@
                     <div class="space-y-2">
                         @php
                             $categoryColors = [
-                                'sleep' => ['bg' => 'bg-indigo-500', 'light' => 'bg-indigo-100 dark:bg-indigo-900/30'],
-                                'feeding' => ['bg' => 'bg-pink-500', 'light' => 'bg-pink-100 dark:bg-pink-900/30'],
-                                'health' => ['bg' => 'bg-red-500', 'light' => 'bg-red-100 dark:bg-red-900/30'],
-                                'development' => ['bg' => 'bg-emerald-500', 'light' => 'bg-emerald-100 dark:bg-emerald-900/30'],
-                                'behavior' => ['bg' => 'bg-amber-500', 'light' => 'bg-amber-100 dark:bg-amber-900/30'],
-                                'crying' => ['bg' => 'bg-orange-500', 'light' => 'bg-orange-100 dark:bg-orange-900/30'],
-                                'growth' => ['bg' => 'bg-blue-500', 'light' => 'bg-blue-100 dark:bg-blue-900/30'],
-                                'general' => ['bg' => 'bg-gray-500', 'light' => 'bg-gray-100 dark:bg-gray-900/30'],
+                                'sleep' => ['bg' => 'bg-slate-600', 'light' => 'bg-slate-100 dark:bg-slate-800/50'],
+                                'feeding' => ['bg' => 'bg-slate-500', 'light' => 'bg-slate-100 dark:bg-slate-800/50'],
+                                'health' => ['bg' => 'bg-slate-700', 'light' => 'bg-slate-100 dark:bg-slate-800/50'],
+                                'development' => ['bg' => 'bg-slate-500', 'light' => 'bg-slate-100 dark:bg-slate-800/50'],
+                                'behavior' => ['bg' => 'bg-slate-600', 'light' => 'bg-slate-100 dark:bg-slate-800/50'],
+                                'crying' => ['bg' => 'bg-slate-500', 'light' => 'bg-slate-100 dark:bg-slate-800/50'],
+                                'growth' => ['bg' => 'bg-slate-600', 'light' => 'bg-slate-100 dark:bg-slate-800/50'],
+                                'general' => ['bg' => 'bg-slate-400', 'light' => 'bg-slate-100 dark:bg-slate-800/50'],
                             ];
                             $categoryLabels = [
                                 'sleep' => 'Uyku', 'feeding' => 'Beslenme', 'health' => 'Saglik',

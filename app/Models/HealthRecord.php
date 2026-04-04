@@ -57,11 +57,8 @@ class HealthRecord extends Model
     public function getTypeColor(): string
     {
         return match($this->type) {
-            'vaccination' => 'green',
-            'doctor_visit' => 'blue',
-            'medication' => 'purple',
             'temperature' => 'red',
-            'illness' => 'amber',
+            'vaccination', 'doctor_visit', 'medication', 'illness' => 'slate',
             default => 'gray',
         };
     }

@@ -63,15 +63,8 @@ class AiInsight extends Model
     public function getCategoryColor(): string
     {
         return match($this->category) {
-            'sleep' => 'indigo',
-            'feeding' => 'pink',
             'health' => 'red',
-            'development' => 'emerald',
-            'behavior' => 'amber',
-            'crying' => 'orange',
-            'growth' => 'blue',
-            'general' => 'gray',
-            default => 'gray',
+            default => 'slate',
         };
     }
 

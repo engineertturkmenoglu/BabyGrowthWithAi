@@ -19,14 +19,14 @@
     @if(!$baby)
         <div class="flex flex-col items-center justify-center py-20 text-center">
             <p class="text-gray-500 dark:text-gray-400 mb-4">Gunluk plan gormek icin bebek ekleyin.</p>
-            <a href="{{ route('babies.index') }}" class="px-4 py-2 text-sm font-medium text-white bg-indigo-600 rounded-xl hover:bg-indigo-700">{{ __('messages.add_baby') }}</a>
+            <a href="{{ route('babies.index') }}" class="px-4 py-2 text-sm font-medium text-white bg-slate-700 rounded-xl hover:bg-slate-800">{{ __('messages.add_baby') }}</a>
         </div>
     @else
         <!-- Header -->
         <div class="mb-6">
             <div class="flex items-center gap-3 mb-1">
                 <h1 class="text-2xl font-bold text-gray-900 dark:text-white">{{ $baby->name }} - Gunluk Plan</h1>
-                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-indigo-100 dark:bg-indigo-900 text-indigo-700 dark:text-indigo-300">{{ $devInfo['age_short'] }}</span>
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">{{ $devInfo['age_short'] }}</span>
             </div>
             <p class="text-sm text-gray-500 dark:text-gray-400">{{ $devInfo['label'] }} - {{ now()->isoFormat('D MMMM Y, dddd') }}</p>
         </div>
@@ -58,9 +58,9 @@
                             <div class="flex gap-4 {{ !$loop->last ? 'pb-6' : '' }} {{ $isCurrent ? 'relative' : '' }}">
                                 <!-- Timeline -->
                                 <div class="flex flex-col items-center">
-                                    <div class="flex items-center justify-center w-10 h-10 rounded-full shrink-0 {{ $isCurrent ? 'ring-4 ring-indigo-200 dark:ring-indigo-800' : '' }}
-                                        @if($item['type'] === 'bedtime') bg-indigo-500 text-white
-                                        @elseif($item['type'] === 'nap') bg-purple-500 text-white
+                                    <div class="flex items-center justify-center w-10 h-10 rounded-full shrink-0 {{ $isCurrent ? 'ring-4 ring-slate-300 dark:ring-slate-600' : '' }}
+                                        @if($item['type'] === 'bedtime') bg-slate-700 text-white
+                                        @elseif($item['type'] === 'nap') bg-slate-500 text-white
                                         @else {{ $isPast ? 'bg-gray-200 dark:bg-gray-700 text-gray-500' : 'bg-amber-100 dark:bg-amber-900 text-amber-600 dark:text-amber-400' }}
                                         @endif">
                                         @if($item['type'] === 'bedtime' || $item['type'] === 'nap')
@@ -74,13 +74,13 @@
                                     @endif
                                 </div>
                                 <!-- Content -->
-                                <div class="flex-1 min-w-0 {{ $isCurrent ? 'p-3 -m-3 rounded-xl bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-800' : '' }}">
+                                <div class="flex-1 min-w-0 {{ $isCurrent ? 'p-3 -m-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-600' : '' }}">
                                     <div class="flex items-center gap-3">
                                         <span class="text-lg font-bold {{ $isPast ? 'text-gray-400 dark:text-gray-500' : 'text-gray-900 dark:text-white' }}">{{ $item['time'] }}</span>
                                         <span class="text-sm font-semibold {{ $isPast ? 'text-gray-400 dark:text-gray-500' : 'text-gray-700 dark:text-gray-300' }}">{{ $item['event'] }}</span>
                                         @if($isCurrent)
-                                            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-indigo-100 dark:bg-indigo-900 text-indigo-700 dark:text-indigo-300">
-                                                <span class="w-1.5 h-1.5 rounded-full bg-indigo-500 animate-pulse"></span>
+                                            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+                                                <span class="w-1.5 h-1.5 rounded-full bg-slate-600 dark:bg-slate-300 animate-pulse"></span>
                                                 Simdi
                                             </span>
                                         @endif
@@ -102,8 +102,8 @@
                     <h3 class="text-sm font-semibold text-gray-900 dark:text-white mb-4">Uyku Onerisi</h3>
                     @php $sleepInfo = $devInfo['sleep']; @endphp
                     <div class="space-y-4">
-                        <div class="text-center p-4 rounded-xl bg-indigo-50 dark:bg-indigo-950/30">
-                            <p class="text-3xl font-bold text-indigo-600 dark:text-indigo-400">{{ $sleepInfo['total_hours'] ?? '-' }}</p>
+                        <div class="text-center p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-700">
+                            <p class="text-3xl font-bold text-slate-800 dark:text-slate-100">{{ $sleepInfo['total_hours'] ?? '-' }}</p>
                             <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">saat/gun toplam uyku</p>
                         </div>
                         <div class="grid grid-cols-2 gap-3">
@@ -134,9 +134,9 @@
                     <h3 class="text-sm font-semibold text-gray-900 dark:text-white mb-3">Beslenme Rehberi</h3>
                     @php $feeding = $devInfo['feeding']; @endphp
                     <div class="space-y-3">
-                        <div class="p-3 rounded-lg bg-orange-50 dark:bg-orange-950/30 border border-orange-100 dark:border-orange-900/50">
-                            <p class="text-xs font-semibold text-orange-800 dark:text-orange-300">{{ $feeding['type'] ?? '' }}</p>
-                            <p class="text-xs text-orange-700 dark:text-orange-400 mt-1">{{ $feeding['frequency'] ?? '' }}</p>
+                        <div class="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-600">
+                            <p class="text-xs font-semibold text-slate-800 dark:text-slate-200">{{ $feeding['type'] ?? '' }}</p>
+                            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">{{ $feeding['frequency'] ?? '' }}</p>
                         </div>
                         @if(!empty($feeding['amount']))
                         <div class="flex justify-between text-sm">
@@ -152,7 +152,7 @@
                             <ul class="space-y-1">
                                 @foreach($feeding['signs_of_hunger'] as $sign)
                                 <li class="flex items-center gap-2 text-xs text-gray-600 dark:text-gray-400">
-                                    <span class="w-1 h-1 rounded-full bg-orange-400"></span>
+                                    <span class="w-1 h-1 rounded-full bg-slate-400"></span>
                                     {{ $sign }}
                                 </li>
                                 @endforeach
@@ -169,7 +169,7 @@
                     <div class="space-y-2">
                         @foreach($devInfo['activities'] as $activity)
                         <label class="flex items-center gap-3 p-2.5 rounded-lg bg-gray-50 dark:bg-gray-800/50 cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
-                            <input type="checkbox" class="w-4 h-4 rounded border-gray-300 text-violet-500 focus:ring-violet-500">
+                            <input type="checkbox" class="w-4 h-4 rounded border-gray-300 text-slate-600 focus:ring-slate-500">
                             <span class="text-xs text-gray-700 dark:text-gray-300">{{ $activity }}</span>
                         </label>
                         @endforeach
@@ -179,13 +179,13 @@
 
                 <!-- Tips -->
                 @if(!empty($devInfo['tips']))
-                <div class="bg-amber-50 dark:bg-amber-950/30 rounded-2xl border border-amber-200 dark:border-amber-800 p-5">
-                    <h3 class="text-sm font-semibold text-amber-800 dark:text-amber-300 mb-3">Gunun Ipuclari</h3>
+                <div class="bg-slate-50 dark:bg-slate-800/40 rounded-2xl border border-slate-200 dark:border-slate-700 p-5">
+                    <h3 class="text-sm font-semibold text-slate-800 dark:text-slate-200 mb-3">Gunun Ipuclari</h3>
                     <div class="space-y-2">
                         @foreach($devInfo['tips'] as $tip)
                         <div class="flex items-start gap-2">
-                            <svg class="w-4 h-4 text-amber-500 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18v-5.25m0 0a6.01 6.01 0 001.5-.189m-1.5.189a6.01 6.01 0 01-1.5-.189m3.75 7.478a12.06 12.06 0 01-4.5 0m3.75 2.383a14.406 14.406 0 01-3 0M14.25 18v-.192c0-.983.658-1.823 1.508-2.316a7.5 7.5 0 10-7.517 0c.85.493 1.509 1.333 1.509 2.316V18" /></svg>
-                            <p class="text-xs text-amber-700 dark:text-amber-400">{{ $tip }}</p>
+                            <svg class="w-4 h-4 text-slate-500 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18v-5.25m0 0a6.01 6.01 0 001.5-.189m-1.5.189a6.01 6.01 0 01-1.5-.189m3.75 7.478a12.06 12.06 0 01-4.5 0m3.75 2.383a14.406 14.406 0 01-3 0M14.25 18v-.192c0-.983.658-1.823 1.508-2.316a7.5 7.5 0 10-7.517 0c.85.493 1.509 1.333 1.509 2.316V18" /></svg>
+                            <p class="text-xs text-slate-600 dark:text-slate-300">{{ $tip }}</p>
                         </div>
                         @endforeach
                     </div>

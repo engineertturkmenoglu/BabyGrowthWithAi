@@ -1,7 +1,7 @@
 <x-app-layout>
     <x-slot name="header">
         <div class="flex items-center gap-3 min-w-0 flex-1">
-            <div class="w-10 h-10 shrink-0 rounded-xl bg-gradient-to-br from-pink-400 to-rose-500 flex items-center justify-center text-xl">
+            <div class="w-10 h-10 shrink-0 rounded-xl bg-slate-700 flex items-center justify-center text-xl text-white shadow-sm">
                 🦷
             </div>
             <div class="min-w-0">

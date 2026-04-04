@@ -23,15 +23,15 @@
                                 $nightHeight = ($day['night_minutes'] / $maxMin) * 100;
                                 $napHeight = ($day['nap_minutes'] / $maxMin) * 100;
                             @endphp
-                            <div class="w-full rounded-t-md bg-indigo-500 dark:bg-indigo-400 transition-all duration-300"
+                            <div class="w-full rounded-t-md bg-slate-600 dark:bg-slate-500 transition-all duration-300"
                                  style="height: {{ $nightHeight }}%"></div>
-                            <div class="w-full bg-amber-400 dark:bg-amber-500 transition-all duration-300"
+                            <div class="w-full bg-stone-400 dark:bg-stone-500 transition-all duration-300"
                                  style="height: {{ $napHeight }}%"></div>
                         @else
                             <div class="w-full h-1 rounded bg-gray-200 dark:bg-gray-800"></div>
                         @endif
                     </div>
-                    <span class="text-xs font-medium {{ $day['date']->isToday() ? 'text-indigo-600 dark:text-indigo-400' : 'text-gray-500 dark:text-gray-400' }}">
+                    <span class="text-xs font-medium {{ $day['date']->isToday() ? 'text-slate-800 dark:text-slate-200 font-semibold' : 'text-gray-500 dark:text-gray-400' }}">
                         {{ $day['day_name'] }}
                     </span>
                 </div>
@@ -41,11 +41,11 @@
         <!-- Legend -->
         <div class="flex items-center gap-4">
             <div class="flex items-center gap-1.5">
-                <div class="w-3 h-3 rounded-sm bg-indigo-500 dark:bg-indigo-400"></div>
+                <div class="w-3 h-3 rounded-sm bg-slate-600 dark:bg-slate-500"></div>
                 <span class="text-xs text-gray-500 dark:text-gray-400">{{ __('messages.sleep_type_night') }}</span>
             </div>
             <div class="flex items-center gap-1.5">
-                <div class="w-3 h-3 rounded-sm bg-amber-400 dark:bg-amber-500"></div>
+                <div class="w-3 h-3 rounded-sm bg-stone-400 dark:bg-stone-500"></div>
                 <span class="text-xs text-gray-500 dark:text-gray-400">{{ __('messages.sleep_type_nap') }}</span>
             </div>
         </div>

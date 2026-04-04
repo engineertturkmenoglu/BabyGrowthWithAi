@@ -2,7 +2,7 @@
     @if(!$baby)
         <div class="text-center py-12">
             <p class="text-gray-500 dark:text-gray-400">Lutfen once bir bebek ekleyin.</p>
-            <a href="{{ route('babies.index') }}" class="mt-4 inline-flex items-center gap-2 px-4 py-2 bg-indigo-600 text-white rounded-lg text-sm font-medium hover:bg-indigo-700">Bebek Ekle</a>
+            <a href="{{ route('babies.index') }}" class="mt-4 inline-flex items-center gap-2 px-4 py-2 bg-slate-700 text-white rounded-lg text-sm font-medium hover:bg-slate-800">Bebek Ekle</a>
         </div>
     @else
         <!-- Quick Timer Section -->
@@ -29,18 +29,18 @@
             @else
                 <!-- Start Buttons -->
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                    <button wire:click="startFeeding('breast_left')" class="flex flex-col items-center gap-2 p-4 rounded-xl bg-pink-50 dark:bg-pink-950/30 border-2 border-pink-200 dark:border-pink-800 hover:border-pink-400 dark:hover:border-pink-600 transition-all group">
-                        <div class="w-12 h-12 rounded-full bg-pink-100 dark:bg-pink-900 flex items-center justify-center group-hover:scale-110 transition-transform">
-                            <svg class="w-6 h-6 text-pink-600 dark:text-pink-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" /></svg>
+                    <button wire:click="startFeeding('breast_left')" class="flex flex-col items-center gap-2 p-4 rounded-xl bg-slate-50 dark:bg-slate-800/40 border-2 border-slate-200 dark:border-slate-600 hover:border-slate-400 dark:hover:border-slate-500 transition-all group">
+                        <div class="w-12 h-12 rounded-full bg-slate-100 dark:bg-slate-700 flex items-center justify-center group-hover:scale-110 transition-transform ring-1 ring-slate-200/80 dark:ring-slate-600">
+                            <svg class="w-6 h-6 text-slate-600 dark:text-slate-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" /></svg>
                         </div>
-                        <span class="text-xs font-semibold text-pink-700 dark:text-pink-300">Sol Gogus</span>
+                        <span class="text-xs font-semibold text-slate-800 dark:text-slate-100">Sol Gogus</span>
                     </button>
 
-                    <button wire:click="startFeeding('breast_right')" class="flex flex-col items-center gap-2 p-4 rounded-xl bg-pink-50 dark:bg-pink-950/30 border-2 border-pink-200 dark:border-pink-800 hover:border-pink-400 dark:hover:border-pink-600 transition-all group">
-                        <div class="w-12 h-12 rounded-full bg-pink-100 dark:bg-pink-900 flex items-center justify-center group-hover:scale-110 transition-transform">
-                            <svg class="w-6 h-6 text-pink-600 dark:text-pink-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" /></svg>
+                    <button wire:click="startFeeding('breast_right')" class="flex flex-col items-center gap-2 p-4 rounded-xl bg-slate-50 dark:bg-slate-800/40 border-2 border-slate-200 dark:border-slate-600 hover:border-slate-400 dark:hover:border-slate-500 transition-all group">
+                        <div class="w-12 h-12 rounded-full bg-slate-100 dark:bg-slate-700 flex items-center justify-center group-hover:scale-110 transition-transform ring-1 ring-slate-200/80 dark:ring-slate-600">
+                            <svg class="w-6 h-6 text-slate-600 dark:text-slate-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" /></svg>
                         </div>
-                        <span class="text-xs font-semibold text-pink-700 dark:text-pink-300">Sag Gogus</span>
+                        <span class="text-xs font-semibold text-slate-800 dark:text-slate-100">Sag Gogus</span>
                     </button>
 
                     <button wire:click="startFeeding('bottle')" class="flex flex-col items-center gap-2 p-4 rounded-xl bg-blue-50 dark:bg-blue-950/30 border-2 border-blue-200 dark:border-blue-800 hover:border-blue-400 dark:hover:border-blue-600 transition-all group">
@@ -67,7 +67,7 @@
                 <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Bugunku Toplam</p>
             </div>
             <div class="p-4 bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm text-center">
-                <p class="text-3xl font-bold text-pink-600 dark:text-pink-400">{{ $todayBreast }}</p>
+                <p class="text-3xl font-bold text-slate-700 dark:text-slate-200">{{ $todayBreast }}</p>
                 <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Emzirme</p>
             </div>
             <div class="p-4 bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm text-center">
@@ -100,12 +100,12 @@
             <div class="flex gap-2 overflow-x-auto">
                 @foreach(['all' => 'Tumu', 'breast' => 'Emzirme', 'bottle' => 'Biberon', 'solid' => 'Ek Gida'] as $tab => $label)
                 <button wire:click="setTab('{{ $tab }}')"
-                    class="px-4 py-2 text-sm font-medium rounded-lg transition-colors whitespace-nowrap {{ $activeTab === $tab ? 'bg-indigo-100 dark:bg-indigo-900 text-indigo-700 dark:text-indigo-300' : 'text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800' }}">
+                    class="px-4 py-2 text-sm font-medium rounded-lg transition-colors whitespace-nowrap {{ $activeTab === $tab ? 'bg-slate-200 dark:bg-slate-700 text-slate-900 dark:text-white' : 'text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800' }}">
                     {{ $label }}
                 </button>
                 @endforeach
             </div>
-            <button wire:click="$toggle('showForm')" class="inline-flex items-center gap-2 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-sm font-medium transition-colors">
+            <button wire:click="$toggle('showForm')" class="inline-flex items-center gap-2 px-4 py-2 bg-slate-700 hover:bg-slate-800 text-white rounded-lg text-sm font-medium transition-colors">
                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" /></svg>
                 Manuel Kayit
             </button>
@@ -152,7 +152,7 @@
                     <textarea wire:model="notes" rows="2" class="w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-800 text-sm" placeholder="Opsiyonel not..."></textarea>
                 </div>
                 <div class="flex gap-3">
-                    <button type="submit" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-sm font-medium">Kaydet</button>
+                    <button type="submit" class="px-4 py-2 bg-slate-700 hover:bg-slate-800 text-white rounded-lg text-sm font-medium">Kaydet</button>
                     <button type="button" wire:click="$set('showForm', false)" class="px-4 py-2 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-lg text-sm font-medium hover:bg-gray-200 dark:hover:bg-gray-700">Iptal</button>
                 </div>
             </form>
@@ -171,7 +171,7 @@
                     @foreach($records as $record)
                     <div class="flex items-center gap-4 px-5 py-3.5">
                         <div class="flex items-center justify-center w-10 h-10 rounded-xl shrink-0
-                            {{ in_array($record->type, ['breast_left', 'breast_right']) ? 'bg-pink-100 dark:bg-pink-900 text-pink-600 dark:text-pink-400' : '' }}
+                            {{ in_array($record->type, ['breast_left', 'breast_right']) ? 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200' : '' }}
                             {{ $record->type === 'bottle' ? 'bg-blue-100 dark:bg-blue-900 text-blue-600 dark:text-blue-400' : '' }}
                             {{ $record->type === 'solid' ? 'bg-green-100 dark:bg-green-900 text-green-600 dark:text-green-400' : '' }}">
                             @if(in_array($record->type, ['breast_left', 'breast_right']))

@@ -23,7 +23,7 @@
             .dark .sidebar-desktop-label { color: #f3f4f6 !important; }
         </style>
     </head>
-    <body class="h-full font-sans antialiased bg-gray-50 dark:bg-gray-950 overflow-x-hidden" x-data="{ sidebarOpen: false }">
+    <body class="h-full font-sans antialiased bg-stone-50 dark:bg-gray-950 overflow-x-hidden" x-data="{ sidebarOpen: false }">
         <div class="min-h-full">
             <!-- Mobile sidebar overlay -->
             <div x-show="sidebarOpen" x-transition:enter="transition-opacity ease-linear duration-300"
@@ -41,7 +41,7 @@
                 <!-- Logo -->
                 <div style="flex-shrink:0;" class="flex items-center gap-3 h-14 px-4 lg:px-1 lg:justify-center border-b border-gray-200 dark:border-gray-800">
                     <a href="{{ route('dashboard') }}" class="flex items-center gap-3 lg:flex-col lg:gap-1 lg:w-full lg:justify-center lg:min-w-0">
-                        <div class="flex items-center justify-center w-8 h-8 rounded-lg bg-indigo-600 text-white shrink-0">
+                        <div class="flex items-center justify-center w-8 h-8 rounded-lg bg-slate-700 text-white shrink-0 shadow-sm">
                             <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
                             </svg>
@@ -64,11 +64,11 @@
                 <!-- Navigation -->
                 <nav style="flex:1;min-height:0;overflow-y:auto;" class="px-3 lg:px-1 py-3 space-y-0.5">
                     <a href="{{ route('dashboard') }}" title="{{ __('messages.dashboard') }}"
-                       class="flex items-center gap-3 lg:flex-col lg:gap-1 lg:py-2 lg:rounded-lg lg:w-full lg:min-w-0 px-3 py-2 lg:px-0 text-sm font-medium rounded-lg transition-colors {{ request()->routeIs('dashboard') ? 'bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300' : 'text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800' }}">
+                       class="flex items-center gap-3 lg:flex-col lg:gap-1 lg:py-2 lg:rounded-lg lg:w-full lg:min-w-0 px-3 py-2 lg:px-0 text-sm font-medium rounded-lg transition-colors {{ request()->routeIs('dashboard') ? 'bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white' : 'text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800' }}">
                         <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
                             <path stroke-linecap="round" stroke-linejoin="round" d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />
                         </svg>
-                        <span class="max-lg:hidden block w-full text-center text-sm shrink-0 sidebar-desktop-label {{ request()->routeIs('dashboard') ? '!text-indigo-600 dark:!text-indigo-400' : '' }}">{{ app()->getLocale() === 'tr' ? 'Ana' : 'Home' }}</span>
+                        <span class="max-lg:hidden block w-full text-center text-sm shrink-0 sidebar-desktop-label {{ request()->routeIs('dashboard') ? '!text-slate-900 dark:!text-white' : '' }}">{{ app()->getLocale() === 'tr' ? 'Ana' : 'Home' }}</span>
                         <span class="lg:hidden">{{ __('messages.dashboard') }}</span>
                     </a>
                 </nav>
@@ -77,11 +77,11 @@
                 @auth
                 @unless(auth()->user()->isPremium())
                 <div style="flex-shrink:0;" class="px-3 lg:px-2 pb-2">
-                    <a href="{{ route('pricing') }}" title="{{ __('messages.upgrade_premium') }}" class="flex items-center gap-3 lg:flex-col lg:gap-1 lg:py-2 lg:rounded-lg lg:justify-center px-3 py-2.5 rounded-lg bg-gradient-to-r from-indigo-500 to-purple-600 text-white hover:from-indigo-600 hover:to-purple-700 transition-all">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z" /></svg>
+                    <a href="{{ route('pricing') }}" title="{{ __('messages.upgrade_premium') }}" class="flex items-center gap-3 lg:flex-col lg:gap-1 lg:py-2 lg:rounded-lg lg:justify-center px-3 py-2.5 rounded-lg border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-800/80 text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 shrink-0 text-slate-600 dark:text-slate-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z" /></svg>
                         <div class="lg:hidden">
                             <p class="text-xs font-semibold">{{ __('messages.upgrade_premium') }}</p>
-                            <p class="text-xs text-indigo-200">Sinirsiz AI Koc</p>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">Sınırsız AI Koç</p>
                         </div>
                     </a>
                 </div>
@@ -91,7 +91,7 @@
                 <!-- User Info -->
                 @auth
                 <div style="flex-shrink:0;" class="flex items-center gap-3 lg:flex-col lg:gap-1 lg:py-3 px-4 lg:px-2 py-3 border-t border-gray-200 dark:border-gray-800">
-                    <div class="flex items-center justify-center w-8 h-8 rounded-full bg-indigo-100 dark:bg-indigo-900 text-indigo-600 dark:text-indigo-400 text-xs font-semibold shrink-0">
+                    <div class="flex items-center justify-center w-8 h-8 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold shrink-0">
                         {{ substr(auth()->user()->name, 0, 1) }}
                     </div>
                     <div class="flex-1 min-w-0 lg:hidden">
@@ -157,24 +157,23 @@
         <div class="fixed z-40 flex flex-col-reverse items-end gap-3 fab-position" x-data="{ open: false }">
             <!-- Sub buttons -->
             <div x-show="open" x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 translate-y-4" x-transition:enter-end="opacity-100 translate-y-0" x-transition:leave="transition ease-in duration-150" x-transition:leave-start="opacity-100 translate-y-0" x-transition:leave-end="opacity-0 translate-y-4" class="flex flex-col-reverse items-end gap-2" @click.outside="open = false">
-                <a href="{{ route('feeding.index') }}" class="flex items-center gap-2 pl-4 pr-3 py-2.5 rounded-full shadow-lg text-white text-sm font-medium" style="background-color: #ec4899;">
+                <a href="{{ route('feeding.index') }}" class="flex items-center gap-2 pl-4 pr-3 py-2.5 rounded-full shadow-lg shadow-slate-900/15 text-white text-sm font-medium bg-slate-600 hover:bg-slate-700">
                     <span>Beslenme</span>
                     <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" /></svg>
                 </a>
-                <a href="{{ route('diaper.index') }}" class="flex items-center gap-2 pl-4 pr-3 py-2.5 rounded-full shadow-lg text-white text-sm font-medium" style="background-color: #3b82f6;">
+                <a href="{{ route('diaper.index') }}" class="flex items-center gap-2 pl-4 pr-3 py-2.5 rounded-full shadow-lg shadow-slate-900/15 text-white text-sm font-medium bg-slate-600 hover:bg-slate-700">
                     <span>Bez</span>
                     <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15.362 5.214A8.252 8.252 0 0112 21 8.25 8.25 0 016.038 7.048 8.287 8.287 0 009 9.6a8.983 8.983 0 013.361-6.867 8.21 8.21 0 003 2.48z" /></svg>
                 </a>
-                <a href="{{ route('sleep.index') }}" class="flex items-center gap-2 pl-4 pr-3 py-2.5 rounded-full shadow-lg text-white text-sm font-medium" style="background-color: #6366f1;">
+                <a href="{{ route('sleep.index') }}" class="flex items-center gap-2 pl-4 pr-3 py-2.5 rounded-full shadow-lg shadow-slate-900/15 text-white text-sm font-medium bg-slate-600 hover:bg-slate-700">
                     <span>Uyku Kaydi</span>
                     <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" /></svg>
                 </a>
             </div>
 
             <!-- Main FAB -->
-            <button @click="open = !open" class="flex items-center justify-center w-14 h-14 rounded-full shadow-xl transition-all duration-200"
-                :class="open ? 'rotate-45' : ''"
-                style="background: linear-gradient(135deg, #6366f1, #8b5cf6); color: white;">
+            <button @click="open = !open" type="button" class="flex items-center justify-center w-14 h-14 rounded-full shadow-xl shadow-slate-900/20 bg-slate-700 text-white hover:bg-slate-800 transition-all duration-200"
+                :class="open ? 'rotate-45' : ''">
                 <svg class="w-7 h-7 transition-transform duration-200" :class="open ? 'rotate-45' : ''" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" /></svg>
             </button>
         </div>
