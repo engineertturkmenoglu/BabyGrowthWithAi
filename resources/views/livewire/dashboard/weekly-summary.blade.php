@@ -1,0 +1,57 @@
+<div class="p-5 bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm">
+    <div class="flex items-center justify-between mb-4">
+        <h3 class="text-base font-semibold text-gray-900 dark:text-white">{{ __('messages.weekly_overview') }}</h3>
+        <span class="text-xs text-gray-500 dark:text-gray-400">{{ __('messages.last_7_days') }}</span>
+    </div>
+
+    @if(count($weekData) > 0)
+        <!-- Bar Chart -->
+        <div class="flex items-end gap-2 h-40 mb-4">
+            @php
+                $maxMin = max(array_column($weekData, 'total_minutes')) ?: 1;
+            @endphp
+            @foreach($weekData as $day)
+                <div class="flex-1 flex flex-col items-center gap-1">
+                    <span class="text-xs font-medium text-gray-500 dark:text-gray-400">
+                        @if($day['total_minutes'] > 0)
+                            {{ intdiv($day['total_minutes'], 60) }}h
+                        @endif
+                    </span>
+                    <div class="w-full flex flex-col justify-end" style="height: 120px;">
+                        @if($day['total_minutes'] > 0)
+                            @php
+                                $nightHeight = ($day['night_minutes'] / $maxMin) * 100;
+                                $napHeight = ($day['nap_minutes'] / $maxMin) * 100;
+                            @endphp
+                            <div class="w-full rounded-t-md bg-indigo-500 dark:bg-indigo-400 transition-all duration-300"
+                                 style="height: {{ $nightHeight }}%"></div>
+                            <div class="w-full bg-amber-400 dark:bg-amber-500 transition-all duration-300"
+                                 style="height: {{ $napHeight }}%"></div>
+                        @else
+                            <div class="w-full h-1 rounded bg-gray-200 dark:bg-gray-800"></div>
+                        @endif
+                    </div>
+                    <span class="text-xs font-medium {{ $day['date']->isToday() ? 'text-indigo-600 dark:text-indigo-400' : 'text-gray-500 dark:text-gray-400' }}">
+                        {{ $day['day_name'] }}
+                    </span>
+                </div>
+            @endforeach
+        </div>
+
+        <!-- Legend -->
+        <div class="flex items-center gap-4">
+            <div class="flex items-center gap-1.5">
+                <div class="w-3 h-3 rounded-sm bg-indigo-500 dark:bg-indigo-400"></div>
+                <span class="text-xs text-gray-500 dark:text-gray-400">{{ __('messages.sleep_type_night') }}</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+                <div class="w-3 h-3 rounded-sm bg-amber-400 dark:bg-amber-500"></div>
+                <span class="text-xs text-gray-500 dark:text-gray-400">{{ __('messages.sleep_type_nap') }}</span>
+            </div>
+        </div>
+    @else
+        <div class="flex items-center justify-center h-40">
+            <p class="text-sm text-gray-400 dark:text-gray-500">{{ __('messages.no_data') }}</p>
+        </div>
+    @endif
+</div>

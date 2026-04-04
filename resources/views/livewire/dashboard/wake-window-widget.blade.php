@@ -1,0 +1,50 @@
+<div class="p-5 bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm">
+    <div class="flex items-center gap-3 mb-4">
+        <div class="flex items-center justify-center w-10 h-10 rounded-xl bg-emerald-100 dark:bg-emerald-900">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-emerald-600 dark:text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+        </div>
+        <h3 class="text-base font-semibold text-gray-900 dark:text-white">{{ __('messages.wake_window_info') }}</h3>
+    </div>
+
+    @if($schedule)
+        <div class="space-y-3">
+            <!-- Recommended Schedule -->
+            <div class="space-y-2">
+                @foreach($schedule['naps'] as $nap)
+                    <div class="flex items-center gap-3 px-3 py-2 rounded-lg bg-gray-50 dark:bg-gray-800">
+                        <div class="flex items-center justify-center w-7 h-7 rounded-lg bg-amber-100 dark:bg-amber-900 text-amber-600 dark:text-amber-400 text-xs font-bold">
+                            {{ $nap['nap_number'] }}
+                        </div>
+                        <div class="flex-1">
+                            <p class="text-sm font-medium text-gray-900 dark:text-white">
+                                {{ $nap['start']->format('H:i') }} - {{ $nap['end']->format('H:i') }}
+                            </p>
+                            <p class="text-xs text-gray-500 dark:text-gray-400">
+                                {{ __('messages.wake_window') }}: {{ intdiv($nap['wake_window_minutes'], 60) }}h {{ $nap['wake_window_minutes'] % 60 }}m
+                            </p>
+                        </div>
+                        <span class="text-xs font-medium text-gray-500 dark:text-gray-400">
+                            {{ intdiv($nap['duration_minutes'], 60) }}h {{ $nap['duration_minutes'] % 60 }}m
+                        </span>
+                    </div>
+                @endforeach
+            </div>
+
+            <!-- Bedtime -->
+            <div class="flex items-center gap-3 px-3 py-2 rounded-lg bg-indigo-50 dark:bg-indigo-950">
+                <div class="flex items-center justify-center w-7 h-7 rounded-lg bg-indigo-100 dark:bg-indigo-900 text-indigo-600 dark:text-indigo-400">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+                    </svg>
+                </div>
+                <div class="flex-1">
+                    <p class="text-sm font-medium text-indigo-700 dark:text-indigo-300">Bedtime: {{ $schedule['bedtime']->format('H:i') }}</p>
+                </div>
+            </div>
+        </div>
+    @else
+        <p class="text-sm text-gray-400 dark:text-gray-500">{{ __('messages.no_data') }}</p>
+    @endif
+</div>
