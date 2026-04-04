@@ -22,8 +22,9 @@ services:
     image: nginx:alpine
     container_name: babygrowth_nginx
     restart: unless-stopped
+    # Sabit 80; .env'de bos APP_PORT= kullanmak portu siler. Farkli port icin burayi degistir: "8080:80"
     ports:
-      - "${APP_PORT:-80}:80"
+      - "80:80"
     volumes:
       - .:/var/www/html:ro
       - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
