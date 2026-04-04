@@ -4,6 +4,7 @@ namespace App\Livewire\Sleep;
 
 use App\Models\Baby;
 use App\Models\SleepRecord;
+use App\Support\AppDate;
 use Livewire\Component;
 
 class SleepRecordForm extends Component
@@ -94,8 +95,8 @@ class SleepRecordForm extends Component
         $baby = auth()->user()->babies()->findOrFail($this->babyId);
 
         $data = [
-            'started_at' => $this->started_at,
-            'ended_at' => $this->ended_at ?: null,
+            'started_at' => AppDate::fromDateTimeLocal($this->started_at),
+            'ended_at' => $this->ended_at ? AppDate::fromDateTimeLocal($this->ended_at) : null,
             'type' => $this->type,
             'quality' => $this->quality,
             'notes' => $this->notes ?: null,

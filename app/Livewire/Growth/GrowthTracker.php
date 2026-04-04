@@ -6,6 +6,7 @@ use App\Models\Baby;
 use App\Models\GrowthRecord;
 use App\Services\GrowthChartService;
 use App\Services\GrowthPredictionService;
+use App\Support\AppDate;
 use Livewire\Component;
 use Carbon\Carbon;
 
@@ -43,7 +44,7 @@ class GrowthTracker extends Component
 
         GrowthRecord::create([
             'baby_id' => $this->babyId,
-            'measured_at' => Carbon::parse($this->measuredAt),
+            'measured_at' => AppDate::fromDateInput($this->measuredAt),
             'weight_kg' => $this->weightKg,
             'height_cm' => $this->heightCm,
             'head_circumference_cm' => $this->headCircumferenceCm,

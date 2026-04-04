@@ -4,6 +4,7 @@ namespace App\Livewire\Health;
 
 use App\Models\Baby;
 use App\Models\HealthRecord;
+use App\Support\AppDate;
 use Livewire\Component;
 use Carbon\Carbon;
 
@@ -83,7 +84,7 @@ class HealthTracker extends Component
             'type' => $this->type,
             'title' => $this->title,
             'description' => $this->description,
-            'recorded_at' => Carbon::parse($this->recordedAt),
+            'recorded_at' => AppDate::fromDateTimeLocal($this->recordedAt),
             'notes' => $this->notes,
         ];
 
@@ -93,7 +94,7 @@ class HealthTracker extends Component
         }
 
         if ($this->nextDate) {
-            $data['next_date'] = Carbon::parse($this->nextDate);
+            $data['next_date'] = AppDate::fromDateInput($this->nextDate);
         }
 
         HealthRecord::create($data);

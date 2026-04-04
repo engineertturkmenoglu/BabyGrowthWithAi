@@ -4,8 +4,8 @@ namespace App\Livewire\Diaper;
 
 use App\Models\Baby;
 use App\Models\DiaperRecord;
+use App\Support\AppDate;
 use Livewire\Component;
-use Carbon\Carbon;
 
 class DiaperTracker extends Component
 {
@@ -39,7 +39,7 @@ class DiaperTracker extends Component
 
         DiaperRecord::create([
             'baby_id' => $this->babyId,
-            'changed_at' => Carbon::parse($this->changedAt),
+            'changed_at' => AppDate::fromDateTimeLocal($this->changedAt),
             'type' => $this->type,
             'color' => $this->color,
             'notes' => $this->notes,

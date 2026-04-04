@@ -4,6 +4,7 @@ namespace App\Livewire\Feeding;
 
 use App\Models\Baby;
 use App\Models\FeedingRecord;
+use App\Support\AppDate;
 use Livewire\Component;
 use Carbon\Carbon;
 
@@ -91,11 +92,11 @@ class FeedingTracker extends Component
         $data = [
             'baby_id' => $this->babyId,
             'type' => $this->type,
-            'started_at' => Carbon::parse($this->startedAt),
+            'started_at' => AppDate::fromDateTimeLocal($this->startedAt),
         ];
 
         if ($this->endedAt) {
-            $data['ended_at'] = Carbon::parse($this->endedAt);
+            $data['ended_at'] = AppDate::fromDateTimeLocal($this->endedAt);
         }
 
         if ($this->type === 'bottle') {
