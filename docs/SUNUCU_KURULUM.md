@@ -315,6 +315,8 @@ docker compose exec -u root app php artisan key:generate
 
 ### III.10 Frontend build (Vite — 500 hatasının sık nedeni)
 
+**Önemli:** `npm run build` komutunu **sunucunun kendi** (host) Node’u ile çalıştırmayın; çoğu VPS’te sistem Node’u eski kalır ve Vite 7 çalışmaz (`SyntaxError: Unexpected token '.'` gibi). Frontend derlemesi için aşağıdaki Docker adımını kullanın (image: `node:22-alpine`).
+
 ```bash
 docker compose --profile build run --rm node
 ```
@@ -408,6 +410,17 @@ Eski sürümde boş `APP_PORT=` sorun çıkarıyordu; güncel `docker-compose.ym
 #### HTTP 500 — Vite manifest
 
 `public/build/manifest.json` yok → III.10’u çalıştırın.
+
+#### `npm run build` — `SyntaxError: Unexpected token '.'` (vite.js içinde `?.`)
+
+Host’taki Node sürümü Vite 7 için yetersiz (gerekli: **Node ^20.19 veya ≥22.12**). **Çözüm:** III.10’daki gibi build’i Docker ile yapın:
+
+```bash
+cd /var/www/babygrowthwithai
+docker compose --profile build run --rm node
+```
+
+Alternatif (Docker kullanmıyorsanız): [NodeSource](https://github.com/nodesource/distributions) veya `nvm` ile Node 22 kurup sonra `npm ci && npm run build`.
 
 #### HTTP 500 — genel
 
