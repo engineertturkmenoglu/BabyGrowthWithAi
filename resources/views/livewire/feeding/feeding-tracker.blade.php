@@ -209,7 +209,8 @@
                 </div>
                 <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center pt-1">
                     <button type="submit"
-                        class="w-full sm:w-auto inline-flex items-center justify-center min-h-11 px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-slate-700 hover:bg-slate-800 dark:bg-slate-600 dark:hover:bg-slate-500 border-2 border-slate-900/20 dark:border-slate-400/30 shadow-sm">
+                        class="w-full sm:w-auto inline-flex items-center justify-center min-h-11 px-5 py-2.5 rounded-xl text-sm font-semibold border-2 border-slate-900/25 dark:border-slate-400/40 shadow-md hover:opacity-95 transition-opacity appearance-none"
+                        style="background-color: rgb(51, 65, 85); color: #ffffff; -webkit-appearance: none;">
                         {{ $editingRecordId ? 'Guncelle' : 'Kaydet' }}
                     </button>
                     <button type="button" wire:click="cancelManualForm"
