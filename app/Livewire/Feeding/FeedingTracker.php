@@ -27,6 +27,10 @@ class FeedingTracker extends Component
     // UI state
     public bool $showForm = false;
     public string $activeTab = 'all'; // all, breast, bottle, solid
+    public ?int $editingRecordId = null;
+
+    /** @var string|null Kullaniciya kisa uyari (or. devam eden kayit) */
+    public ?string $inlineNotice = null;
 
     public function mount()
     {
@@ -94,6 +98,8 @@ class FeedingTracker extends Component
             default => $this->activeTab,
         };
 
+        $this->editingRecordId = null;
+        $this->inlineNotice = null;
         $this->showForm = true;
     }
 
@@ -108,18 +114,56 @@ class FeedingTracker extends Component
         }
 
         $this->resetForm();
+        $this->editingRecordId = null;
+        $this->inlineNotice = null;
         $this->showForm = true;
     }
 
     public function toggleManualForm(): void
     {
         if ($this->showForm) {
-            $this->showForm = false;
+            $this->cancelManualForm();
 
             return;
         }
 
         $this->openManualRecord();
+    }
+
+    public function cancelManualForm(): void
+    {
+        $this->showForm = false;
+        $this->inlineNotice = null;
+        $this->resetForm();
+    }
+
+    public function editRecord(int $id): void
+    {
+        if (! $this->babyId) {
+            return;
+        }
+
+        $record = FeedingRecord::where('baby_id', $this->babyId)->findOrFail($id);
+
+        if ($record->ended_at === null) {
+            $this->inlineNotice = 'Devam eden beslenmeyi once ustteki "Durdur" ile bitirin; sonra kalemden duzenleyebilirsiniz.';
+
+            return;
+        }
+
+        if ($this->isTimerRunning) {
+            $this->stopFeeding();
+        }
+
+        $this->editingRecordId = $record->id;
+        $this->type = $record->type;
+        $this->startedAt = $record->started_at->format('Y-m-d\TH:i');
+        $this->endedAt = $record->ended_at?->format('Y-m-d\TH:i');
+        $this->amountMl = $record->amount_ml;
+        $this->foodName = $record->food_name;
+        $this->notes = $record->notes ?? '';
+        $this->inlineNotice = null;
+        $this->showForm = true;
     }
 
     public function startFeeding(string $feedType)
@@ -217,11 +261,26 @@ class FeedingTracker extends Component
 
         $data['notes'] = $this->notes ?: null;
 
-        FeedingRecord::create($data);
+        if (! in_array($this->type, ['bottle', 'solid'], true)) {
+            $data['amount_ml'] = null;
+            $data['food_name'] = null;
+        }
+        if ($this->type === 'bottle') {
+            $data['food_name'] = null;
+        }
 
+        if ($this->editingRecordId) {
+            $record = FeedingRecord::where('baby_id', $this->babyId)->findOrFail($this->editingRecordId);
+            $record->update($data);
+            session()->flash('success', 'Beslenme kaydi guncellendi.');
+        } else {
+            FeedingRecord::create($data);
+            session()->flash('success', 'Beslenme kaydi eklendi.');
+        }
+
+        $this->inlineNotice = null;
         $this->resetForm();
         $this->showForm = false;
-        session()->flash('success', 'Beslenme kaydi eklendi.');
     }
 
     public function deleteRecord(int $id)
@@ -234,8 +293,9 @@ class FeedingTracker extends Component
         $this->activeTab = $tab;
     }
 
-    private function resetForm()
+    private function resetForm(): void
     {
+        $this->editingRecordId = null;
         $this->type = 'breast_left';
         $this->startedAt = now()->format('Y-m-d\TH:i');
         $this->endedAt = null;
