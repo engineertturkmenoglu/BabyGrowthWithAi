@@ -3,7 +3,6 @@
 namespace App\Livewire\Settings;
 
 use App\Models\NotificationSetting;
-use App\Services\PersistSmartNotificationsService;
 use Livewire\Component;
 
 class NotificationSettings extends Component
@@ -38,10 +37,6 @@ class NotificationSettings extends Component
         foreach ($types as $type) {
             $setting = NotificationSetting::getForUser($userId, $type);
             $this->settings[$type] = $setting->enabled;
-        }
-
-        if ($userId) {
-            app(PersistSmartNotificationsService::class)->syncForUser(auth()->user());
         }
     }
 

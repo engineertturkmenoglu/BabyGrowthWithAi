@@ -11,4 +11,4 @@ Artisan::command('inspire', function () {
 
 Schedule::call(function () {
     app(PersistSmartNotificationsService::class)->syncAllUsers();
-})->dailyAt('08:00');
+})->hourly();
