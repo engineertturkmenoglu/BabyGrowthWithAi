@@ -14,6 +14,10 @@ class BabySelector extends Component
     {
         $this->selectedBabyId = session('selected_baby_id')
             ?? auth()->user()->babies()->first()?->id;
+
+        if ($this->selectedBabyId !== null && ! session()->has('selected_baby_id')) {
+            session(['selected_baby_id' => $this->selectedBabyId]);
+        }
     }
 
     public function selectBaby(int $babyId): void

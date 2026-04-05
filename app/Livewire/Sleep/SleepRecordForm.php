@@ -34,7 +34,11 @@ class SleepRecordForm extends Component
 
     public function mount(): void
     {
-        $this->babyId = session('selected_baby_id');
+        $this->babyId = session('selected_baby_id') ?? auth()->user()->babies()->first()?->id;
+
+        if ($this->babyId !== null && ! session()->has('selected_baby_id')) {
+            session(['selected_baby_id' => $this->babyId]);
+        }
     }
 
     public function onBabySelected(int $babyId): void
