@@ -41,17 +41,96 @@ class FeedingTracker extends Component
                 ->first();
 
             if ($activeFeeding) {
-                $this->isTimerRunning = true;
-                $this->activeRecordId = $activeFeeding->id;
-                $this->timerStartedAt = $activeFeeding->started_at->toISOString();
-                $this->type = $activeFeeding->type;
+                if ($activeFeeding->type === 'solid') {
+                    $activeFeeding->update(['ended_at' => now()]);
+                } else {
+                    $this->isTimerRunning = true;
+                    $this->activeRecordId = $activeFeeding->id;
+                    $this->timerStartedAt = $activeFeeding->started_at->toISOString();
+                    $this->type = $activeFeeding->type;
+                }
             }
         }
+    }
+
+    public function openSolidFoodForm(): void
+    {
+        $this->openManualFormForType('solid');
+    }
+
+    /**
+     * Gecmise donuk veya detayli kayit: sure baslatmadan form acar.
+     */
+    public function openManualFormForType(string $feedType): void
+    {
+        if (! $this->babyId) {
+            return;
+        }
+
+        if (! in_array($feedType, ['breast_left', 'breast_right', 'bottle', 'solid'], true)) {
+            return;
+        }
+
+        if ($this->isTimerRunning) {
+            $this->stopFeeding();
+        }
+
+        $this->type = $feedType;
+        $this->foodName = null;
+        $this->amountMl = null;
+        $this->notes = null;
+        $this->startedAt = now()->format('Y-m-d\TH:i');
+
+        if ($feedType === 'solid') {
+            $this->endedAt = now()->format('Y-m-d\TH:i');
+        } else {
+            $this->endedAt = null;
+        }
+
+        $this->activeTab = match ($feedType) {
+            'breast_left', 'breast_right' => 'breast',
+            'bottle' => 'bottle',
+            'solid' => 'solid',
+            default => $this->activeTab,
+        };
+
+        $this->showForm = true;
+    }
+
+    public function openManualRecord(): void
+    {
+        if (! $this->babyId) {
+            return;
+        }
+
+        if ($this->isTimerRunning) {
+            $this->stopFeeding();
+        }
+
+        $this->resetForm();
+        $this->showForm = true;
+    }
+
+    public function toggleManualForm(): void
+    {
+        if ($this->showForm) {
+            $this->showForm = false;
+
+            return;
+        }
+
+        $this->openManualRecord();
     }
 
     public function startFeeding(string $feedType)
     {
         if (!$this->babyId) return;
+
+        if ($feedType === 'solid') {
+            $this->openSolidFoodForm();
+
+            return;
+        }
 
         // Stop any active feeding first
         if ($this->isTimerRunning) {
@@ -89,26 +168,54 @@ class FeedingTracker extends Component
     {
         if (!$this->babyId) return;
 
+        if ($this->endedAt !== null && trim((string) $this->endedAt) === '') {
+            $this->endedAt = null;
+        }
+
+        $rules = [
+            'startedAt' => 'required|date',
+            'type' => 'required|in:breast_left,breast_right,bottle,solid',
+            'notes' => 'nullable|string|max:500',
+        ];
+
+        if ($this->type === 'bottle') {
+            $rules['amountMl'] = 'nullable|integer|min:0';
+            $rules['endedAt'] = 'nullable|date|after_or_equal:startedAt';
+        } elseif ($this->type === 'solid') {
+            $rules['foodName'] = 'required|string|min:1|max:200';
+            $rules['amountMl'] = 'nullable|integer|min:0';
+            $rules['endedAt'] = 'nullable|date|after_or_equal:startedAt';
+        } else {
+            $rules['endedAt'] = 'nullable|date|after_or_equal:startedAt';
+        }
+
+        $this->validate($rules, [
+            'foodName.required' => 'Ek gida kaydinda ne verildigini yazmaniz gerekir.',
+            'endedAt.after_or_equal' => 'Bitis zamani baslangictan once olamaz.',
+        ]);
+
         $data = [
             'baby_id' => $this->babyId,
             'type' => $this->type,
             'started_at' => AppDate::fromDateTimeLocal($this->startedAt),
         ];
 
-        if ($this->endedAt) {
-            $data['ended_at'] = AppDate::fromDateTimeLocal($this->endedAt);
-        }
-
-        if ($this->type === 'bottle') {
-            $data['amount_ml'] = $this->amountMl;
-        }
-
         if ($this->type === 'solid') {
-            $data['food_name'] = $this->foodName;
+            $data['food_name'] = trim($this->foodName);
             $data['amount_ml'] = $this->amountMl;
+            $data['ended_at'] = $this->endedAt
+                ? AppDate::fromDateTimeLocal($this->endedAt)
+                : $data['started_at'];
+        } else {
+            if ($this->endedAt) {
+                $data['ended_at'] = AppDate::fromDateTimeLocal($this->endedAt);
+            }
+            if ($this->type === 'bottle') {
+                $data['amount_ml'] = $this->amountMl;
+            }
         }
 
-        $data['notes'] = $this->notes;
+        $data['notes'] = $this->notes ?: null;
 
         FeedingRecord::create($data);
 
