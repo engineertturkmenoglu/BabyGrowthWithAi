@@ -161,14 +161,14 @@
 
         <!-- Manual Record Form -->
         @if($showForm)
-        <div class="mb-6 p-5 bg-white dark:bg-stone-800/80 rounded-2xl border border-stone-200/90 dark:border-stone-700/75 shadow-sm">
+        <div wire:key="feeding-manual-card-{{ $editingRecordId ?? 'new' }}" class="mb-6 p-5 bg-white dark:bg-stone-800/80 rounded-2xl border border-stone-200/90 dark:border-stone-700/75 shadow-sm">
             <h4 class="text-sm font-semibold text-slate-900 dark:text-stone-50 mb-1">{{ $editingRecordId ? 'Kaydi duzenle' : 'Manuel Beslenme Kaydi' }}</h4>
             @if($type === 'solid')
                 <p class="text-xs text-slate-500 dark:text-stone-400 mb-4">Ek gida: ne verdiginizi yazin; sure opsiyoneldir (bos birakirsaniz tek zaman kaydi olur).</p>
             @else
                 <p class="text-xs text-slate-500 dark:text-stone-400 mb-4">Tur, zaman ve istege bagli not.</p>
             @endif
-            <form wire:submit="saveManualRecord" class="space-y-4">
+            <form wire:submit.prevent="saveManualRecord" class="space-y-4">
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                         <label class="block text-sm font-medium text-slate-700 dark:text-stone-300 mb-1">Tur</label>
@@ -207,9 +207,15 @@
                     <label class="block text-sm font-medium text-slate-700 dark:text-stone-300 mb-1">Not</label>
                     <textarea wire:model="notes" rows="2" class="w-full rounded-lg border-stone-300/90 dark:border-stone-600/60 bg-white dark:bg-stone-800/55 text-slate-900 dark:text-stone-50 text-sm" placeholder="Opsiyonel not..."></textarea>
                 </div>
-                <div class="flex gap-3">
-                    <button type="submit" class="px-4 py-2 bg-slate-700 hover:bg-slate-800 text-white rounded-lg text-sm font-medium">{{ $editingRecordId ? 'Guncelle' : 'Kaydet' }}</button>
-                    <button type="button" wire:click="cancelManualForm" class="px-4 py-2 bg-stone-100 dark:bg-stone-800/55 text-slate-700 dark:text-stone-300 rounded-lg text-sm font-medium hover:bg-stone-200 dark:hover:bg-stone-700">Iptal</button>
+                <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center pt-1">
+                    <button type="submit"
+                        class="w-full sm:w-auto inline-flex items-center justify-center min-h-11 px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-slate-700 hover:bg-slate-800 dark:bg-slate-600 dark:hover:bg-slate-500 border-2 border-slate-900/20 dark:border-slate-400/30 shadow-sm">
+                        {{ $editingRecordId ? 'Guncelle' : 'Kaydet' }}
+                    </button>
+                    <button type="button" wire:click="cancelManualForm"
+                        class="w-full sm:w-auto inline-flex items-center justify-center min-h-11 px-5 py-2.5 rounded-xl text-sm font-medium bg-stone-100 dark:bg-stone-800/55 text-slate-700 dark:text-stone-300 hover:bg-stone-200 dark:hover:bg-stone-700">
+                        Iptal
+                    </button>
                 </div>
             </form>
         </div>
