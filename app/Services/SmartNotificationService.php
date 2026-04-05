@@ -3,13 +3,7 @@
 namespace App\Services;
 
 use App\Models\Baby;
-use App\Models\User;
-use App\Models\NotificationSetting;
-use App\Models\HealthRecord;
 use App\Models\TeethingRecord;
-use App\Models\FeedingRecord;
-use Carbon\Carbon;
-use Illuminate\Support\Facades\Notification;
 
 class SmartNotificationService
 {
@@ -30,7 +24,7 @@ class SmartNotificationService
         $notifications = array_merge($notifications, $this->sleepPatternNotifications($baby));
 
         // Sort by priority
-        usort($notifications, fn($a, $b) => $b['priority'] <=> $a['priority']);
+        usort($notifications, fn ($a, $b) => $b['priority'] <=> $a['priority']);
 
         return $notifications;
     }
@@ -45,7 +39,9 @@ class SmartNotificationService
         $doneVaccines = $baby->healthRecords()->where('type', 'vaccination')->pluck('title')->toArray();
 
         foreach ($schedule as $vaccine) {
-            if (in_array($vaccine['name'], $doneVaccines)) continue;
+            if (in_array($vaccine['name'], $doneVaccines)) {
+                continue;
+            }
 
             $dueDate = $baby->birth_date->addMonths($vaccine['age_months']);
             $daysUntil = (int) now()->diffInDays($dueDate, false);
@@ -87,7 +83,7 @@ class SmartNotificationService
                     'color' => '#dc2626',
                     'bg' => '#fef2f2',
                     'title' => 'Gecikmis Asi!',
-                    'message' => "{$vaccine['name']} asisi " . abs($daysUntil) . " gundur gecikiyor!",
+                    'message' => "{$vaccine['name']} asisi ".abs($daysUntil).' gundur gecikiyor!',
                     'action' => route('health.index'),
                     'action_label' => 'Asi Takvimi',
                 ];
@@ -110,7 +106,7 @@ class SmartNotificationService
         // Beklenen dişler
         $expectedNow = $schedule->filter(function ($t) use ($ageMonths, $emergedPositions) {
             return $ageMonths >= $t['range_start'] && $ageMonths <= $t['range_end']
-                && !in_array($t['position'], $emergedPositions);
+                && ! in_array($t['position'], $emergedPositions);
         });
 
         if ($expectedNow->isNotEmpty()) {
@@ -179,7 +175,7 @@ class SmartNotificationService
         // Ek gıda başlama hatırlatması
         if ($baby->age_in_months >= 5 && $baby->age_in_months <= 7) {
             $hasSolids = $baby->feedingRecords()->where('type', 'solid')->exists();
-            if (!$hasSolids) {
+            if (! $hasSolids) {
                 $notifications[] = [
                     'type' => 'solid_food_intro',
                     'priority' => 1,
@@ -206,7 +202,7 @@ class SmartNotificationService
         $latest = $baby->growthRecords()->latest('measured_at')->first();
         $interval = $baby->age_in_months <= 6 ? 30 : 60;
 
-        if (!$latest) {
+        if (! $latest) {
             if ($baby->age_in_weeks >= 2) {
                 $notifications[] = [
                     'type' => 'growth_first',
@@ -261,7 +257,7 @@ class SmartNotificationService
                     ->where('recorded_at', '<=', $checkDate->addDays(14))
                     ->exists();
 
-                if (!$visited) {
+                if (! $visited) {
                     $notifications[] = [
                         'type' => 'doctor_checkup',
                         'priority' => 2,
@@ -288,13 +284,15 @@ class SmartNotificationService
         $notifications = [];
         $ageMonths = $baby->age_in_months;
 
-        if ($ageMonths < 6) return $notifications;
+        if ($ageMonths < 6) {
+            return $notifications;
+        }
 
         $triedFoods = $baby->feedingRecords()
             ->where('type', 'solid')
             ->whereNotNull('food_name')
             ->pluck('food_name')
-            ->map(fn($f) => mb_strtolower(trim($f)))
+            ->map(fn ($f) => mb_strtolower(trim($f)))
             ->unique();
 
         $lastSolidDays = null;

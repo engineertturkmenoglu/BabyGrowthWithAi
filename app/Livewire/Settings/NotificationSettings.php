@@ -3,6 +3,7 @@
 namespace App\Livewire\Settings;
 
 use App\Models\NotificationSetting;
+use App\Services\PersistSmartNotificationsService;
 use Livewire\Component;
 
 class NotificationSettings extends Component
@@ -13,7 +14,7 @@ class NotificationSettings extends Component
     {
         // Support array updates like settings.sweet_spot in a single handler.
         $userId = auth()->id();
-        if (!$userId) {
+        if (! $userId) {
             return;
         }
 
@@ -38,11 +39,15 @@ class NotificationSettings extends Component
             $setting = NotificationSetting::getForUser($userId, $type);
             $this->settings[$type] = $setting->enabled;
         }
+
+        if ($userId) {
+            app(PersistSmartNotificationsService::class)->syncForUser(auth()->user());
+        }
     }
 
     public function toggleSetting(string $type)
     {
-        $this->settings[$type] = !$this->settings[$type];
+        $this->settings[$type] = ! $this->settings[$type];
 
         NotificationSetting::updateOrCreate(
             ['user_id' => auth()->id(), 'type' => $type],
