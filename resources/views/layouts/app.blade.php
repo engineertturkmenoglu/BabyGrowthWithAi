@@ -105,7 +105,10 @@
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 shrink-0 opacity-80" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0" />
                         </svg>
-                        Bildirimler
+                        <span class="min-w-0 flex-1">Bildirimler</span>
+                        @if(($unreadNotificationCount ?? 0) > 0)
+                            <span class="inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-red-600 px-1.5 text-[10px] font-bold tabular-nums leading-none text-white shadow-sm ring-2 ring-white dark:ring-stone-800" aria-label="{{ $unreadNotificationCount }} okunmamış bildirim">{{ $unreadNotificationCount > 99 ? '99+' : $unreadNotificationCount }}</span>
+                        @endif
                     </a>
                     <a href="{{ route('profile') }}" @click="sidebarOpen = false"
                        class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors {{ request()->routeIs('profile') ? 'bg-stone-200/90 text-slate-900 dark:bg-stone-700/90 dark:text-white' : 'text-slate-700 hover:bg-stone-100 dark:text-stone-200 dark:hover:bg-stone-700/50' }}">
