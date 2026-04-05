@@ -7,16 +7,16 @@
             </a>
         </div>
     @else
-        <!-- Quick Sleep Button -->
-        <div class="flex items-center gap-4 mb-6">
-            <button wire:click="quickSleep" class="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-slate-700 hover:bg-slate-800 rounded-xl transition-colors shadow-lg shadow-slate-900/15 dark:shadow-black/30">
-                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <!-- Hızlı uyku: koyu zemin sınıfları bazı tarayıcılarda düşerse beyaz üzerinde beyaz metin oluşuyordu; her zaman okunaklı kontrast -->
+        <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center mb-6">
+            <button type="button" wire:click="quickSleep" class="inline-flex w-full sm:w-auto shrink-0 items-center justify-center gap-2 px-5 py-3 text-sm font-semibold text-slate-900 dark:text-stone-50 bg-slate-100 dark:bg-slate-800 border-2 border-slate-700 dark:border-slate-500 rounded-xl shadow-sm hover:bg-slate-200 dark:hover:bg-slate-700/90 active:scale-[0.99] transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 shrink-0 text-slate-700 dark:text-slate-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
                 </svg>
-                {{ __('messages.fell_asleep') }} / {{ __('messages.woke_up') }}
+                <span class="text-left sm:text-center leading-snug">{{ __('messages.fell_asleep') }} <span class="text-slate-500 dark:text-stone-400 font-medium">/</span> {{ __('messages.woke_up') }}</span>
             </button>
-            <button wire:click="openForm" class="inline-flex items-center gap-2 px-4 py-3 text-sm font-medium text-slate-700 dark:text-stone-300 bg-white dark:bg-stone-800/80 border border-stone-300/90 dark:border-stone-600/70 hover:bg-stone-50 dark:hover:bg-stone-700/55 rounded-xl transition-colors">
-                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <button type="button" wire:click="openForm" class="inline-flex w-full sm:w-auto shrink-0 items-center justify-center gap-2 px-5 py-3 text-sm font-semibold text-slate-800 dark:text-stone-200 bg-white dark:bg-stone-800/90 border-2 border-stone-300 dark:border-stone-600 hover:bg-stone-50 dark:hover:bg-stone-700/55 rounded-xl shadow-sm transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0 text-slate-600 dark:text-stone-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
                 </svg>
                 {{ __('messages.add_sleep') }}
