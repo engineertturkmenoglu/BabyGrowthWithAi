@@ -23,7 +23,12 @@ class Player extends Component
 
         $this->currentTrackId = $trackId;
         $this->isPlaying = true;
-        $this->dispatch('white-noise-play', trackId: $trackId, filePath: asset($track->file_path));
+        $this->dispatch(
+            'white-noise-play',
+            trackId: $trackId,
+            filePath: asset($track->file_path),
+            slug: $track->slug,
+        );
     }
 
     public function stop(): void
@@ -44,10 +49,10 @@ class Player extends Component
         }
     }
 
-    public function setVolume(int $volume): void
+    public function setVolume(int|string $volume): void
     {
-        $this->volume = $volume;
-        $this->dispatch('white-noise-volume', volume: $volume / 100);
+        $this->volume = (int) $volume;
+        $this->dispatch('white-noise-volume', volume: $this->volume / 100);
     }
 
     public function render()

@@ -1,4 +1,4 @@
-<div x-data="whiteNoisePlayer()" @white-noise-play.window="play($event.detail.filePath)" @white-noise-stop.window="stop()" @white-noise-pause.window="pause()" @white-noise-resume.window="resume()" @white-noise-volume.window="setVolume($event.detail.volume)">
+<div x-data="whiteNoisePlayer()" @white-noise-play="handlePlay($event.detail)" @white-noise-stop="stop()" @white-noise-pause="pause()" @white-noise-resume="resume()" @white-noise-volume="setVolume(normalizeVolumeDetail($event.detail))">
     <div class="max-w-4xl">
 
         <!-- Info Banner -->
@@ -144,16 +144,138 @@
 <script>
     Alpine.data('whiteNoisePlayer', () => ({
         audio: null,
+        synth: null,
         timerMinutes: 0,
         timerRemaining: 0,
         timerInterval: null,
 
-        play(filePath) {
-            this.stop();
+        normalizeVolumeDetail(detail) {
+            if (detail == null) return 0.7;
+            if (typeof detail === 'number') return detail;
+            if (typeof detail === 'object' && 'volume' in detail) return detail.volume;
+            return 0.7;
+        },
+
+        handlePlay(detail) {
+            const filePath = detail && typeof detail === 'object' ? detail.filePath : detail;
+            const slug = detail && typeof detail === 'object' ? (detail.slug || 'noise') : 'noise';
+            this.play(filePath, slug);
+        },
+
+        play(filePath, slug = 'noise') {
+            this.stopSynth();
+            if (this.audio) {
+                this.audio.pause();
+                this.audio = null;
+            }
+            const vol = @this.volume / 100;
             this.audio = new Audio(filePath);
             this.audio.loop = true;
-            this.audio.volume = @this.volume / 100;
-            this.audio.play().catch(e => console.log('Audio play failed:', e));
+            this.audio.volume = vol;
+            this.audio.addEventListener('error', () => {
+                if (!this.audio) return;
+                this.audio.pause();
+                this.audio = null;
+                this.startSynthetic(slug, vol);
+            }, { once: true });
+            this.audio.play().catch(() => {
+                this.startSynthetic(slug, vol);
+            });
+        },
+
+        stopSynth() {
+            if (this.synth?.stopLfo) {
+                try { this.synth.stopLfo(); } catch (e) {}
+            }
+            if (this.synth?.src) {
+                try { this.synth.src.stop(); } catch (e) {}
+            }
+            if (this.synth?.ctx) {
+                try { this.synth.ctx.close(); } catch (e) {}
+            }
+            this.synth = null;
+        },
+
+        startSynthetic(slug, vol) {
+            this.stopSynth();
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return;
+            const ctx = new AC();
+            const rate = ctx.sampleRate;
+            const len = Math.floor(rate * 2);
+            const buffer = ctx.createBuffer(1, len, rate);
+            const data = buffer.getChannelData(0);
+            let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+            for (let i = 0; i < len; i++) {
+                const white = Math.random() * 2 - 1;
+                b0 = 0.99886 * b0 + white * 0.0555179;
+                b1 = 0.99332 * b1 + white * 0.0750759;
+                b2 = 0.96900 * b2 + white * 0.1538520;
+                b3 = 0.86650 * b3 + white * 0.3104856;
+                b4 = 0.55000 * b4 + white * 0.5329522;
+                b5 = -0.7616 * b5 - white * 0.0168980;
+                data[i] = b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362;
+                data[i] *= 0.08;
+                b6 = white * 0.115926;
+            }
+            const src = ctx.createBufferSource();
+            src.buffer = buffer;
+            src.loop = true;
+            const gain = ctx.createGain();
+            gain.gain.value = Math.min(0.45, Math.max(0.05, vol * 0.55));
+            let stopLfo = null;
+            let lastNode = gain;
+            if (slug === 'rain') {
+                const f = ctx.createBiquadFilter();
+                f.type = 'bandpass';
+                f.frequency.value = 1400;
+                f.Q.value = 0.7;
+                gain.connect(f);
+                lastNode = f;
+            } else if (slug === 'fan') {
+                const f = ctx.createBiquadFilter();
+                f.type = 'lowpass';
+                f.frequency.value = 380;
+                f.Q.value = 0.7;
+                gain.connect(f);
+                lastNode = f;
+            } else if (slug === 'ocean-waves' || slug === 'ocean') {
+                const f = ctx.createBiquadFilter();
+                f.type = 'lowpass';
+                f.frequency.value = 900;
+                gain.connect(f);
+                const lfo = ctx.createOscillator();
+                lfo.type = 'sine';
+                lfo.frequency.value = 0.12;
+                const lfoGain = ctx.createGain();
+                lfoGain.gain.value = gain.gain.value * 0.85;
+                lfo.connect(lfoGain);
+                lfoGain.connect(gain.gain);
+                lfo.start();
+                stopLfo = () => { try { lfo.stop(); } catch (e) {} };
+                lastNode = f;
+            } else if (slug === 'heartbeat') {
+                const f = ctx.createBiquadFilter();
+                f.type = 'bandpass';
+                f.frequency.value = 220;
+                f.Q.value = 1.1;
+                gain.connect(f);
+                const lfo = ctx.createOscillator();
+                lfo.type = 'sine';
+                lfo.frequency.value = 1.15;
+                const lfoGain = ctx.createGain();
+                lfoGain.gain.value = gain.gain.value * 0.95;
+                lfo.connect(lfoGain);
+                lfoGain.connect(gain.gain);
+                lfo.start();
+                stopLfo = () => { try { lfo.stop(); } catch (e) {} };
+                lastNode = f;
+            }
+            lastNode.connect(ctx.destination);
+            src.connect(gain);
+            src.start();
+            this.synth = { ctx, src, gain, stopLfo };
+            if (ctx.state === 'suspended') ctx.resume().catch(() => {});
         },
 
         stop() {
@@ -162,24 +284,25 @@
                 this.audio.currentTime = 0;
                 this.audio = null;
             }
+            this.stopSynth();
             this.clearTimer();
         },
 
         pause() {
-            if (this.audio) {
-                this.audio.pause();
-            }
+            if (this.audio) this.audio.pause();
+            if (this.synth?.ctx) this.synth.ctx.suspend().catch(() => {});
         },
 
         resume() {
-            if (this.audio) {
-                this.audio.play().catch(e => console.log('Audio resume failed:', e));
-            }
+            if (this.audio) this.audio.play().catch(() => {});
+            if (this.synth?.ctx) this.synth.ctx.resume().catch(() => {});
         },
 
         setVolume(vol) {
-            if (this.audio) {
-                this.audio.volume = vol;
+            const v = typeof vol === 'number' ? vol : 0.7;
+            if (this.audio) this.audio.volume = v;
+            if (this.synth?.gain) {
+                this.synth.gain.gain.value = Math.min(0.45, Math.max(0.05, v * 0.55));
             }
         },
 
