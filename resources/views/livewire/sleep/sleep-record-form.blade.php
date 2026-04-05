@@ -96,63 +96,72 @@
         <!-- Sleep Form Modal -->
         @if($showForm)
         <div class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-stone-900/40 backdrop-blur-sm overflow-y-auto safe-area-top safe-area-bottom" wire:click.self="$set('showForm', false)">
-            <div class="w-full max-w-md my-auto bg-white dark:bg-stone-800/80 rounded-2xl shadow-2xl border border-stone-200/90 dark:border-stone-700/75 max-h-[90vh] overflow-y-auto">
-                <div class="flex items-center justify-between p-6 border-b border-stone-200/90 dark:border-stone-700/75">
-                    <h3 class="text-lg font-semibold text-slate-900 dark:text-stone-50">
+            <div class="w-full max-w-md my-auto bg-white dark:bg-stone-800 rounded-2xl shadow-2xl border border-stone-200/90 dark:border-stone-700/75 max-h-[min(90vh,44rem)] flex flex-col min-h-0 overflow-hidden">
+                <div class="shrink-0 flex items-center justify-between p-5 sm:p-6 border-b border-stone-200/90 dark:border-stone-700/75">
+                    <h3 class="text-lg font-semibold text-slate-900 dark:text-stone-50 pr-2">
                         {{ $recordId ? __('messages.edit_sleep') : __('messages.add_sleep') }}
                     </h3>
-                    <button wire:click="$set('showForm', false)" class="p-1.5 text-slate-400 dark:text-stone-500 hover:text-gray-600 dark:hover:text-gray-300 rounded-lg hover:bg-stone-100 dark:hover:bg-stone-700/55 transition-colors">
+                    <button type="button" wire:click="$set('showForm', false)" class="shrink-0 p-1.5 text-slate-500 dark:text-stone-400 hover:text-slate-800 dark:hover:text-stone-200 rounded-lg hover:bg-stone-100 dark:hover:bg-stone-700/55 transition-colors" aria-label="{{ __('messages.cancel') }}">
                         <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
                         </svg>
                     </button>
                 </div>
-                <form wire:submit="save" class="p-6 space-y-4">
-                    <div>
-                        <label class="block text-sm font-medium text-slate-700 dark:text-stone-300 mb-1">{{ __('messages.sleep_start') }}</label>
-                        <input type="datetime-local" wire:model="started_at" class="w-full px-4 py-2.5 rounded-xl border border-stone-300/90 dark:border-stone-600/70 bg-white dark:bg-stone-800/55 text-slate-900 dark:text-stone-50 focus:ring-2 focus:ring-slate-500 focus:border-slate-500 transition-colors">
-                        @error('started_at') <p class="mt-1 text-sm text-red-500">{{ $message }}</p> @enderror
-                    </div>
-                    <div>
-                        <label class="block text-sm font-medium text-slate-700 dark:text-stone-300 mb-1">{{ __('messages.sleep_end') }}</label>
-                        <input type="datetime-local" wire:model="ended_at" class="w-full px-4 py-2.5 rounded-xl border border-stone-300/90 dark:border-stone-600/70 bg-white dark:bg-stone-800/55 text-slate-900 dark:text-stone-50 focus:ring-2 focus:ring-slate-500 focus:border-slate-500 transition-colors">
-                        @error('ended_at') <p class="mt-1 text-sm text-red-500">{{ $message }}</p> @enderror
-                    </div>
-                    <div>
-                        <label class="block text-sm font-medium text-slate-700 dark:text-stone-300 mb-1">{{ __('messages.sleep_type') }}</label>
-                        <div class="flex gap-3">
-                            <label class="flex-1 flex items-center justify-center gap-2 px-4 py-3 rounded-xl border cursor-pointer transition-colors {{ $type === 'nap' ? 'border-stone-400 bg-stone-50 dark:bg-stone-900/40' : 'border-stone-300/90 dark:border-stone-600/70 hover:bg-stone-50 dark:hover:bg-stone-700/55' }}">
-                                <input type="radio" wire:model="type" value="nap" class="sr-only">
-                                <span class="text-sm font-medium text-slate-700 dark:text-stone-300">{{ __('messages.sleep_type_nap') }}</span>
-                            </label>
-                            <label class="flex-1 flex items-center justify-center gap-2 px-4 py-3 rounded-xl border cursor-pointer transition-colors {{ $type === 'night' ? 'border-slate-500 bg-slate-50 dark:bg-slate-800/60' : 'border-stone-300/90 dark:border-stone-600/70 hover:bg-stone-50 dark:hover:bg-stone-700/55' }}">
-                                <input type="radio" wire:model="type" value="night" class="sr-only">
-                                <span class="text-sm font-medium text-slate-700 dark:text-stone-300">{{ __('messages.sleep_type_night') }}</span>
-                            </label>
+                <form wire:submit="save" class="flex flex-col min-h-0 flex-1">
+                    <div class="overflow-y-auto overscroll-contain p-5 sm:p-6 space-y-4 min-h-0">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 dark:text-stone-300 mb-1">{{ __('messages.sleep_start') }}</label>
+                            <input type="datetime-local" wire:model.blur="started_at" class="w-full min-h-11 px-4 py-2.5 rounded-xl border border-stone-300 dark:border-stone-600 bg-white dark:bg-stone-900/60 text-slate-900 dark:text-stone-50 focus:ring-2 focus:ring-slate-500 focus:border-slate-500 transition-colors">
+                            @error('started_at') <p class="mt-1.5 text-sm font-medium text-red-600 dark:text-red-400">{{ $message }}</p> @enderror
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 dark:text-stone-300 mb-1">{{ __('messages.sleep_end') }}</label>
+                            <input type="datetime-local" wire:model.blur="ended_at" class="w-full min-h-11 px-4 py-2.5 rounded-xl border border-stone-300 dark:border-stone-600 bg-white dark:bg-stone-900/60 text-slate-900 dark:text-stone-50 focus:ring-2 focus:ring-slate-500 focus:border-slate-500 transition-colors">
+                            @error('ended_at') <p class="mt-1.5 text-sm font-medium text-red-600 dark:text-red-400">{{ $message }}</p> @enderror
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 dark:text-stone-300 mb-1.5">{{ __('messages.sleep_type') }}</label>
+                            <div class="grid grid-cols-2 gap-2.5" role="group" aria-label="{{ __('messages.sleep_type') }}">
+                                <label class="relative flex flex-col items-center justify-center gap-1 px-3 py-3 rounded-xl border-2 cursor-pointer transition-all {{ $type === 'nap' ? 'border-amber-500 bg-amber-50 dark:bg-amber-950/45 ring-2 ring-amber-400/50 dark:ring-amber-500/40 shadow-sm' : 'border-stone-200 dark:border-stone-600 bg-stone-50/80 dark:bg-stone-900/40 hover:border-stone-300 dark:hover:border-stone-500' }}">
+                                    <input type="radio" wire:model.live="type" value="nap" class="sr-only">
+                                    <span class="text-sm font-semibold text-slate-900 dark:text-stone-100">{{ __('messages.sleep_type_nap') }}</span>
+                                    @if($type === 'nap')
+                                        <span class="text-[10px] font-medium uppercase tracking-wide text-amber-700 dark:text-amber-300">{{ __('messages.selected') }}</span>
+                                    @endif
+                                </label>
+                                <label class="relative flex flex-col items-center justify-center gap-1 px-3 py-3 rounded-xl border-2 cursor-pointer transition-all {{ $type === 'night' ? 'border-indigo-600 bg-indigo-50 dark:bg-indigo-950/50 ring-2 ring-indigo-500/45 dark:ring-indigo-400/35 shadow-sm' : 'border-stone-200 dark:border-stone-600 bg-stone-50/80 dark:bg-stone-900/40 hover:border-stone-300 dark:hover:border-stone-500' }}">
+                                    <input type="radio" wire:model.live="type" value="night" class="sr-only">
+                                    <span class="text-sm font-semibold text-slate-900 dark:text-stone-100">{{ __('messages.sleep_type_night') }}</span>
+                                    @if($type === 'night')
+                                        <span class="text-[10px] font-medium uppercase tracking-wide text-indigo-700 dark:text-indigo-300">{{ __('messages.selected') }}</span>
+                                    @endif
+                                </label>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 dark:text-stone-300 mb-1">{{ __('messages.sleep_quality') }}</label>
+                            <div class="flex flex-wrap gap-2">
+                                @for($i = 1; $i <= 5; $i++)
+                                    @php $filled = ($quality ?? 0) >= $i; @endphp
+                                    <button type="button" wire:click="$set('quality', {{ $i }})" class="flex items-center justify-center w-11 h-11 rounded-xl border-2 transition-colors {{ $filled ? 'bg-amber-100 dark:bg-amber-950/60 border-amber-400 dark:border-amber-600' : 'border-stone-200 dark:border-stone-600 bg-white dark:bg-stone-900/40 hover:bg-stone-50 dark:hover:bg-stone-800/80' }}">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 {{ $filled ? 'text-amber-500 dark:text-amber-400' : 'text-stone-300 dark:text-stone-600' }}" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+                                        </svg>
+                                    </button>
+                                @endfor
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 dark:text-stone-300 mb-1">{{ __('messages.sleep_notes') }}</label>
+                            <textarea wire:model="notes" rows="2" class="w-full px-4 py-2.5 rounded-xl border border-stone-300 dark:border-stone-600 bg-white dark:bg-stone-900/60 text-slate-900 dark:text-stone-50 focus:ring-2 focus:ring-slate-500 focus:border-slate-500 transition-colors resize-none" placeholder="{{ __('messages.sleep_notes') }}..."></textarea>
                         </div>
                     </div>
-                    <div>
-                        <label class="block text-sm font-medium text-slate-700 dark:text-stone-300 mb-1">{{ __('messages.sleep_quality') }}</label>
-                        <div class="flex gap-2">
-                            @for($i = 1; $i <= 5; $i++)
-                                <button type="button" wire:click="$set('quality', {{ $i }})" class="flex items-center justify-center w-10 h-10 rounded-xl border transition-colors {{ $quality >= $i ? 'bg-amber-100 dark:bg-amber-900 border-amber-300 dark:border-amber-700' : 'border-stone-300/90 dark:border-stone-600/70 hover:bg-stone-50 dark:hover:bg-stone-700/55' }}">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 {{ $quality >= $i ? 'text-amber-500' : 'text-gray-300 dark:text-gray-600' }}" fill="currentColor" viewBox="0 0 24 24">
-                                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
-                                    </svg>
-                                </button>
-                            @endfor
-                        </div>
-                    </div>
-                    <div>
-                        <label class="block text-sm font-medium text-slate-700 dark:text-stone-300 mb-1">{{ __('messages.sleep_notes') }}</label>
-                        <textarea wire:model="notes" rows="2" class="w-full px-4 py-2.5 rounded-xl border border-stone-300/90 dark:border-stone-600/70 bg-white dark:bg-stone-800/55 text-slate-900 dark:text-stone-50 focus:ring-2 focus:ring-slate-500 focus:border-slate-500 transition-colors resize-none" placeholder="{{ __('messages.sleep_notes') }}..."></textarea>
-                    </div>
-                    <div class="flex gap-3 pt-2">
-                        <button type="button" wire:click="$set('showForm', false)" class="flex-1 px-4 py-2.5 text-sm font-medium text-slate-700 dark:text-stone-300 bg-stone-100 dark:bg-stone-800/55 hover:bg-stone-200 dark:hover:bg-stone-700 rounded-xl transition-colors">
+                    <div class="shrink-0 flex flex-col-reverse sm:flex-row gap-2.5 p-4 sm:p-5 pt-3 border-t border-stone-200 dark:border-stone-700 bg-stone-100/95 dark:bg-stone-900/90">
+                        <button type="button" wire:click="$set('showForm', false)" class="w-full sm:flex-1 min-h-11 px-4 py-2.5 text-sm font-semibold text-slate-800 dark:text-stone-200 bg-white dark:bg-stone-800 border-2 border-stone-300 dark:border-stone-600 hover:bg-stone-50 dark:hover:bg-stone-700 rounded-xl transition-colors">
                             {{ __('messages.cancel') }}
                         </button>
-                        <button type="submit" class="flex-1 px-4 py-2.5 text-sm font-medium text-white bg-slate-700 hover:bg-slate-800 rounded-xl transition-colors shadow-sm">
-                            {{ $recordId ? __('messages.update') : __('messages.create') }}
+                        <button type="submit" class="w-full sm:flex-1 min-h-11 px-4 py-2.5 text-sm font-semibold text-white bg-slate-800 hover:bg-slate-900 dark:bg-slate-600 dark:hover:bg-slate-500 rounded-xl transition-colors shadow-md border border-slate-900/20 dark:border-slate-500/30">
+                            {{ $recordId ? __('messages.update') : __('messages.save') }}
                         </button>
                     </div>
                 </form>

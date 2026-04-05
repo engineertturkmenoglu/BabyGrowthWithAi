@@ -32,6 +32,13 @@ class SleepRecordForm extends Component
         ];
     }
 
+    protected function messages(): array
+    {
+        return [
+            'ended_at.after' => __('messages.sleep_end_after_start'),
+        ];
+    }
+
     public function mount(): void
     {
         $this->babyId = session('selected_baby_id') ?? auth()->user()->babies()->first()?->id;

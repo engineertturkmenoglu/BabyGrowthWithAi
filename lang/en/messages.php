@@ -87,6 +87,8 @@ return [
     'sleep_created' => 'Sleep record created!',
     'sleep_updated' => 'Sleep record updated!',
     'sleep_deleted' => 'Sleep record deleted.',
+    'sleep_end_after_start' => 'End time must be after the start time.',
+    'selected' => 'Selected',
     'currently_sleeping' => 'Currently sleeping...',
     'fell_asleep' => 'Fell Asleep',
     'woke_up' => 'Woke Up',

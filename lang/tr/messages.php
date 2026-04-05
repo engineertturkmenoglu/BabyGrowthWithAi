@@ -87,6 +87,8 @@ return [
     'sleep_created' => 'Uyku kaydı oluşturuldu!',
     'sleep_updated' => 'Uyku kaydı güncellendi!',
     'sleep_deleted' => 'Uyku kaydı silindi.',
+    'sleep_end_after_start' => 'Bitiş zamanı başlangıçtan sonra olmalıdır.',
+    'selected' => 'Seçili',
     'currently_sleeping' => 'Şu an uyuyor...',
     'fell_asleep' => 'Uyudu',
     'woke_up' => 'Uyandı',
