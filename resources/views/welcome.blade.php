@@ -339,6 +339,7 @@
         }
 
         .section-light {
+            position: relative;
             background:
                 radial-gradient(circle at left top, rgba(124, 58, 237, 0.07), transparent 24%),
                 linear-gradient(180deg, #f8fafc 0%, #eef2ff 100%);
@@ -467,6 +468,7 @@
         }
 
         .cta-band {
+            position: relative;
             padding: 92px 0;
         }
 
@@ -478,6 +480,115 @@
             background: linear-gradient(135deg, rgba(15, 23, 42, 0.92), rgba(30, 41, 59, 0.86));
             border: 1px solid rgba(148, 163, 184, 0.16);
             box-shadow: 0 28px 80px rgba(2, 6, 23, 0.3);
+        }
+
+        .section-light::before,
+        .cta-band::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+        }
+
+        .section-light::before {
+            background:
+                radial-gradient(circle at 20% 0%, rgba(124, 58, 237, 0.1), transparent 24%),
+                radial-gradient(circle at 82% 18%, rgba(37, 99, 235, 0.08), transparent 22%);
+        }
+
+        .cta-band::before {
+            background:
+                radial-gradient(circle at 18% 28%, rgba(124, 58, 237, 0.18), transparent 26%),
+                radial-gradient(circle at 88% 12%, rgba(37, 99, 235, 0.16), transparent 22%);
+        }
+
+        .section-transition {
+            position: relative;
+            z-index: 1;
+            height: 124px;
+            overflow: hidden;
+            line-height: 0;
+        }
+
+        .section-transition svg {
+            display: block;
+            width: 100%;
+            height: 124px;
+            animation: wave-drift 14s ease-in-out infinite alternate;
+        }
+
+        .section-transition::before {
+            content: "";
+            position: absolute;
+            left: 12%;
+            top: 18px;
+            width: 240px;
+            height: 240px;
+            border-radius: 999px;
+            filter: blur(70px);
+            opacity: 0.28;
+            pointer-events: none;
+            animation: divider-glow 10s ease-in-out infinite;
+        }
+
+        .section-transition--to-light {
+            margin-top: -14px;
+            background: linear-gradient(180deg, rgba(9, 20, 37, 0) 0%, rgba(9, 20, 37, 0.2) 100%);
+        }
+
+        .section-transition--to-light::before {
+            background: rgba(124, 58, 237, 0.32);
+        }
+
+        .section-transition--to-light svg {
+            fill: #f8fafc;
+        }
+
+        .section-transition--to-dark {
+            margin-top: -24px;
+            background: linear-gradient(180deg, rgba(248, 250, 252, 0) 0%, rgba(238, 242, 255, 0.42) 100%);
+        }
+
+        .section-transition--to-dark::before {
+            left: auto;
+            right: 10%;
+            top: 6px;
+            background: rgba(37, 99, 235, 0.28);
+        }
+
+        .section-transition--to-dark svg {
+            fill: #091425;
+        }
+
+        .section-transition--footer {
+            margin-top: -20px;
+            height: 110px;
+            background: linear-gradient(180deg, rgba(9, 20, 37, 0) 0%, rgba(9, 20, 37, 0.3) 100%);
+        }
+
+        .section-transition--footer::before {
+            width: 220px;
+            height: 220px;
+            left: 50%;
+            top: 0;
+            transform: translateX(-50%);
+            background: rgba(124, 58, 237, 0.22);
+        }
+
+        .section-transition--footer svg {
+            height: 110px;
+            fill: rgba(2, 6, 23, 0.4);
+        }
+
+        @keyframes wave-drift {
+            0% { transform: translateX(0) translateY(0); }
+            50% { transform: translateX(-1.2%) translateY(4px); }
+            100% { transform: translateX(1.2%) translateY(-2px); }
+        }
+
+        @keyframes divider-glow {
+            0%, 100% { opacity: 0.18; transform: scale(1); }
+            50% { opacity: 0.34; transform: scale(1.08); }
         }
 
         footer {
@@ -693,6 +804,12 @@
     </div>
 </header>
 
+<div class="section-transition section-transition--to-light" aria-hidden="true">
+    <svg viewBox="0 0 1440 140" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0 26L48 35.3C96 45 192 63 288 66.7C384 70 480 58 576 54.7C672 51 768 57 864 70C960 83 1056 103 1152 101.3C1248 99 1344 77 1392 66L1440 54V140H1392C1344 140 1248 140 1152 140C1056 140 960 140 864 140C768 140 672 140 576 140C480 140 384 140 288 140C192 140 96 140 48 140H0V26Z"/>
+    </svg>
+</div>
+
 <section id="features" class="section-light">
     <div class="shell section-shell">
         <div>
@@ -766,6 +883,12 @@
     </div>
 </section>
 
+<div class="section-transition section-transition--to-dark" aria-hidden="true">
+    <svg viewBox="0 0 1440 140" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0 80L48 71.3C96 63 192 45 288 35.3C384 25 480 25 576 37.3C672 49 768 75 864 81.3C960 87 1056 73 1152 58.7C1248 45 1344 29 1392 21.3L1440 14V140H1392C1344 140 1248 140 1152 140C1056 140 960 140 864 140C768 140 672 140 576 140C480 140 384 140 288 140C192 140 96 140 48 140H0V80Z"/>
+    </svg>
+</div>
+
 <section class="cta-band">
     <div class="shell">
         <div class="cta-grid">
@@ -787,6 +910,12 @@
         </div>
     </div>
 </section>
+
+<div class="section-transition section-transition--footer" aria-hidden="true">
+    <svg viewBox="0 0 1440 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0 70L40 67.5C80 65 160 60 240 67.5C320 75 400 95 480 97.5C560 100 640 85 720 72.5C800 60 880 50 960 52.5C1040 55 1120 70 1200 75C1280 80 1360 75 1400 72.5L1440 70V120H1400C1360 120 1280 120 1200 120C1120 120 1040 120 960 120C880 120 800 120 720 120C640 120 560 120 480 120C400 120 320 120 240 120C160 120 80 120 40 120H0V70Z"/>
+    </svg>
+</div>
 
 <footer>
     <div class="shell footer-row">
