@@ -1,9 +1,9 @@
 <x-app-layout>
     <x-slot name="header">{{ __('messages.pricing') }}</x-slot>
 
-    <div class="max-w-4xl mx-auto">
-        <div class="text-center mb-10">
-            <h2 class="text-3xl font-bold text-slate-900 dark:text-stone-50">{{ __('messages.pricing') }}</h2>
+    <div class="mx-auto max-w-4xl">
+        <div class="mb-10 text-center">
+            <h2 class="bg-gradient-to-r from-slate-900 to-violet-800 bg-clip-text text-3xl font-bold text-transparent dark:from-stone-100 dark:to-violet-300">{{ __('messages.pricing') }}</h2>
             @if(__('messages.ai_coach_subtitle'))
             <p class="mt-2 text-slate-500 dark:text-stone-400">{{ __('messages.ai_coach_subtitle') }}</p>
             @endif
@@ -11,7 +11,7 @@
 
         <div class="grid gap-6 sm:grid-cols-2">
             <!-- Free Plan -->
-            <div class="relative p-6 bg-white dark:bg-stone-800/80 rounded-2xl border border-stone-200/90 dark:border-stone-700/75 shadow-sm">
+            <div class="relative rounded-2xl border border-white/50 bg-white/70 p-6 shadow-lg shadow-stone-900/5 backdrop-blur-sm dark:border-stone-600/50 dark:bg-stone-800/60">
                 <h3 class="text-lg font-semibold text-slate-900 dark:text-stone-50">{{ __('messages.free_plan') }}</h3>
                 <p class="mt-2 text-3xl font-bold text-slate-900 dark:text-stone-50">$0</p>
                 <ul class="mt-6 space-y-3">
@@ -31,7 +31,7 @@
             </div>
 
             <!-- Premium Plan -->
-            <div class="relative p-6 bg-slate-800 dark:bg-slate-900 rounded-2xl text-white border border-slate-700 shadow-sm">
+            <div class="relative rounded-2xl border border-violet-400/30 bg-gradient-to-br from-slate-800 via-violet-900/90 to-slate-900 p-6 text-white shadow-xl shadow-violet-900/20">
                 <div class="absolute -top-3 right-6 px-3 py-1 text-xs font-semibold bg-slate-100 text-slate-800 rounded-full border border-slate-200">Popular</div>
                 <h3 class="text-lg font-semibold">{{ __('messages.premium_plan') }}</h3>
                 <p class="mt-2 text-3xl font-bold">$4.99<span class="text-base font-normal text-slate-400">{{ __('messages.per_month') }}</span></p>

@@ -26,7 +26,11 @@
 
         @livewireStyles
     </head>
-    <body class="h-full font-sans antialiased bg-stone-50 dark:bg-stone-900 text-slate-900 dark:text-stone-100 overflow-x-hidden" x-data="{ sidebarOpen: false }">
+    <body class="app-mesh h-full font-sans antialiased text-slate-900 dark:text-stone-100 overflow-x-hidden" x-data="{ sidebarOpen: false }">
+        <div class="pointer-events-none fixed inset-0 overflow-hidden" aria-hidden="true">
+            <div class="absolute -right-32 top-0 h-96 w-96 rounded-full bg-violet-500/10 blur-3xl dark:bg-violet-600/15"></div>
+            <div class="absolute -left-24 bottom-0 h-80 w-80 rounded-full bg-amber-200/20 blur-3xl dark:bg-amber-900/15"></div>
+        </div>
         @auth
         @php
             $sidebarBaby = null;
@@ -40,7 +44,7 @@
         @endphp
         @endauth
 
-        <div class="min-h-full">
+        <div class="relative z-10 min-h-full">
             <div x-show="sidebarOpen" x-transition:enter="transition-opacity ease-linear duration-300"
                  x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100"
                  x-transition:leave="transition-opacity ease-linear duration-300"
@@ -49,7 +53,7 @@
             </div>
 
             <aside x-bind:class="sidebarOpen ? 'translate-x-0' : '-translate-x-full'"
-                   class="fixed inset-y-0 left-0 z-50 flex w-64 flex-col border-r border-stone-200/90 bg-white transition-transform duration-300 ease-in-out dark:border-stone-700/80 dark:bg-stone-800/95 lg:translate-x-0 overflow-y-auto">
+                   class="fixed inset-y-0 left-0 z-50 flex w-64 flex-col border-r border-stone-200/80 bg-white/90 backdrop-blur-md transition-transform duration-300 ease-in-out dark:border-stone-600/50 dark:bg-stone-900/90 lg:translate-x-0 overflow-y-auto">
 
                 <div class="flex h-14 shrink-0 items-center gap-2 border-b border-stone-200 px-3 dark:border-stone-700/80">
                     <a href="{{ auth()->check() ? route('dashboard') : route('home') }}" @click="sidebarOpen = false" class="flex min-w-0 flex-1 items-center gap-2.5">
@@ -181,7 +185,7 @@
             </aside>
 
             <div class="lg:pl-64">
-                <header class="sticky top-0 z-30 flex h-14 items-center gap-3 border-b border-stone-200/90 bg-white/95 px-4 backdrop-blur-sm dark:border-stone-700/80 dark:bg-stone-800/90 sm:h-16 sm:px-6 safe-area-top">
+                <header class="safe-area-top sticky top-0 z-30 flex h-14 items-center gap-3 border-b border-stone-200/70 bg-white/80 px-4 backdrop-blur-md dark:border-stone-600/50 dark:bg-stone-900/75 sm:h-16 sm:px-6">
                     <button type="button" @click="sidebarOpen = true" class="rounded-xl p-2 text-slate-600 hover:bg-stone-100 dark:text-stone-300 dark:hover:bg-stone-700/50 lg:hidden" aria-label="Menü">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />

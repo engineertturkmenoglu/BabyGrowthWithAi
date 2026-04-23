@@ -2,11 +2,59 @@
 
 /*
   Kurumsal yumuşak UI: stone arka plan, slate vurgu, düşük kontrastlı koyu mod.
+  .app-mesh / .guest-mesh: düz beyaz yerine hafif renkli mesh + gradient.
 */
 @layer base {
   .dark body {
-    @apply bg-stone-900 text-stone-100 antialiased;
+    @apply text-stone-100 antialiased;
   }
+  body {
+    @apply text-slate-900 antialiased;
+  }
+}
+
+.app-mesh {
+  background-color: #f3f0ec;
+  background-image:
+    radial-gradient(ellipse 90% 55% at 10% 10%, rgba(196, 181, 253, 0.35) 0%, transparent 55%),
+    radial-gradient(ellipse 70% 45% at 90% 15%, rgba(251, 207, 232, 0.45) 0%, transparent 50%),
+    radial-gradient(ellipse 60% 50% at 50% 95%, rgba(125, 211, 252, 0.2) 0%, transparent 55%),
+    linear-gradient(180deg, #faf8f5 0%, #f0ebe6 100%);
+}
+.dark .app-mesh {
+  background-color: #0c0a09;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 15% 20%, rgba(88, 28, 135, 0.35) 0%, transparent 55%),
+    radial-gradient(ellipse 60% 40% at 85% 10%, rgba(131, 24, 67, 0.25) 0%, transparent 50%),
+    radial-gradient(ellipse 55% 45% at 50% 100%, rgba(30, 58, 138, 0.2) 0%, transparent 50%),
+    linear-gradient(180deg, #0c0a09 0%, #1c1917 100%);
+}
+
+/* Landing / auth tam sayfa: biraz daha belirgin renk halkaları */
+.guest-mesh {
+  background-color: #ede9e4;
+  background-image:
+    radial-gradient(ellipse 100% 60% at 0% 0%, rgba(165, 180, 252, 0.5) 0%, transparent 55%),
+    radial-gradient(ellipse 80% 50% at 100% 0%, rgba(244, 194, 220, 0.45) 0%, transparent 50%),
+    radial-gradient(ellipse 70% 50% at 50% 100%, rgba(103, 232, 249, 0.2) 0%, transparent 55%),
+    linear-gradient(165deg, #f5f0ea 0%, #e8e0d8 55%, #ddd4cb 100%);
+}
+.dark .guest-mesh {
+  background-color: #0a0908;
+  background-image:
+    radial-gradient(ellipse 90% 55% at 0% 0%, rgba(79, 70, 229, 0.35) 0%, transparent 55%),
+    radial-gradient(ellipse 75% 45% at 100% 5%, rgba(190, 24, 93, 0.2) 0%, transparent 50%),
+    linear-gradient(165deg, #0c0a09 0%, #1a1816 100%);
+}
+
+/* Kart / panel: cam + ince ışık çerçevesi */
+.glass-panel {
+  @apply border border-white/40 shadow-xl shadow-stone-900/5 backdrop-blur-xl;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.82) 0%, rgba(255, 255, 255, 0.65) 100%);
+}
+.dark .glass-panel {
+  @apply border-stone-600/50 shadow-stone-950/40;
+  background: linear-gradient(135deg, rgba(41, 37, 36, 0.85) 0%, rgba(28, 25, 23, 0.75) 100%);
 }
 
 /* Dashboard clay-card — açık/koyu stone tonları */

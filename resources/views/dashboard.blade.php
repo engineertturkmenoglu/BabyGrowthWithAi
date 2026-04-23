@@ -4,11 +4,12 @@
     @php
         $modIcon = 'w-12 h-12 rounded-xl mb-2 flex items-center justify-center bg-slate-100 ring-1 ring-slate-200/80 dark:bg-stone-700/50 dark:ring-stone-600/80';
         $modSvg = 'h-6 w-6 text-slate-600 dark:text-stone-300';
-        $card = 'bg-white border border-slate-200/90 rounded-2xl shadow-sm p-4 flex flex-col items-center text-center hover:border-slate-300 hover:shadow transition-all active:scale-[0.98] dark:bg-stone-800/60 dark:border-stone-700/80 dark:hover:border-stone-600';
+        $card = 'rounded-2xl border border-white/60 bg-white/75 p-4 shadow-md shadow-stone-900/5 backdrop-blur-sm flex flex-col items-center text-center transition-all hover:border-slate-200/90 hover:shadow-lg active:scale-[0.98] dark:border-stone-600/50 dark:bg-stone-800/55 dark:hover:border-stone-500/60';
+        $panel = 'rounded-2xl border border-white/50 bg-white/70 shadow-md shadow-stone-900/5 backdrop-blur-sm dark:border-stone-600/50 dark:bg-stone-800/50';
     @endphp
 
     <div class="mx-auto max-w-lg lg:max-w-3xl">
-        <div class="mb-6 flex items-start justify-between gap-4 rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm dark:border-stone-700/80 dark:bg-stone-800/60">
+        <div class="{{ $panel }} mb-6 flex items-start justify-between gap-4 p-5">
             <div>
                 <p class="text-sm font-medium text-slate-500 dark:text-stone-400">Hoş geldin,</p>
                 <h1 class="mt-0.5 text-xl font-semibold tracking-tight text-slate-900 dark:text-stone-50">{{ auth()->user()->name }}</h1>
@@ -23,7 +24,7 @@
             </a>
         </div>
 
-        <div class="mb-8 rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm dark:border-stone-700/80 dark:bg-stone-800/60">
+        <div class="{{ $panel }} mb-8 p-6">
             <div class="flex items-center gap-4">
                 <div class="flex h-16 w-16 items-center justify-center rounded-2xl bg-slate-100 ring-1 ring-slate-200/80 dark:bg-stone-700/50 dark:ring-stone-600">
                     <span class="text-2xl font-semibold text-slate-700 dark:text-stone-200">E</span>
