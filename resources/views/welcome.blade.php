@@ -46,8 +46,78 @@
             top: 0;
             z-index: 30;
             backdrop-filter: blur(18px);
-            background: rgba(6, 16, 29, 0.72);
-            border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+            background: rgba(6, 16, 29, 0.62);
+            border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+        }
+
+        .topbar-shell {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            min-height: 78px;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .nav-brand-copy {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .nav-brand-title {
+            font-size: 16px;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+        }
+
+        .nav-brand-subtitle {
+            font-size: 12px;
+            color: rgba(226, 232, 240, 0.56);
+        }
+
+        .nav-center {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px;
+            border-radius: 999px;
+            border: 1px solid rgba(148, 163, 184, 0.14);
+            background: rgba(255, 255, 255, 0.04);
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.04);
+        }
+
+        .nav-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 40px;
+            padding: 0 16px;
+            border-radius: 999px;
+            color: rgba(226, 232, 240, 0.78);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            transition: background .18s ease, color .18s ease, transform .18s ease;
+        }
+
+        .nav-link:hover {
+            background: rgba(255, 255, 255, 0.07);
+            color: #fff;
+            transform: translateY(-1px);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
         }
 
         .brand-mark,
@@ -67,6 +137,16 @@
 
         .ghost-button {
             background: rgba(255, 255, 255, 0.03);
+        }
+
+        .nav-ghost {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(148, 163, 184, 0.14);
+            color: #e2e8f0;
+        }
+
+        .nav-primary {
+            box-shadow: 0 18px 42px rgba(37, 99, 235, 0.22);
         }
 
         .hero-wrap {
@@ -413,6 +493,88 @@
             margin-top: 28px;
         }
 
+        .module-showcase {
+            display: grid;
+            grid-template-columns: .9fr 1.1fr;
+            gap: 28px;
+            margin-top: 34px;
+        }
+
+        .module-list {
+            display: grid;
+            gap: 14px;
+        }
+
+        .module-item {
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+            padding: 18px;
+            border-radius: 20px;
+            border: 1px solid rgba(148, 163, 184, 0.16);
+            background: rgba(255, 255, 255, 0.72);
+            box-shadow: 0 18px 40px rgba(15, 23, 42, 0.06);
+        }
+
+        .module-icon {
+            flex: 0 0 44px;
+            width: 44px;
+            height: 44px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 14px;
+            color: white;
+        }
+
+        .module-item-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .module-item-copy {
+            margin-top: 6px;
+            font-size: 13px;
+            line-height: 1.75;
+            color: #475569;
+        }
+
+        .module-panel {
+            border-radius: 28px;
+            padding: 28px;
+            background: linear-gradient(180deg, #0f172a 0%, #172554 100%);
+            color: white;
+            box-shadow: 0 28px 80px rgba(15, 23, 42, 0.22);
+        }
+
+        .module-panel-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+            margin-top: 22px;
+        }
+
+        .module-chip {
+            padding: 16px;
+            border-radius: 18px;
+            border: 1px solid rgba(191, 219, 254, 0.12);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .module-chip-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: #f8fafc;
+        }
+
+        .module-chip-copy {
+            margin-top: 8px;
+            font-size: 12px;
+            line-height: 1.7;
+            color: rgba(226, 232, 240, 0.68);
+        }
+
         .section-card {
             border-radius: 28px;
             padding: 32px;
@@ -605,17 +767,20 @@
         @media (max-width: 1024px) {
             .hero-grid,
             .proof-grid,
+            .module-showcase,
             .cta-grid,
             .footer-row {
                 grid-template-columns: 1fr;
             }
 
             .hero-wrap { padding-top: 64px; }
+            .nav-center { display: none; }
         }
 
         @media (max-width: 820px) {
             .feature-grid,
-            .panel-grid {
+            .panel-grid,
+            .module-panel-grid {
                 grid-template-columns: 1fr;
             }
 
@@ -676,32 +841,73 @@
             'icon' => 'M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z',
         ],
     ];
+
+    $modules = [
+        [
+            'title' => app()->getLocale() === 'tr' ? 'Uyku Takibi ve Sweet Spot' : 'Sleep Tracking & Sweet Spot',
+            'copy' => app()->getLocale() === 'tr'
+                ? 'Uyku kayitlari, uyaniklik pencereleri ve ideal uyutma zamanini tek akista gosterir.'
+                : 'Combines sleep logs, wake windows and ideal sleep timing in one flow.',
+            'gradient' => 'linear-gradient(135deg, #7c3aed 0%, #2563eb 100%)',
+            'icon' => 'M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z',
+        ],
+        [
+            'title' => app()->getLocale() === 'tr' ? 'Beslenme ve Ek Gida Kayitlari' : 'Feeding & Solids Logs',
+            'copy' => app()->getLocale() === 'tr'
+                ? 'Anne sutunden biberona, ek gidaya kadar gunluk beslenme duzenini duzenli tutar.'
+                : 'Keeps daily feeding consistent across breast, bottle and solids logs.',
+            'gradient' => 'linear-gradient(135deg, #ea580c 0%, #f59e0b 100%)',
+            'icon' => 'M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z',
+        ],
+        [
+            'title' => app()->getLocale() === 'tr' ? 'Buyume, Saglik ve Asi Takibi' : 'Growth, Health & Vaccines',
+            'copy' => app()->getLocale() === 'tr'
+                ? 'Persentil, olcum, saglik notlari ve asi takvimi gibi kritik verileri bir arada toplar.'
+                : 'Brings percentiles, measurements, health notes and vaccine planning together.',
+            'gradient' => 'linear-gradient(135deg, #059669 0%, #0f766e 100%)',
+            'icon' => 'M3 7.5L7.5 3m0 0L12 7.5M7.5 3v13.5m13.5-4.5L16.5 7.5m0 0L12 12m4.5-4.5V21',
+        ],
+        [
+            'title' => app()->getLocale() === 'tr' ? 'AI Koc, Analiz ve Bildirimler' : 'AI Coach, Insights & Reminders',
+            'copy' => app()->getLocale() === 'tr'
+                ? 'Kayitlari yorumlar, trendleri one cikarir ve ebeveyne zamaninda bildirim uretir.'
+                : 'Interprets records, highlights patterns and delivers timely in-app reminders.',
+            'gradient' => 'linear-gradient(135deg, #0f172a 0%, #1d4ed8 100%)',
+            'icon' => 'M8.625 12a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 01-2.555-.337A5.972 5.972 0 015.41 20.97a5.969 5.969 0 01-.474-.065 4.48 4.48 0 00.978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25z',
+        ],
+    ];
 @endphp
 
 <nav class="topbar">
-    <div class="shell" style="display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px;">
-        <a href="{{ route('home') }}" style="display:flex;align-items:center;gap:14px;color:#fff;text-decoration:none;">
+    <div class="shell topbar-shell">
+        <a href="{{ route('home') }}" class="nav-brand">
             <span class="brand-mark" style="display:inline-flex;width:42px;height:42px;align-items:center;justify-content:center;border-radius:14px;box-shadow:0 16px 34px rgba(59,130,246,.24);">
                 <svg xmlns="http://www.w3.org/2000/svg" style="width:20px;height:20px;" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
                 </svg>
             </span>
-            <span>
-                <span style="display:block;font-size:16px;font-weight:800;letter-spacing:-.03em;">BabyGrowthWithAi</span>
-                <span style="display:block;font-size:12px;color:rgba(226,232,240,.56);margin-top:3px;">AI Child Development Coach</span>
+            <span class="nav-brand-copy">
+                <span class="nav-brand-title">BabyGrowthWithAi</span>
+                <span class="nav-brand-subtitle">AI Child Development Coach</span>
             </span>
         </a>
 
-        <div style="display:flex;align-items:center;gap:10px;">
+        <div class="nav-center">
+            <a href="#features" class="nav-link">{{ app()->getLocale() === 'tr' ? 'Ozellikler' : 'Features' }}</a>
+            <a href="#modules" class="nav-link">{{ app()->getLocale() === 'tr' ? 'Moduller' : 'Modules' }}</a>
+            <a href="#start" class="nav-link">{{ app()->getLocale() === 'tr' ? 'Baslayin' : 'Get Started' }}</a>
+        </div>
+
+        <div class="nav-actions">
             @auth
-                <a href="{{ route('dashboard') }}" class="button primary-cta" style="min-height:46px;padding:0 18px;">
+                <a href="{{ route('dashboard') }}" class="button primary-cta nav-primary" style="min-height:46px;padding:0 18px;">
                     {{ __('messages.dashboard') }}
                 </a>
             @else
-                <a href="{{ route('login') }}" class="button ghost-button" style="min-height:46px;padding:0 18px;">
+                <a href="{{ route('login') }}" class="button nav-ghost" style="min-height:46px;padding:0 18px;">
                     {{ __('messages.login') }}
                 </a>
-                <a href="{{ route('register') }}" class="button primary-cta" style="min-height:46px;padding:0 18px;">
+                <a href="{{ route('register') }}" class="button primary-cta nav-primary" style="min-height:46px;padding:0 18px;">
                     {{ __('messages.register') }}
                 </a>
             @endauth
@@ -889,7 +1095,70 @@
     </svg>
 </div>
 
-<section class="cta-band">
+<section id="modules" class="cta-band" style="padding-top:32px;">
+    <div class="shell">
+        <div class="section-kicker" style="color:#93c5fd;">{{ app()->getLocale() === 'tr' ? 'Moduller' : 'Modules' }}</div>
+        <h2 style="margin:10px 0 0;font-size:clamp(30px,4vw,44px);line-height:1.08;letter-spacing:-.04em;font-weight:800;">
+            {{ app()->getLocale() === 'tr' ? 'Sistem sadece bir takip ekrani degil; birden fazla modulu ayni merkezde toplar.' : 'The system is more than a tracker; it brings multiple modules into one center.' }}
+        </h2>
+        <p style="margin:16px 0 0;max-width:760px;color:rgba(226,232,240,.68);font-size:17px;line-height:1.8;">
+            {{ app()->getLocale() === 'tr'
+                ? 'Ana hedef, ebeveynin farkli ihtiyaclar icin ayri ayri uygulamalar kullanmak zorunda kalmamasi. Uyku, beslenme, buyume, saglik, AI yorumlari ve hatirlatmalar ayni sistem icinde birlikte calisir.'
+                : 'The goal is to remove the need for separate apps by combining sleep, feeding, growth, health, AI insights and reminders in one connected product.' }}
+        </p>
+
+        <div class="module-showcase">
+            <div class="module-list">
+                @foreach($modules as $module)
+                    <article class="module-item">
+                        <span class="module-icon" style="background: {{ $module['gradient'] }};">
+                            <svg xmlns="http://www.w3.org/2000/svg" style="width:20px;height:20px;" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="{{ $module['icon'] }}" />
+                            </svg>
+                        </span>
+                        <div>
+                            <h3 class="module-item-title">{{ $module['title'] }}</h3>
+                            <p class="module-item-copy">{{ $module['copy'] }}</p>
+                        </div>
+                    </article>
+                @endforeach
+            </div>
+
+            <div class="module-panel">
+                <div style="font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#93c5fd;">{{ app()->getLocale() === 'tr' ? 'Tek sistem mantigi' : 'One-system logic' }}</div>
+                <h3 style="margin:12px 0 0;font-size:30px;line-height:1.12;letter-spacing:-.04em;font-weight:800;">
+                    {{ app()->getLocale() === 'tr' ? 'Butun moduller birbirini besler.' : 'Each module strengthens the others.' }}
+                </h3>
+                <p style="margin:16px 0 0;color:rgba(226,232,240,.68);font-size:15px;line-height:1.8;">
+                    {{ app()->getLocale() === 'tr'
+                        ? 'Ornegin beslenme ve uyku kayitlari AI yorumlarina veri saglar; buyume ve saglik kayitlari ise daha anlamli hatirlatmalar uretilmesine yardim eder. Bu yuzden sistem parca parca degil, birlikte calisan bir urun olarak tasarlandi.'
+                        : 'Feeding and sleep logs support AI guidance, while growth and health records improve reminder quality. The system is designed as one connected product rather than isolated tools.' }}
+                </p>
+
+                <div class="module-panel-grid">
+                    <div class="module-chip">
+                        <div class="module-chip-title">{{ app()->getLocale() === 'tr' ? 'Gunluk Kayit' : 'Daily Logging' }}</div>
+                        <div class="module-chip-copy">{{ app()->getLocale() === 'tr' ? 'Uyku, beslenme, bez ve diger gunluk veriler hizli sekilde kaydedilir.' : 'Sleep, feeding, diaper and other daily records are logged quickly.' }}</div>
+                    </div>
+                    <div class="module-chip">
+                        <div class="module-chip-title">{{ app()->getLocale() === 'tr' ? 'Akilli Yorum' : 'Smart Interpretation' }}</div>
+                        <div class="module-chip-copy">{{ app()->getLocale() === 'tr' ? 'AI koc, kayitlari okuyup daha anlamli bir baglam sunar.' : 'AI coaching reads those records and turns them into practical context.' }}</div>
+                    </div>
+                    <div class="module-chip">
+                        <div class="module-chip-title">{{ app()->getLocale() === 'tr' ? 'Hatirlatma Sistemi' : 'Reminder Layer' }}</div>
+                        <div class="module-chip-copy">{{ app()->getLocale() === 'tr' ? 'Bildirimler, ebeveyni kritik noktalar icin zamaninda uyarir.' : 'Reminders surface important moments at the right time.' }}</div>
+                    </div>
+                    <div class="module-chip">
+                        <div class="module-chip-title">{{ app()->getLocale() === 'tr' ? 'Uzun Donem Takip' : 'Long-Term Visibility' }}</div>
+                        <div class="module-chip-copy">{{ app()->getLocale() === 'tr' ? 'Trendler ve gelisim akisi daha uzun vadede daha net gorunur.' : 'Trends and development become easier to understand over time.' }}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="start" class="cta-band">
     <div class="shell">
         <div class="cta-grid">
             <div>
