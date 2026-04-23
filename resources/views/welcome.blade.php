@@ -4,301 +4,806 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>BabyGrowthWithAi — AI Child Development Coach</title>
-    <meta name="description" content="AI-powered child development coach. Sleep, feeding, milestones, smart notifications — all in one app.">
+    <meta name="description" content="AI-powered child development coach. Sleep, feeding, milestones and smart notifications in one polished experience.">
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=inter:400,500,600,700,800,900&display=swap" rel="stylesheet" />
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <style>
-        body { font-family: 'Inter', sans-serif; }
-        .hero-bg {
-            background: #0f0a1e;
-            background-image:
-                radial-gradient(ellipse 120% 70% at -5% -5%,  rgba(124,58,237,.85)  0%, transparent 48%),
-                radial-gradient(ellipse 90%  60% at 110% -5%, rgba(236,72,153,.65)  0%, transparent 45%),
-                radial-gradient(ellipse 80%  60% at 55%  110%,rgba(6,182,212,.40)   0%, transparent 50%),
-                radial-gradient(ellipse 60%  50% at 85%   65%,rgba(251,146,60,.25)  0%, transparent 48%);
+        :root {
+            color-scheme: dark;
+            --bg: #07111f;
+            --bg-soft: #0c1730;
+            --card: rgba(8, 19, 40, 0.78);
+            --card-strong: rgba(255, 255, 255, 0.08);
+            --line: rgba(148, 163, 184, 0.18);
+            --text: #f8fafc;
+            --muted: rgba(226, 232, 240, 0.72);
+            --brand: #7c3aed;
+            --brand-2: #2563eb;
+            --green: #10b981;
         }
-        .features-bg {
-            background: #faf9ff;
-            background-image:
-                radial-gradient(ellipse 70% 50% at 0%   0%,  rgba(139,92,246,.12) 0%, transparent 55%),
-                radial-gradient(ellipse 60% 45% at 100% 100%,rgba(236,72,153,.08) 0%, transparent 55%);
+
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background:
+                radial-gradient(circle at top left, rgba(124, 58, 237, 0.25), transparent 32%),
+                radial-gradient(circle at top right, rgba(37, 99, 235, 0.2), transparent 28%),
+                linear-gradient(180deg, #06101d 0%, #091425 55%, #0b1629 100%);
+            color: var(--text);
+            overflow-x: hidden;
         }
-        @keyframes blob {
-            0%,100% { transform: translate(0,0) scale(1); }
-            33%      { transform: translate(20px,-25px) scale(1.06); }
-            66%      { transform: translate(-15px,15px) scale(.95); }
+
+        .shell {
+            width: min(1180px, calc(100% - 40px));
+            margin: 0 auto;
         }
-        .blob { animation: blob 8s ease-in-out infinite; }
-        .blob-d1 { animation-delay:0s; }
-        .blob-d2 { animation-delay:2.5s; }
-        .blob-d3 { animation-delay:5s; }
-        @keyframes fadein { from{opacity:0;transform:translateY(18px)} to{opacity:1;transform:none} }
-        .fadein { animation: fadein .8s ease forwards; }
-        .fadein-d1 { animation-delay:.1s; opacity:0; }
-        .fadein-d2 { animation-delay:.25s; opacity:0; }
-        .fadein-d3 { animation-delay:.4s; opacity:0; }
-        .fadein-d4 { animation-delay:.55s; opacity:0; }
+
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 30;
+            backdrop-filter: blur(18px);
+            background: rgba(6, 16, 29, 0.72);
+            border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+        }
+
+        .brand-mark,
+        .primary-cta {
+            background: linear-gradient(135deg, #7c3aed 0%, #2563eb 100%);
+        }
+
+        .ghost-button,
+        .stat-pill,
+        .hero-panel,
+        .feature-card,
+        .section-card,
+        .mini-panel {
+            border: 1px solid var(--line);
+            backdrop-filter: blur(18px);
+        }
+
+        .ghost-button {
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .hero-wrap {
+            position: relative;
+            padding: 82px 0 64px;
+        }
+
+        .hero-wrap::before,
+        .hero-wrap::after {
+            content: "";
+            position: absolute;
+            border-radius: 9999px;
+            filter: blur(80px);
+            opacity: 0.45;
+            pointer-events: none;
+        }
+
+        .hero-wrap::before {
+            width: 320px;
+            height: 320px;
+            left: -40px;
+            top: 48px;
+            background: rgba(124, 58, 237, 0.34);
+        }
+
+        .hero-wrap::after {
+            width: 260px;
+            height: 260px;
+            right: 10%;
+            top: 72px;
+            background: rgba(37, 99, 235, 0.28);
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 14px;
+            border-radius: 999px;
+            background: rgba(15, 23, 42, 0.52);
+            border: 1px solid rgba(148, 163, 184, 0.18);
+            color: #cbd5e1;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+        }
+
+        .eyebrow-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #8b5cf6, #3b82f6);
+            box-shadow: 0 0 0 6px rgba(139, 92, 246, 0.12);
+        }
+
+        .headline {
+            margin: 18px 0 0;
+            font-size: clamp(42px, 8vw, 72px);
+            line-height: 0.98;
+            font-weight: 900;
+            letter-spacing: -0.045em;
+        }
+
+        .headline-accent {
+            display: inline-block;
+            background: linear-gradient(135deg, #ffffff 0%, #dbeafe 32%, #c4b5fd 68%, #93c5fd 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .lead {
+            margin-top: 22px;
+            max-width: 620px;
+            color: var(--muted);
+            font-size: 18px;
+            line-height: 1.75;
+        }
+
+        .hero-grid,
+        .feature-grid,
+        .proof-grid,
+        .cta-grid,
+        .footer-row {
+            display: grid;
+            gap: 24px;
+        }
+
+        .hero-grid {
+            grid-template-columns: minmax(0, 1.08fr) minmax(360px, .92fr);
+            align-items: center;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 34px;
+        }
+
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            min-height: 54px;
+            padding: 0 24px;
+            border-radius: 16px;
+            color: #fff;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 700;
+            transition: transform .18s ease, opacity .18s ease, border-color .18s ease;
+        }
+
+        .button:hover { transform: translateY(-1px); }
+        .primary-cta { box-shadow: 0 20px 48px rgba(37, 99, 235, 0.25); }
+        .ghost-button { color: #e2e8f0; }
+
+        .hero-trust {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 28px;
+        }
+
+        .stat-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 11px 14px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.03);
+            color: #dbeafe;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .stat-pill i {
+            display: inline-flex;
+            width: 24px;
+            height: 24px;
+            align-items: center;
+            justify-content: center;
+            border-radius: 999px;
+            background: rgba(16, 185, 129, 0.18);
+            color: #6ee7b7;
+            font-style: normal;
+            font-size: 14px;
+        }
+
+        .hero-panel {
+            position: relative;
+            overflow: hidden;
+            border-radius: 28px;
+            padding: 22px;
+            background: linear-gradient(180deg, rgba(15, 23, 42, 0.84) 0%, rgba(8, 19, 40, 0.74) 100%);
+            box-shadow: 0 32px 80px rgba(2, 6, 23, 0.36);
+        }
+
+        .hero-panel::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at 20% 20%, rgba(124, 58, 237, 0.18), transparent 28%),
+                radial-gradient(circle at 80% 10%, rgba(59, 130, 246, 0.16), transparent 24%);
+            pointer-events: none;
+        }
+
+        .dashboard-window {
+            position: relative;
+            z-index: 1;
+            border-radius: 22px;
+            padding: 18px;
+            background: rgba(2, 6, 23, 0.42);
+            border: 1px solid rgba(148, 163, 184, 0.14);
+        }
+
+        .window-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .window-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: #f8fafc;
+        }
+
+        .window-meta {
+            margin-top: 4px;
+            font-size: 12px;
+            color: rgba(226, 232, 240, 0.58);
+        }
+
+        .status-chip {
+            padding: 7px 10px;
+            border-radius: 999px;
+            background: rgba(16, 185, 129, 0.14);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            color: #a7f3d0;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .panel-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+            margin-top: 18px;
+        }
+
+        .mini-panel {
+            border-radius: 18px;
+            padding: 16px;
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .mini-kicker {
+            color: rgba(191, 219, 254, 0.72);
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+        }
+
+        .mini-value {
+            margin-top: 10px;
+            font-size: 26px;
+            line-height: 1;
+            font-weight: 800;
+        }
+
+        .mini-copy {
+            margin-top: 8px;
+            color: rgba(226, 232, 240, 0.6);
+            font-size: 13px;
+            line-height: 1.55;
+        }
+
+        .activity-list {
+            margin-top: 16px;
+            display: grid;
+            gap: 12px;
+        }
+
+        .activity-item {
+            display: flex;
+            justify-content: space-between;
+            gap: 14px;
+            padding: 14px 0;
+            border-top: 1px solid rgba(148, 163, 184, 0.1);
+        }
+
+        .activity-item:first-child { border-top: 0; padding-top: 0; }
+        .activity-label { font-size: 14px; font-weight: 600; color: #e2e8f0; }
+        .activity-desc { margin-top: 4px; font-size: 12px; color: rgba(226, 232, 240, 0.56); }
+        .activity-tag {
+            white-space: nowrap;
+            align-self: center;
+            padding: 7px 10px;
+            border-radius: 999px;
+            background: rgba(124, 58, 237, 0.14);
+            color: #ddd6fe;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .section-light {
+            background:
+                radial-gradient(circle at left top, rgba(124, 58, 237, 0.07), transparent 24%),
+                linear-gradient(180deg, #f8fafc 0%, #eef2ff 100%);
+            color: #0f172a;
+        }
+
+        .section-shell { padding: 96px 0; }
+        .section-kicker {
+            color: #4f46e5;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+        }
+
+        .section-title {
+            margin: 10px 0 0;
+            font-size: clamp(30px, 5vw, 48px);
+            line-height: 1.04;
+            letter-spacing: -0.04em;
+            font-weight: 800;
+        }
+
+        .section-subtitle {
+            margin-top: 16px;
+            max-width: 640px;
+            color: #475569;
+            font-size: 18px;
+            line-height: 1.75;
+        }
+
+        .feature-grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            margin-top: 44px;
+        }
+
         .feature-card {
-            background: rgba(255,255,255,.92);
-            border: 1px solid rgba(255,255,255,.7);
-            backdrop-filter: blur(12px);
-            box-shadow: 0 4px 32px rgba(109,40,217,.07), 0 1px 0 rgba(255,255,255,.9) inset;
-            transition: transform .2s ease, box-shadow .2s ease;
+            border-radius: 24px;
+            padding: 28px;
+            background: rgba(255, 255, 255, 0.78);
+            box-shadow: 0 24px 60px rgba(15, 23, 42, 0.08);
         }
-        .feature-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 16px 48px rgba(109,40,217,.13), 0 1px 0 rgba(255,255,255,.9) inset;
+
+        .feature-icon {
+            display: inline-flex;
+            width: 52px;
+            height: 52px;
+            align-items: center;
+            justify-content: center;
+            border-radius: 16px;
+            color: white;
+            margin-bottom: 18px;
+        }
+
+        .feature-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .feature-copy {
+            margin-top: 12px;
+            color: #475569;
+            font-size: 14px;
+            line-height: 1.75;
+        }
+
+        .proof-grid {
+            grid-template-columns: 1.2fr .8fr;
+            align-items: stretch;
+            margin-top: 28px;
+        }
+
+        .section-card {
+            border-radius: 28px;
+            padding: 32px;
+            background: rgba(255, 255, 255, 0.82);
+            box-shadow: 0 24px 60px rgba(15, 23, 42, 0.08);
+        }
+
+        .list-clean {
+            display: grid;
+            gap: 16px;
+            margin-top: 24px;
+        }
+
+        .list-clean-item {
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+        }
+
+        .list-clean-mark {
+            flex: 0 0 28px;
+            width: 28px;
+            height: 28px;
+            border-radius: 999px;
+            background: rgba(79, 70, 229, 0.1);
+            color: #4338ca;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .metric-box {
+            border-radius: 22px;
+            padding: 24px;
+            background: linear-gradient(180deg, #0f172a 0%, #172554 100%);
+            color: white;
+        }
+
+        .metric-number {
+            font-size: 42px;
+            line-height: 1;
+            font-weight: 900;
+            letter-spacing: -0.05em;
+        }
+
+        .metric-copy {
+            margin-top: 8px;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .cta-band {
+            padding: 92px 0;
+        }
+
+        .cta-grid {
+            grid-template-columns: minmax(0, 1fr) auto;
+            align-items: center;
+            padding: 34px;
+            border-radius: 28px;
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.92), rgba(30, 41, 59, 0.86));
+            border: 1px solid rgba(148, 163, 184, 0.16);
+            box-shadow: 0 28px 80px rgba(2, 6, 23, 0.3);
+        }
+
+        footer {
+            border-top: 1px solid rgba(148, 163, 184, 0.12);
+            background: rgba(2, 6, 23, 0.4);
+        }
+
+        .footer-row {
+            grid-template-columns: auto 1fr auto;
+            align-items: center;
+            padding: 24px 0 34px;
+        }
+
+        @media (max-width: 1024px) {
+            .hero-grid,
+            .proof-grid,
+            .cta-grid,
+            .footer-row {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-wrap { padding-top: 64px; }
+        }
+
+        @media (max-width: 820px) {
+            .feature-grid,
+            .panel-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .shell { width: min(1180px, calc(100% - 28px)); }
+            .section-shell, .cta-band { padding: 72px 0; }
         }
     </style>
 </head>
-<body class="antialiased overflow-x-hidden" style="background:#0f0a1e">
+<body>
+@php
+    $features = [
+        [
+            'title' => app()->getLocale() === 'tr' ? 'Akıllı Takip' : 'Smart Tracking',
+            'copy' => app()->getLocale() === 'tr'
+                ? 'Uyku, beslenme, bez ve büyüme kayıtları tek yerde toplanır. Dağınık notlar yerine temiz bir günlük sunar.'
+                : 'Sleep, feeding, diaper and growth records live in one clean timeline instead of scattered notes.',
+            'gradient' => 'linear-gradient(135deg, #7c3aed 0%, #2563eb 100%)',
+            'icon' => 'M3 7.5L7.5 3m0 0L12 7.5M7.5 3v13.5m13.5-4.5L16.5 7.5m0 0L12 12m4.5-4.5V21',
+        ],
+        [
+            'title' => app()->getLocale() === 'tr' ? 'AI Koç ve Analiz' : 'AI Coach & Insights',
+            'copy' => app()->getLocale() === 'tr'
+                ? 'Bebeğinizin son kayıtlarını yorumlar, düzeni fark eder ve ebeveyni gereksiz veri karmaşasından kurtarır.'
+                : 'Interprets recent records, finds patterns and reduces data overload for parents.',
+            'gradient' => 'linear-gradient(135deg, #2563eb 0%, #0f172a 100%)',
+            'icon' => 'M8.625 12a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 01-2.555-.337A5.972 5.972 0 015.41 20.97a5.969 5.969 0 01-.474-.065 4.48 4.48 0 00.978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25z',
+        ],
+        [
+            'title' => app()->getLocale() === 'tr' ? 'Zamanında Bildirimler' : 'Timely Reminders',
+            'copy' => app()->getLocale() === 'tr'
+                ? 'Beslenme aralığı, aşı takvimi, diş ve gelişim gibi konular için kişiye özel hatırlatma üretir.'
+                : 'Creates personalized reminders for feeding gaps, vaccinations, teething and development.',
+            'gradient' => 'linear-gradient(135deg, #0f172a 0%, #1d4ed8 100%)',
+            'icon' => 'M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0',
+        ],
+        [
+            'title' => app()->getLocale() === 'tr' ? 'Büyüme ve Sağlık' : 'Growth & Health',
+            'copy' => app()->getLocale() === 'tr'
+                ? 'WHO persentil çizelgeleri, sağlık kayıtları ve doktor görüşmesi için düzenli bir temel sağlar.'
+                : 'Provides a clean base for WHO percentiles, health records and doctor visits.',
+            'gradient' => 'linear-gradient(135deg, #059669 0%, #0f172a 100%)',
+            'icon' => 'M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z',
+        ],
+        [
+            'title' => app()->getLocale() === 'tr' ? 'Uyku Penceresi' : 'Sleep Window',
+            'copy' => app()->getLocale() === 'tr'
+                ? 'Sweet spot mantığıyla ideal uyku zamanını öne çıkarır, ebeveyn kararını destekler.'
+                : 'Highlights the best sleep window using sweet-spot logic to support parent decisions.',
+            'gradient' => 'linear-gradient(135deg, #7c3aed 0%, #1e293b 100%)',
+            'icon' => 'M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z',
+        ],
+        [
+            'title' => app()->getLocale() === 'tr' ? 'Net ve Sakin Arayüz' : 'Calm Product UI',
+            'copy' => app()->getLocale() === 'tr'
+                ? 'Yoğun ebeveyn günlerinde dikkat dağıtmayan, profesyonel ve güven veren bir kullanım deneyimi.'
+                : 'A calmer, product-grade interface built to feel trustworthy during busy parenting days.',
+            'gradient' => 'linear-gradient(135deg, #334155 0%, #2563eb 100%)',
+            'icon' => 'M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z',
+        ],
+    ];
+@endphp
 
-{{-- ════════════════ HEADER ════════════════ --}}
-<header class="hero-bg min-h-screen flex flex-col">
+<nav class="topbar">
+    <div class="shell" style="display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px;">
+        <a href="{{ route('home') }}" style="display:flex;align-items:center;gap:14px;color:#fff;text-decoration:none;">
+            <span class="brand-mark" style="display:inline-flex;width:42px;height:42px;align-items:center;justify-content:center;border-radius:14px;box-shadow:0 16px 34px rgba(59,130,246,.24);">
+                <svg xmlns="http://www.w3.org/2000/svg" style="width:20px;height:20px;" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+                </svg>
+            </span>
+            <span>
+                <span style="display:block;font-size:16px;font-weight:800;letter-spacing:-.03em;">BabyGrowthWithAi</span>
+                <span style="display:block;font-size:12px;color:rgba(226,232,240,.56);margin-top:3px;">AI Child Development Coach</span>
+            </span>
+        </a>
 
-    {{-- Fixed nav --}}
-    <nav class="fixed inset-x-0 top-0 z-50" style="background:rgba(15,10,30,.65);backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,.1)">
-        <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8">
-            {{-- Logo --}}
-            <a href="{{ route('home') }}" class="flex items-center gap-3">
-                <div class="flex h-9 w-9 items-center justify-center rounded-xl text-white" style="background:linear-gradient(135deg,#7c3aed,#4f46e5);box-shadow:0 4px 14px rgba(124,58,237,.45)">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z"/>
-                    </svg>
-                </div>
-                <span class="text-base font-bold text-white tracking-tight">BabyGrowthWithAi</span>
-            </a>
-            {{-- Nav links --}}
-            <div class="flex items-center gap-2">
-                @auth
-                    <a href="{{ route('dashboard') }}" class="rounded-xl px-5 py-2 text-sm font-semibold text-white transition" style="background:linear-gradient(135deg,#7c3aed,#4f46e5);box-shadow:0 4px 14px rgba(124,58,237,.4)">
-                        {{ __('messages.dashboard') }}
-                    </a>
-                @else
-                    <a href="{{ route('login') }}" class="px-4 py-2 text-sm font-medium text-white/80 transition hover:text-white">
-                        {{ __('messages.login') }}
-                    </a>
-                    <a href="{{ route('register') }}" class="rounded-xl px-5 py-2 text-sm font-semibold text-white transition hover:opacity-90" style="background:linear-gradient(135deg,#7c3aed,#4f46e5);box-shadow:0 4px 14px rgba(124,58,237,.4)">
-                        {{ __('messages.register') }}
-                    </a>
-                @endauth
-            </div>
+        <div style="display:flex;align-items:center;gap:10px;">
+            @auth
+                <a href="{{ route('dashboard') }}" class="button primary-cta" style="min-height:46px;padding:0 18px;">
+                    {{ __('messages.dashboard') }}
+                </a>
+            @else
+                <a href="{{ route('login') }}" class="button ghost-button" style="min-height:46px;padding:0 18px;">
+                    {{ __('messages.login') }}
+                </a>
+                <a href="{{ route('register') }}" class="button primary-cta" style="min-height:46px;padding:0 18px;">
+                    {{ __('messages.register') }}
+                </a>
+            @endauth
         </div>
-    </nav>
+    </div>
+</nav>
 
-    {{-- Hero body --}}
-    <div class="relative flex flex-1 flex-col items-center justify-center px-5 pt-28 pb-24 text-center sm:px-8">
+<header class="hero-wrap">
+    <div class="shell hero-grid">
+        <div style="position:relative;z-index:1;">
+            <span class="eyebrow">
+                <span class="eyebrow-dot"></span>
+                {{ app()->getLocale() === 'tr' ? 'Daha düzenli ebeveyn deneyimi' : 'Calmer parenting workflow' }}
+            </span>
 
-        {{-- Blob decorations --}}
-        <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-            <div class="blob blob-d1 absolute left-1/4 top-1/4 h-72 w-72 rounded-full opacity-30" style="background:rgba(124,58,237,.6);filter:blur(80px)"></div>
-            <div class="blob blob-d2 absolute right-1/4 top-1/3 h-64 w-64 rounded-full opacity-25" style="background:rgba(236,72,153,.6);filter:blur(70px)"></div>
-            <div class="blob blob-d3 absolute bottom-1/4 left-1/3 h-80 w-80 rounded-full opacity-20" style="background:rgba(6,182,212,.5);filter:blur(90px)"></div>
-        </div>
-
-        <div class="relative z-10 max-w-4xl">
-
-            {{-- Badge --}}
-            <div class="fadein fadein-d1 mb-8 inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-bold uppercase tracking-widest" style="background:rgba(124,58,237,.2);border:1px solid rgba(124,58,237,.4);color:#c4b5fd">
-                <span class="h-2 w-2 rounded-full bg-violet-400" style="animation:pulse 2s cubic-bezier(.4,0,.6,1) infinite"></span>
-                AI-Powered Child Development Coach
-            </div>
-
-            {{-- H1 --}}
-            <h1 class="fadein fadein-d2 text-5xl font-black leading-[1.08] tracking-tight text-white sm:text-6xl lg:text-7xl">
-                {{ app()->getLocale() === 'tr' ? 'Bebeğinizin' : "Your Baby's" }}<br>
-                <span style="background:linear-gradient(90deg,#a78bfa,#f472b6,#fb923c);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">
-                    {{ app()->getLocale() === 'tr' ? 'AI Gelişim Koçu' : 'AI Growth Coach' }}
+            <h1 class="headline">
+                {{ app()->getLocale() === 'tr' ? 'Bebeğinizin düzenini' : 'A polished place for your baby\'s' }}
+                <span class="headline-accent">
+                    {{ app()->getLocale() === 'tr' ? 'tek bir profesyonel panelde yönetin.' : 'routine, growth and AI guidance.' }}
                 </span>
             </h1>
 
-            {{-- Subtitle --}}
-            <p class="fadein fadein-d3 mx-auto mt-7 max-w-2xl text-lg leading-relaxed" style="color:rgba(255,255,255,.72)">
+            <p class="lead">
                 {{ app()->getLocale() === 'tr'
-                    ? 'Uyku, beslenme, büyüme ve gelişim — hepsi tek yerde. Akıllı hatırlatmalar ve 7/24 AI koç desteği.'
-                    : 'Sleep, feeding, growth and milestones — all in one place. Smart reminders and 24/7 AI support.' }}
+                    ? 'Uyku, beslenme, gelişim ve bildirim akışını tek bir ürün deneyiminde toplar. Daha az dağınıklık, daha net takip, daha güven veren bir kullanım.'
+                    : 'Bring sleep, feeding, development and smart reminders into one product-grade experience with less noise and clearer daily tracking.' }}
             </p>
 
-            {{-- CTA --}}
-            <div class="fadein fadein-d4 mt-10 flex flex-wrap items-center justify-center gap-4">
-                <a href="{{ route('register') }}" class="group inline-flex items-center gap-2 rounded-2xl px-9 py-4 text-base font-bold text-white transition hover:-translate-y-0.5 hover:opacity-95" style="background:linear-gradient(135deg,#7c3aed,#db2777);box-shadow:0 6px 30px rgba(124,58,237,.5)">
+            <div class="hero-actions">
+                <a href="{{ route('register') }}" class="button primary-cta">
                     {{ app()->getLocale() === 'tr' ? 'Ücretsiz Başla' : 'Start Free' }}
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" style="width:18px;height:18px;" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                    </svg>
                 </a>
-                <a href="#features" class="inline-flex items-center rounded-2xl px-9 py-4 text-base font-semibold text-white transition hover:-translate-y-0.5" style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(12px)">
-                    {{ app()->getLocale() === 'tr' ? 'Daha Fazla' : 'Learn More' }}
+                <a href="#features" class="button ghost-button">
+                    {{ app()->getLocale() === 'tr' ? 'Özellikleri Gör' : 'View Features' }}
                 </a>
             </div>
 
-            {{-- Trust badges --}}
-            <div class="mt-12 flex flex-wrap items-center justify-center gap-6 text-sm" style="color:rgba(255,255,255,.55)">
+            <div class="hero-trust">
                 @foreach([
-                    app()->getLocale() === 'tr' ? 'Kredi kartı gerekmez' : 'No credit card',
-                    app()->getLocale() === 'tr' ? 'Türkçe & İngilizce' : 'Turkish & English',
-                    '7/24 AI ' . (app()->getLocale() === 'tr' ? 'Destek' : 'Support'),
-                ] as $badge)
-                <span class="flex items-center gap-1.5">
-                    <svg class="h-4 w-4 text-emerald-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
-                    {{ $badge }}
-                </span>
+                    app()->getLocale() === 'tr' ? 'Kredi kartı gerekmez' : 'No credit card needed',
+                    app()->getLocale() === 'tr' ? 'Türkçe ve İngilizce' : 'Turkish and English',
+                    app()->getLocale() === 'tr' ? 'Akıllı bildirim akışı' : 'Smart in-app reminders',
+                ] as $item)
+                    <span class="stat-pill"><i>✓</i>{{ $item }}</span>
                 @endforeach
             </div>
+        </div>
 
-        </div>{{-- /max-w-4xl --}}
-    </div>{{-- /hero body --}}
+        <div class="hero-panel">
+            <div class="dashboard-window">
+                <div class="window-header">
+                    <div>
+                        <div class="window-title">{{ app()->getLocale() === 'tr' ? 'Günlük Kontrol Paneli' : 'Daily Overview' }}</div>
+                        <div class="window-meta">{{ app()->getLocale() === 'tr' ? 'Uyku, beslenme, bildirim ve AI özetleri' : 'Sleep, feeding, reminders and AI summaries' }}</div>
+                    </div>
+                    <span class="status-chip">{{ app()->getLocale() === 'tr' ? 'Canlı Takip' : 'Live Tracking' }}</span>
+                </div>
 
-    {{-- Wave divider --}}
-    <div class="relative h-20 overflow-hidden" aria-hidden="true">
-        <svg viewBox="0 0 1440 80" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" class="absolute bottom-0 w-full" style="fill:#faf9ff">
-            <path d="M0,40 C240,80 480,0 720,40 C960,80 1200,0 1440,40 L1440,80 L0,80 Z"/>
-        </svg>
+                <div class="panel-grid">
+                    <div class="mini-panel">
+                        <div class="mini-kicker">{{ app()->getLocale() === 'tr' ? 'Son uyku' : 'Last sleep' }}</div>
+                        <div class="mini-value">2s 10dk</div>
+                        <div class="mini-copy">{{ app()->getLocale() === 'tr' ? 'Sweet spot zamanı 18:40 için önerildi.' : 'Sweet spot suggested for 6:40 PM.' }}</div>
+                    </div>
+                    <div class="mini-panel">
+                        <div class="mini-kicker">{{ app()->getLocale() === 'tr' ? 'Beslenme aralığı' : 'Feeding window' }}</div>
+                        <div class="mini-value">3s 42dk</div>
+                        <div class="mini-copy">{{ app()->getLocale() === 'tr' ? 'Son kayda göre bir sonraki kontrol yaklaşıyor.' : 'Next check is approaching based on the last log.' }}</div>
+                    </div>
+                </div>
+
+                <div class="activity-list">
+                    <div class="activity-item">
+                        <div>
+                            <div class="activity-label">{{ app()->getLocale() === 'tr' ? 'Akıllı bildirim' : 'Smart reminder' }}</div>
+                            <div class="activity-desc">{{ app()->getLocale() === 'tr' ? 'Beslenme aralığı uzadı, son kayıt üzerinden takip önerildi.' : 'Feeding gap increased and a follow-up was suggested.' }}</div>
+                        </div>
+                        <span class="activity-tag">{{ app()->getLocale() === 'tr' ? 'Beslenme' : 'Feeding' }}</span>
+                    </div>
+                    <div class="activity-item">
+                        <div>
+                            <div class="activity-label">{{ app()->getLocale() === 'tr' ? 'AI içgörüsü' : 'AI insight' }}</div>
+                            <div class="activity-desc">{{ app()->getLocale() === 'tr' ? 'Son 3 güne göre gündüz uykusu düzeni daha stabil.' : 'Daytime sleep looks more stable across the last 3 days.' }}</div>
+                        </div>
+                        <span class="activity-tag">{{ app()->getLocale() === 'tr' ? 'Analiz' : 'Insight' }}</span>
+                    </div>
+                    <div class="activity-item">
+                        <div>
+                            <div class="activity-label">{{ app()->getLocale() === 'tr' ? 'Sağlık kaydı' : 'Health note' }}</div>
+                            <div class="activity-desc">{{ app()->getLocale() === 'tr' ? 'Aşı takviminde yaklaşan tarih için uyarı hazırlandı.' : 'An upcoming vaccine date reminder is ready.' }}</div>
+                        </div>
+                        <span class="activity-tag">{{ app()->getLocale() === 'tr' ? 'Takvim' : 'Calendar' }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
+</header>
 
-</header>{{-- /hero --}}
-
-{{-- ════════════════ FEATURES ════════════════ --}}
-<section id="features" class="features-bg py-24">
-    <div class="mx-auto max-w-7xl px-5 sm:px-8">
-
-        {{-- Section heading --}}
-        <div class="mb-16 text-center">
-            <p class="mb-3 text-xs font-bold uppercase tracking-[.2em]" style="color:#7c3aed">{{ app()->getLocale() === 'tr' ? 'Özellikler' : 'Features' }}</p>
-            <h2 class="text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl">
-                {{ app()->getLocale() === 'tr' ? 'Her şey tek uygulamada' : 'Everything in one app' }}
+<section id="features" class="section-light">
+    <div class="shell section-shell">
+        <div>
+            <div class="section-kicker">{{ app()->getLocale() === 'tr' ? 'Ürün Özellikleri' : 'Product Features' }}</div>
+            <h2 class="section-title">
+                {{ app()->getLocale() === 'tr' ? 'Renkli ama dağınık değil; güçlü ama sade.' : 'Designed to feel premium, calm and useful.' }}
             </h2>
-            <p class="mx-auto mt-4 max-w-xl text-lg text-slate-500">
-                {{ app()->getLocale() === 'tr' ? 'Tek yerde izle, analiz et, AI ile sor.' : 'Track, analyze, and ask AI — all in one place.' }}
+            <p class="section-subtitle">
+                {{ app()->getLocale() === 'tr'
+                    ? 'Bu deneyim gösterişli görünmek için değil, ebeveynin gün içinde gerçekten işini kolaylaştırmak için tasarlandı.'
+                    : 'The experience is built to feel trustworthy and useful first, instead of merely decorative.' }}
             </p>
         </div>
 
-        {{-- Cards grid --}}
-        @php
-        $features = [
-            [
-                'title'   => app()->getLocale() === 'tr' ? 'AI Koç' : 'AI Coach',
-                'desc'    => app()->getLocale() === 'tr'
-                    ? '7/24 anlık cevaplar. Bebeğinizin verileriyle beslenmiş kişisel AI koç.'
-                    : '24/7 answers powered by your baby\'s real data. Context-aware coaching.',
-                'icon'    => 'M8.625 12a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 01-2.555-.337A5.972 5.972 0 015.41 20.97a5.969 5.969 0 01-.474-.065 4.48 4.48 0 00.978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25z',
-                'from' => '#7c3aed', 'to' => '#4f46e5', 'shadow' => 'rgba(124,58,237,.35)',
-                'tag_color' => '#7c3aed',
-            ],
-            [
-                'title'   => app()->getLocale() === 'tr' ? 'Uyku Takibi' : 'Sleep Tracker',
-                'desc'    => app()->getLocale() === 'tr'
-                    ? 'Zamanlayıcı, grafikler, sweet spot hesaplama ve haftalık trendler.'
-                    : 'Timer, charts, sweet spot calculation and weekly trends.',
-                'icon'    => 'M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z',
-                'from' => '#4f46e5', 'to' => '#0ea5e9', 'shadow' => 'rgba(79,70,229,.35)',
-                'tag_color' => '#4f46e5',
-            ],
-            [
-                'title'   => app()->getLocale() === 'tr' ? 'Sweet Spot' : 'Sweet Spot',
-                'desc'    => app()->getLocale() === 'tr'
-                    ? 'Yaşa göre uyanıklık pencereleri ve ideal uyutma zamanı tahmini.'
-                    : 'Age-based wake windows and optimal nap timing predictions.',
-                'icon'    => 'M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z',
-                'from' => '#db2777', 'to' => '#9333ea', 'shadow' => 'rgba(219,39,119,.35)',
-                'tag_color' => '#db2777',
-            ],
-            [
-                'title'   => app()->getLocale() === 'tr' ? 'Beslenme' : 'Feeding',
-                'desc'    => app()->getLocale() === 'tr'
-                    ? 'Anne sütü, biberon, ek gıda. Alerji takibi ve çeşitlilik analizi.'
-                    : 'Breast, bottle, solids. Allergy detection and food variety tracking.',
-                'icon'    => 'M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z',
-                'from' => '#ea580c', 'to' => '#f59e0b', 'shadow' => 'rgba(234,88,12,.35)',
-                'tag_color' => '#ea580c',
-            ],
-            [
-                'title'   => app()->getLocale() === 'tr' ? 'Büyüme & Sağlık' : 'Growth & Health',
-                'desc'    => app()->getLocale() === 'tr'
-                    ? 'WHO persentil grafikleri, aşı takvimi ve büyüme trendi tahmini.'
-                    : 'WHO percentile charts, vaccine schedule and growth predictions.',
-                'icon'    => 'M3 7.5L7.5 3m0 0L12 7.5M7.5 3v13.5m13.5-4.5L16.5 7.5m0 0L12 12m4.5-4.5V21',
-                'from' => '#059669', 'to' => '#0ea5e9', 'shadow' => 'rgba(5,150,105,.35)',
-                'tag_color' => '#059669',
-            ],
-            [
-                'title'   => app()->getLocale() === 'tr' ? 'Akıllı Bildirimler' : 'Smart Notifications',
-                'desc'    => app()->getLocale() === 'tr'
-                    ? 'Aşı, beslenme, diş ve büyüme hatırlatmaları. Otomatik ve kişiselleştirilmiş.'
-                    : 'Vaccine, feeding, teething reminders. Automatic and personalized.',
-                'icon'    => 'M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0',
-                'from' => '#d97706', 'to' => '#f43f5e', 'shadow' => 'rgba(217,119,6,.35)',
-                'tag_color' => '#d97706',
-            ],
-        ];
-        @endphp
-
-        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            @foreach($features as $f)
-            <div class="feature-card rounded-2xl p-7">
-                <div class="mb-5 inline-flex h-14 w-14 items-center justify-center rounded-2xl" style="background:linear-gradient(135deg,{{ $f['from'] }},{{ $f['to'] }});box-shadow:0 6px 20px {{ $f['shadow'] }}">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="{{ $f['icon'] }}"/>
-                    </svg>
-                </div>
-                <h3 class="mb-2 text-lg font-bold text-slate-900">{{ $f['title'] }}</h3>
-                <p class="mb-5 text-sm leading-relaxed text-slate-500">{{ $f['desc'] }}</p>
-                <a href="{{ route('register') }}" class="inline-flex items-center gap-1 text-xs font-bold" style="color:{{ $f['tag_color'] }}">
-                    {{ app()->getLocale() === 'tr' ? 'Hemen Başla' : 'Get Started' }}
-                    <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
-                </a>
-            </div>
+        <div class="feature-grid">
+            @foreach($features as $feature)
+                <article class="feature-card">
+                    <span class="feature-icon" style="background: {{ $feature['gradient'] }};">
+                        <svg xmlns="http://www.w3.org/2000/svg" style="width:22px;height:22px;" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="{{ $feature['icon'] }}" />
+                        </svg>
+                    </span>
+                    <h3 class="feature-title">{{ $feature['title'] }}</h3>
+                    <p class="feature-copy">{{ $feature['copy'] }}</p>
+                </article>
             @endforeach
         </div>
-    </div>
-</section>
 
-{{-- ════════════════ STATS STRIP ════════════════ --}}
-<div style="background:linear-gradient(135deg,#7c3aed,#db2777)">
-    <div class="mx-auto grid max-w-4xl grid-cols-3 divide-x divide-white/20 py-12 text-center">
-        @foreach([
-            ['0', app()->getLocale() === 'tr' ? 'Kredi kartı' : 'Credit card'],
-            ['7/24', 'AI ' . (app()->getLocale() === 'tr' ? 'Destek' : 'Support')],
-            ['∞', app()->getLocale() === 'tr' ? 'Bebek kaydı' : 'Baby records'],
-        ] as $stat)
-        <div class="px-6 py-2">
-            <p class="text-3xl font-black text-white">{{ $stat[0] }}</p>
-            <p class="mt-1 text-sm font-medium text-white/70">{{ $stat[1] }}</p>
-        </div>
-        @endforeach
-    </div>
-</div>
-
-{{-- ════════════════ CTA ════════════════ --}}
-<section class="py-28" style="background:#0f0a1e;background-image:radial-gradient(ellipse 80% 60% at 50% 50%,rgba(124,58,237,.35) 0%,transparent 60%)">
-    <div class="mx-auto max-w-3xl px-5 text-center sm:px-8">
-        <h2 class="text-4xl font-extrabold text-white sm:text-5xl">
-            {{ app()->getLocale() === 'tr' ? 'Hemen Ücretsiz Başlayın' : 'Start Free Today' }}
-        </h2>
-        <p class="mx-auto mt-5 max-w-lg text-lg" style="color:rgba(255,255,255,.65)">
-            {{ app()->getLocale() === 'tr'
-                ? 'Kredi kartı gerekmez. Uyku takibi ve günde 3 AI mesajı tamamen ücretsiz.'
-                : 'No credit card required. Sleep tracking and 3 AI messages per day, free.' }}
-        </p>
-        <a href="{{ route('register') }}" class="mt-10 inline-flex items-center gap-2 rounded-2xl px-10 py-5 text-base font-bold text-white transition hover:-translate-y-0.5 hover:opacity-95" style="background:linear-gradient(135deg,#7c3aed,#db2777);box-shadow:0 8px 40px rgba(124,58,237,.5)">
-            {{ app()->getLocale() === 'tr' ? 'Ücretsiz Hesap Oluştur' : 'Create Free Account' }}
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
-        </a>
-        <p class="mt-5 text-xs" style="color:rgba(255,255,255,.35)">{{ app()->getLocale() === 'tr' ? 'Saniyeler içinde başla.' : 'Set up in seconds.' }}</p>
-    </div>
-</section>
-
-{{-- ════════════════ FOOTER ════════════════ --}}
-<footer style="background:#070410;border-top:1px solid rgba(255,255,255,.08)">
-    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-5 py-8 sm:px-8">
-        <div class="flex items-center gap-3">
-            <div class="flex h-8 w-8 items-center justify-center rounded-xl text-white" style="background:linear-gradient(135deg,#7c3aed,#4f46e5)">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z"/></svg>
+        <div class="proof-grid">
+            <div class="section-card">
+                <div class="section-kicker">{{ app()->getLocale() === 'tr' ? 'Neden farklı?' : 'Why it stands out' }}</div>
+                <h3 style="margin:10px 0 0;font-size:28px;line-height:1.15;letter-spacing:-.035em;font-weight:800;color:#0f172a;">
+                    {{ app()->getLocale() === 'tr' ? 'Takip, analiz ve hatırlatmayı tek akışta birleştirir.' : 'Combines logging, analysis and reminders in one flow.' }}
+                </h3>
+                <div class="list-clean">
+                    <div class="list-clean-item">
+                        <span class="list-clean-mark">1</span>
+                        <div>
+                            <div style="font-weight:700;color:#0f172a;">{{ app()->getLocale() === 'tr' ? 'Tek bakışta durum' : 'One-look overview' }}</div>
+                            <div style="margin-top:4px;color:#475569;font-size:14px;line-height:1.7;">{{ app()->getLocale() === 'tr' ? 'Son uyku, beslenme ve bildirimleri ayrı ekranlara girmeden görebilirsiniz.' : 'See recent sleep, feeding and reminders without hopping between screens.' }}</div>
+                        </div>
+                    </div>
+                    <div class="list-clean-item">
+                        <span class="list-clean-mark">2</span>
+                        <div>
+                            <div style="font-weight:700;color:#0f172a;">{{ app()->getLocale() === 'tr' ? 'Bağlama duyarlı AI' : 'Context-aware AI' }}</div>
+                            <div style="margin-top:4px;color:#475569;font-size:14px;line-height:1.7;">{{ app()->getLocale() === 'tr' ? 'AI cevapları, bebeğinizin yakın tarihli kayıtlarını dikkate alarak daha anlamlı olur.' : 'AI responses are grounded in your baby’s recent records for more relevant guidance.' }}</div>
+                        </div>
+                    </div>
+                    <div class="list-clean-item">
+                        <span class="list-clean-mark">3</span>
+                        <div>
+                            <div style="font-weight:700;color:#0f172a;">{{ app()->getLocale() === 'tr' ? 'Sessiz ama etkili bildirimler' : 'Quiet but useful reminders' }}</div>
+                            <div style="margin-top:4px;color:#475569;font-size:14px;line-height:1.7;">{{ app()->getLocale() === 'tr' ? 'Bildirimler uygulama içinde net görünür, gereksiz gürültü yaratmaz.' : 'In-app reminders stay visible without becoming noisy or distracting.' }}</div>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <span class="text-sm font-bold text-white">BabyGrowthWithAi</span>
+
+            <div class="section-card" style="display:grid;gap:18px;">
+                <div class="metric-box">
+                    <div class="metric-number">7/24</div>
+                    <div class="metric-copy">{{ app()->getLocale() === 'tr' ? 'AI koç desteği ve kayıt üstünden anlık yorum.' : 'AI coach support and instant interpretation on top of logs.' }}</div>
+                </div>
+                <div class="metric-box" style="background:linear-gradient(180deg, #1e293b 0%, #0f766e 100%);">
+                    <div class="metric-number">1</div>
+                    <div class="metric-copy">{{ app()->getLocale() === 'tr' ? 'tek panel içinde uyku, beslenme, büyüme ve bildirim görünümü.' : 'single place for sleep, feeding, growth and reminders.' }}</div>
+                </div>
+            </div>
         </div>
-        <p class="text-xs" style="color:rgba(255,255,255,.35)">&copy; {{ date('Y') }} BabyGrowthWithAi. All rights reserved.</p>
+    </div>
+</section>
+
+<section class="cta-band">
+    <div class="shell">
+        <div class="cta-grid">
+            <div>
+                <div class="section-kicker" style="color:#93c5fd;">{{ app()->getLocale() === 'tr' ? 'Hemen Başlayın' : 'Get Started' }}</div>
+                <h2 style="margin:10px 0 0;font-size:clamp(30px,4vw,44px);line-height:1.08;letter-spacing:-.04em;font-weight:800;">
+                    {{ app()->getLocale() === 'tr' ? 'Daha profesyonel bir ebeveyn takip deneyimine geçin.' : 'Move to a cleaner and more professional parenting workflow.' }}
+                </h2>
+                <p style="margin:16px 0 0;max-width:620px;color:rgba(226,232,240,.68);font-size:17px;line-height:1.8;">
+                    {{ app()->getLocale() === 'tr'
+                        ? 'Kurulum saniyeler sürer. Ücretsiz başlayın, kayıt tutun ve akıllı bildirimleri uygulama içinde takip edin.'
+                        : 'Set up in seconds, start free and manage smart reminders directly inside the app.' }}
+                </p>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:12px;">
+                <a href="{{ route('register') }}" class="button primary-cta">{{ app()->getLocale() === 'tr' ? 'Ücretsiz Hesap Oluştur' : 'Create Free Account' }}</a>
+                <a href="{{ route('login') }}" class="button ghost-button">{{ __('messages.login') }}</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="shell footer-row">
+        <div style="display:flex;align-items:center;gap:12px;">
+            <span class="brand-mark" style="display:inline-flex;width:38px;height:38px;align-items:center;justify-content:center;border-radius:12px;">
+                <svg xmlns="http://www.w3.org/2000/svg" style="width:18px;height:18px;" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+                </svg>
+            </span>
+            <div>
+                <div style="font-size:15px;font-weight:800;letter-spacing:-.03em;">BabyGrowthWithAi</div>
+                <div style="margin-top:3px;font-size:12px;color:rgba(226,232,240,.5);">AI Child Development Coach</div>
+            </div>
+        </div>
+        <div></div>
+        <div style="font-size:12px;color:rgba(226,232,240,.46);">&copy; {{ date('Y') }} BabyGrowthWithAi</div>
     </div>
 </footer>
-
 </body>
 </html>
