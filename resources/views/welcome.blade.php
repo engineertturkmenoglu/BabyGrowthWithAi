@@ -60,7 +60,7 @@
 
             {{-- Heading --}}
             <h1 class="text-5xl font-black leading-[1.08] tracking-tight text-slate-900 dark:text-white sm:text-6xl lg:text-7xl">
-                {{ app()->getLocale() === 'tr' ? 'Bebeğinizin' : 'Your Baby's' }}<br>
+                {{ app()->getLocale() === 'tr' ? 'Bebeğinizin' : "Your Baby's" }}<br>
                 <span class="bg-gradient-to-r from-violet-600 via-fuchsia-500 to-rose-500 bg-clip-text text-transparent">
                     {{ app()->getLocale() === 'tr' ? 'AI Gelişim Koçu' : 'AI Growth Coach' }}
                 </span>
