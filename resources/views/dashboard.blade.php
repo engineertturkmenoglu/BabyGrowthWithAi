@@ -2,10 +2,10 @@
     <x-slot name="header">{{ app()->getLocale() === 'tr' ? 'Günlük' : __('messages.dashboard') }}</x-slot>
 
     @php
-        $modIcon = 'w-12 h-12 rounded-xl mb-2 flex items-center justify-center bg-slate-100 ring-1 ring-slate-200/80 dark:bg-stone-700/50 dark:ring-stone-600/80';
-        $modSvg = 'h-6 w-6 text-slate-600 dark:text-stone-300';
-        $card = 'rounded-2xl border border-white/60 bg-white/75 p-4 shadow-md shadow-stone-900/5 backdrop-blur-sm flex flex-col items-center text-center transition-all hover:border-slate-200/90 hover:shadow-lg active:scale-[0.98] dark:border-stone-600/50 dark:bg-stone-800/55 dark:hover:border-stone-500/60';
-        $panel = 'rounded-2xl border border-white/50 bg-white/70 shadow-md shadow-stone-900/5 backdrop-blur-sm dark:border-stone-600/50 dark:bg-stone-800/50';
+        $modIcon = 'w-12 h-12 rounded-xl mb-2 flex items-center justify-center bg-gradient-to-br from-violet-100 to-indigo-100 ring-1 ring-violet-200/80 dark:from-violet-900/50 dark:to-indigo-900/50 dark:ring-violet-700/50';
+        $modSvg = 'h-6 w-6 text-violet-600 dark:text-violet-300';
+        $card = 'vivid-card p-4 flex flex-col items-center text-center active:scale-[0.98]';
+        $panel = 'rounded-2xl border border-white/50 bg-white/75 shadow-lg shadow-violet-900/5 backdrop-blur-md dark:border-white/10 dark:bg-[#0d0525]/70';
     @endphp
 
     <div class="mx-auto max-w-lg lg:max-w-3xl">
