@@ -14,7 +14,9 @@ class DatabaseSeeder extends Seeder
         $this->call([
             WakeWindowSeeder::class,
             WhiteNoiseSeeder::class,
+            AdminSeeder::class,
             DemoDataSeeder::class,
+            SupportTicketSeeder::class,
         ]);
     }
 }
