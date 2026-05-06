@@ -89,6 +89,7 @@ class SupportPanel extends Component
     public function render()
     {
         $query = SupportTicket::with('user')
+            ->withCount('replies')
             ->when($this->filterStatus, fn ($q) => $q->where('status', $this->filterStatus))
             ->when($this->filterPriority, fn ($q) => $q->where('priority', $this->filterPriority))
             ->when($this->search, fn ($q) => $q->where(function ($q2) {
