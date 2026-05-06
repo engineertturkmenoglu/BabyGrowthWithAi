@@ -124,40 +124,17 @@
         transition: background-color 0.18s ease, transform 0.18s ease;
     }
 
+    .support-row:focus-visible {
+        outline: 2px solid rgba(124, 58, 237, 0.55);
+        outline-offset: 2px;
+    }
+
     .support-row:hover {
         background: rgba(124, 58, 237, 0.055);
     }
 
     .dark .support-row:hover {
         background: rgba(124, 58, 237, 0.13);
-    }
-
-    .support-action-btn {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 7px;
-        min-height: 36px;
-        padding: 0 13px;
-        border: 1px solid rgba(124, 58, 237, 0.2);
-        border-radius: 999px;
-        color: #6d28d9;
-        background: rgba(124, 58, 237, 0.08);
-        font-size: 12px;
-        font-weight: 800;
-        transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
-    }
-
-    .support-action-btn:hover {
-        transform: translateY(-1px);
-        border-color: rgba(124, 58, 237, 0.34);
-        background: rgba(124, 58, 237, 0.13);
-    }
-
-    .dark .support-action-btn {
-        border-color: rgba(167, 139, 250, 0.24);
-        color: #c4b5fd;
-        background: rgba(124, 58, 237, 0.16);
     }
 
     .support-badge {
@@ -316,7 +293,7 @@
                 <div class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
                     <div>
                         <h3 class="text-sm font-bold text-slate-900 dark:text-white">Talep Kuyruğu</h3>
-                        <p class="mt-0.5 text-xs text-slate-500 dark:text-stone-400">En yeni talepler üstte listelenir.</p>
+                        <p class="mt-0.5 text-xs text-slate-500 dark:text-stone-400">En yeni talepler üstte listelenir. Bir satıra tıklayarak detayı açıp yanıt verebilirsiniz.</p>
                     </div>
                     <div class="flex flex-col gap-2 sm:flex-row">
                         <div class="relative min-w-[240px] flex-1">
@@ -365,7 +342,6 @@
                                 <th>Durum</th>
                                 <th>Öncelik</th>
                                 <th>Son Aktivite</th>
-                                <th style="width: 132px;">Aksiyon</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -375,7 +351,9 @@
                                     $status = $statusLabels[$ticket->status] ?? $ticket->status;
                                     $priority = $priorityLabels[$ticket->priority] ?? $ticket->priority;
                                 @endphp
-                                <tr wire:click="openTicket({{ $ticket->id }})" wire:key="ticket-row-{{ $ticket->id }}" class="support-row">
+                                <tr wire:click="openTicket({{ $ticket->id }})" wire:key="ticket-row-{{ $ticket->id }}" class="support-row" tabindex="0"
+                                    role="button"
+                                    wire:keydown.enter="openTicket({{ $ticket->id }})">
                                     <td>
                                         <div class="flex items-center gap-2">
                                             <span class="font-mono text-xs font-bold text-slate-400 dark:text-stone-500">#{{ $ticket->id }}</span>
@@ -412,14 +390,6 @@
                                         <p class="text-xs font-semibold text-slate-500 dark:text-stone-400">{{ $ticket->last_replied_at ? $ticket->last_replied_at->diffForHumans() : $ticket->created_at->diffForHumans() }}</p>
                                         <p class="mt-0.5 text-[11px] text-slate-400 dark:text-stone-500">{{ $ticket->created_at->format('d M Y') }}</p>
                                     </td>
-                                    <td>
-                                        <button type="button" wire:click.stop="openTicket({{ $ticket->id }})" class="support-action-btn">
-                                            Aç / Yanıtla
-                                            <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
-                                                <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/>
-                                            </svg>
-                                        </button>
-                                    </td>
                                 </tr>
                             @endforeach
                         </tbody>
@@ -437,9 +407,6 @@
                                 </div>
                                 <span class="support-badge status-{{ $ticket->status }}">{{ $statusLabels[$ticket->status] ?? $ticket->status }}</span>
                             </div>
-                            <div class="mt-3">
-                                <span class="support-action-btn">Aç / Yanıtla</span>
-                            </div>
                         </button>
                     @endforeach
                 </div>
@@ -450,6 +417,12 @@
             $status = $statusLabels[$activeTicket->status] ?? $activeTicket->status;
             $priority = $priorityLabels[$activeTicket->priority] ?? $activeTicket->priority;
         @endphp
+
+        @if(session('admin_support_success'))
+            <div class="rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-800 dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-200" x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 4000)">
+                {{ session('admin_support_success') }}
+            </div>
+        @endif
 
         <div class="flex items-start gap-3">
             <button wire:click="goBack"
@@ -514,27 +487,37 @@
                     </div>
                 @endforeach
 
-                <div class="conversation-card">
-                    <div class="conversation-head">
-                        <p class="text-sm font-bold text-slate-800 dark:text-stone-100">Admin Yanıtı</p>
-                    </div>
-                    <div class="p-5">
-                        <textarea wire:model="replyMessage" rows="5" placeholder="Kullanıcıya net, kısa ve çözüm odaklı bir yanıt yazın..."
-                                  class="support-admin-control w-full resize-none px-4 py-3 text-sm"></textarea>
-                        @error('replyMessage')
-                            <p class="mt-2 text-xs font-semibold text-red-500">{{ $message }}</p>
-                        @enderror
-                        <div class="mt-4 flex justify-end">
-                            <button wire:click="sendReply" type="button"
-                                    class="inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-violet-600 to-indigo-600 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-violet-500/25 transition hover:from-violet-500 hover:to-indigo-500">
-                                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5"/>
-                                </svg>
-                                Yanıtı Gönder
-                            </button>
+                @if($activeTicket->status !== 'closed')
+                    <div class="conversation-card">
+                        <div class="conversation-head">
+                            <p class="text-sm font-bold text-slate-800 dark:text-stone-100">Admin Yanıtı</p>
+                        </div>
+                        <div class="p-5">
+                            <textarea wire:model="replyMessage" rows="5" placeholder="Kullanıcıya net, kısa ve çözüm odaklı bir yanıt yazın..."
+                                      class="support-admin-control w-full resize-none px-4 py-3 text-sm"></textarea>
+                            @error('replyMessage')
+                                <p class="mt-2 text-xs font-semibold text-red-500">{{ $message }}</p>
+                            @enderror
+                            <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+                                <button wire:click="closeTicket" type="button"
+                                        class="inline-flex items-center justify-center rounded-2xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-bold text-slate-600 shadow-sm transition hover:bg-slate-50 dark:border-stone-600 dark:bg-stone-800 dark:text-stone-300 dark:hover:bg-stone-700">
+                                    Talebi Kapat
+                                </button>
+                                <button wire:click="sendReply" type="button"
+                                        class="inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-violet-600 to-indigo-600 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-violet-500/25 transition hover:from-violet-500 hover:to-indigo-500">
+                                    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5"/>
+                                    </svg>
+                                    Yanıtı Gönder
+                                </button>
+                            </div>
                         </div>
                     </div>
-                </div>
+                @else
+                    <div class="rounded-2xl border border-dashed border-slate-300 bg-slate-50/80 px-5 py-4 text-center dark:border-stone-600 dark:bg-stone-800/40">
+                        <p class="text-sm font-semibold text-slate-600 dark:text-stone-400">Bu talep kapalıdır. Yanıt eklenemez. Gerekirse durumu yan panelden güncelleyebilirsiniz.</p>
+                    </div>
+                @endif
             </div>
 
             <aside class="space-y-4">

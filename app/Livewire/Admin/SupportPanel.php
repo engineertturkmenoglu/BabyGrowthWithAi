@@ -57,6 +57,10 @@ class SupportPanel extends Component
 
         $ticket = SupportTicket::findOrFail($this->activeTicketId);
 
+        if ($ticket->status === 'closed') {
+            return;
+        }
+
         SupportTicketReply::create([
             'ticket_id' => $ticket->id,
             'user_id'   => auth()->id(),
@@ -80,6 +84,15 @@ class SupportPanel extends Component
         ]);
 
         SupportTicket::findOrFail($this->activeTicketId)->update(['status' => $this->newStatus]);
+    }
+
+    public function closeTicket(): void
+    {
+        $ticket = SupportTicket::findOrFail($this->activeTicketId);
+        $ticket->update(['status' => 'closed']);
+
+        $this->newStatus = 'closed';
+        session()->flash('admin_support_success', 'Talep kapatıldı.');
     }
 
     public function updatePriority(): void
