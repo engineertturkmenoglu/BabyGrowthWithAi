@@ -19,6 +19,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
     // Dashboard
     Route::view('dashboard', 'dashboard')->name('dashboard');
 
+    // Support Center
+    Route::view('support', 'pages.support')->name('support.index');
+
     // Baby Management
     Route::view('babies', 'pages.babies')->name('babies.index');
 
@@ -66,6 +69,15 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     // Profile (from Breeze)
     Route::view('profile', 'profile')->name('profile');
+});
+
+/*
+|--------------------------------------------------------------------------
+| Admin Routes
+|--------------------------------------------------------------------------
+*/
+Route::middleware(['auth', 'verified', 'admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::view('support', 'pages.admin.support')->name('support.index');
 });
 
 require __DIR__.'/auth.php';
