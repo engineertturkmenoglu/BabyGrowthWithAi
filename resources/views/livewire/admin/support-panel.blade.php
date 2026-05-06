@@ -132,6 +132,34 @@
         background: rgba(124, 58, 237, 0.13);
     }
 
+    .support-action-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        min-height: 36px;
+        padding: 0 13px;
+        border: 1px solid rgba(124, 58, 237, 0.2);
+        border-radius: 999px;
+        color: #6d28d9;
+        background: rgba(124, 58, 237, 0.08);
+        font-size: 12px;
+        font-weight: 800;
+        transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .support-action-btn:hover {
+        transform: translateY(-1px);
+        border-color: rgba(124, 58, 237, 0.34);
+        background: rgba(124, 58, 237, 0.13);
+    }
+
+    .dark .support-action-btn {
+        border-color: rgba(167, 139, 250, 0.24);
+        color: #c4b5fd;
+        background: rgba(124, 58, 237, 0.16);
+    }
+
     .support-badge {
         display: inline-flex;
         align-items: center;
@@ -337,6 +365,7 @@
                                 <th>Durum</th>
                                 <th>Öncelik</th>
                                 <th>Son Aktivite</th>
+                                <th style="width: 132px;">Aksiyon</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -383,6 +412,14 @@
                                         <p class="text-xs font-semibold text-slate-500 dark:text-stone-400">{{ $ticket->last_replied_at ? $ticket->last_replied_at->diffForHumans() : $ticket->created_at->diffForHumans() }}</p>
                                         <p class="mt-0.5 text-[11px] text-slate-400 dark:text-stone-500">{{ $ticket->created_at->format('d M Y') }}</p>
                                     </td>
+                                    <td>
+                                        <button type="button" wire:click.stop="openTicket({{ $ticket->id }})" class="support-action-btn">
+                                            Aç / Yanıtla
+                                            <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/>
+                                            </svg>
+                                        </button>
+                                    </td>
                                 </tr>
                             @endforeach
                         </tbody>
@@ -399,6 +436,9 @@
                                     <p class="mt-1 text-xs text-slate-500 dark:text-stone-400">{{ $ticket->user->name }} • {{ $ticket->created_at->diffForHumans() }}</p>
                                 </div>
                                 <span class="support-badge status-{{ $ticket->status }}">{{ $statusLabels[$ticket->status] ?? $ticket->status }}</span>
+                            </div>
+                            <div class="mt-3">
+                                <span class="support-action-btn">Aç / Yanıtla</span>
                             </div>
                         </button>
                     @endforeach

@@ -26,14 +26,25 @@ class SupportPanel extends Component
     #[Validate('in:low,normal,high,urgent')]
     public string $newPriority = '';
 
+    public function mount(): void
+    {
+        $ticketId = request()->integer('ticket');
+
+        if ($ticketId > 0) {
+            $this->openTicket($ticketId);
+        }
+    }
+
     public function openTicket(int $ticketId): void
     {
-        $this->activeTicketId = $ticketId;
         $ticket = SupportTicket::find($ticketId);
-        if ($ticket) {
-            $this->newStatus   = $ticket->status;
-            $this->newPriority = $ticket->priority;
+        if (! $ticket) {
+            return;
         }
+
+        $this->activeTicketId = $ticketId;
+        $this->newStatus      = $ticket->status;
+        $this->newPriority    = $ticket->priority;
         $this->replyMessage = '';
         $this->view = 'detail';
     }

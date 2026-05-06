@@ -77,6 +77,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 |--------------------------------------------------------------------------
 */
 Route::middleware(['auth', 'verified', 'admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::view('/', 'pages.admin.dashboard')->name('dashboard');
     Route::view('support', 'pages.admin.support')->name('support.index');
 });
 

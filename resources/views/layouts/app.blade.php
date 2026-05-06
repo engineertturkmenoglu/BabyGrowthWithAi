@@ -133,6 +133,15 @@
                     </a>
 
                     @if(auth()->user()->isAdmin())
+                    <div class="mt-2 border-t border-violet-100 pt-2 dark:border-violet-900/30">
+                    <p class="mb-1 px-3 text-[10px] font-semibold uppercase tracking-wider text-violet-500 dark:text-violet-400">Admin</p>
+                    <a href="{{ route('admin.dashboard') }}" @click="sidebarOpen = false"
+                       class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors {{ request()->routeIs('admin.dashboard') ? 'bg-violet-100 text-violet-900 dark:bg-violet-900/40 dark:text-violet-100' : 'text-violet-700 hover:bg-violet-50 dark:text-violet-300 dark:hover:bg-violet-900/20' }}">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 shrink-0 opacity-80" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 006 16.5h12A2.25 2.25 0 0020.25 14.25V3M3.75 21h16.5M16.5 3.75h.008v.008H16.5V3.75zm-4.5 0h.008v.008H12V3.75zm-4.5 0h.008v.008H7.5V3.75z" />
+                        </svg>
+                        <span class="flex-1">Admin Panel</span>
+                    </a>
                     <a href="{{ route('admin.support.index') }}" @click="sidebarOpen = false"
                        class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors {{ request()->routeIs('admin.support.*') ? 'bg-violet-100 text-violet-900 dark:bg-violet-900/40 dark:text-violet-100' : 'text-violet-700 hover:bg-violet-50 dark:text-violet-300 dark:hover:bg-violet-900/20' }}">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 shrink-0 opacity-80" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
@@ -140,6 +149,7 @@
                         </svg>
                         <span class="flex-1">Admin — Talepler</span>
                     </a>
+                    </div>
                     @endif
 
                     @if($sidebarBaby)
