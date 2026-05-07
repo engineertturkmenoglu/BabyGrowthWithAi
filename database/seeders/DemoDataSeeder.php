@@ -2,18 +2,18 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
+use App\Models\AiConversation;
+use App\Models\AiInsight;
+use App\Models\AiMessage;
 use App\Models\Baby;
-use App\Models\SleepRecord;
-use App\Models\FeedingRecord;
 use App\Models\DiaperRecord;
+use App\Models\FeedingRecord;
 use App\Models\GrowthRecord;
 use App\Models\HealthRecord;
-use App\Models\TeethingRecord;
-use App\Models\AiConversation;
-use App\Models\AiMessage;
-use App\Models\AiInsight;
 use App\Models\NotificationSetting;
+use App\Models\SleepRecord;
+use App\Models\TeethingRecord;
+use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Database\Seeder;
 
@@ -31,6 +31,7 @@ class DemoDataSeeder extends Seeder
             [
                 'name' => 'Admin',
                 'password' => bcrypt('admin123'),
+                'is_admin' => true,
                 'locale' => 'tr',
                 'timezone' => 'Europe/Istanbul',
                 'email_verified_at' => now(),
@@ -442,7 +443,9 @@ class DemoDataSeeder extends Seeder
                 ]);
                 // Arada 20-40 dk beslenme/uyanıklık
                 $current = $end->copy()->addMinutes(rand(20, 40));
-                if ($current->hour >= 7) break;
+                if ($current->hour >= 7) {
+                    break;
+                }
             }
 
             // Gündüz 4-5 şekerleme (45-60 dk uyanıklık aralarla)
