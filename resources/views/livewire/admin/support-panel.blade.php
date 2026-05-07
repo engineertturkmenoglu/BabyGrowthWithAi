@@ -211,7 +211,7 @@
         @endif
 
         {{-- ===== CHAT THREAD ===== --}}
-        <div class="rounded-2xl border border-slate-200 bg-slate-50/40 p-4 shadow-sm sm:p-6 dark:border-slate-800 dark:bg-slate-900/40">
+        <div class="ap-thread-surface rounded-2xl border border-slate-200 bg-slate-50/40 p-4 shadow-sm sm:p-6 dark:border-slate-800 dark:bg-slate-900/40">
 
             {{-- Subject pill at top --}}
             <div class="mb-5 flex items-center justify-center">
