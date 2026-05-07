@@ -69,7 +69,7 @@
 </x-admin-shell>
 
 {{-- Edit/Create Modal --}}
-<x-admin-modal wire="showFormModal" maxWidth="lg" :title="$editingId ? 'Şablonu Düzenle' : 'Yeni Şablon'" subtitle="Markdown kullanmadan düz metin olarak yaz, satır sonları korunur.">
+<x-admin-modal state="showFormModal" maxWidth="lg" :title="$editingId ? 'Şablonu Düzenle' : 'Yeni Şablon'" subtitle="Markdown kullanmadan düz metin olarak yaz, satır sonları korunur.">
     <div class="space-y-4">
         <div>
             <label class="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">Başlık</label>
@@ -94,7 +94,7 @@
 </x-admin-modal>
 
 {{-- Delete Confirmation Modal --}}
-<x-admin-modal wire="showConfirmDelete" maxWidth="sm">
+<x-admin-modal state="showConfirmDelete" maxWidth="sm">
     <div class="py-2 text-center">
         <div class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-red-100 text-red-600 dark:bg-red-500/10 dark:text-red-400">
             <svg class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79"/></svg>

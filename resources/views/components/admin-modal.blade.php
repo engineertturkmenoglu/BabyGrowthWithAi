@@ -1,5 +1,5 @@
 @props([
-    'wire' => 'showModal',
+    'state' => 'showModal',
     'maxWidth' => 'md',
     'title' => null,
     'subtitle' => null,
@@ -99,7 +99,7 @@
     </style>
 @endonce
 
-<div x-data="{ open: @entangle($wire) }"
+<div x-data="{ open: @entangle('{{ $state }}') }"
      x-show="open"
      x-cloak
      @keydown.escape.window="open = false"

@@ -120,7 +120,7 @@
 </x-admin-shell>
 
 {{-- User Detail Modal --}}
-<x-admin-modal wire="showDetailModal" maxWidth="lg">
+<x-admin-modal state="showDetailModal" maxWidth="lg">
     @if($activeUser)
         <div class="flex items-start gap-4">
             <div class="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-500 to-indigo-600 text-2xl font-bold text-white shadow-md">
@@ -240,7 +240,7 @@
 </x-admin-modal>
 
 {{-- Confirm: Toggle Admin --}}
-<x-admin-modal wire="showConfirmAdmin" maxWidth="sm">
+<x-admin-modal state="showConfirmAdmin" maxWidth="sm">
     <div class="py-2 text-center">
         <div class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-violet-100 text-violet-600 dark:bg-violet-500/10 dark:text-violet-400">
             <svg class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
@@ -255,7 +255,7 @@
 </x-admin-modal>
 
 {{-- Confirm: Delete --}}
-<x-admin-modal wire="showConfirmDelete" maxWidth="sm">
+<x-admin-modal state="showConfirmDelete" maxWidth="sm">
     <div class="py-2 text-center">
         <div class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-red-100 text-red-600 dark:bg-red-500/10 dark:text-red-400">
             <svg class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79"/></svg>

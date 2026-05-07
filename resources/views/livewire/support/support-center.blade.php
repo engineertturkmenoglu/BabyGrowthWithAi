@@ -219,7 +219,7 @@
 </div>
 
 {{-- Confirm: Close --}}
-<x-admin-modal wire="showConfirmClose" maxWidth="sm">
+<x-admin-modal state="showConfirmClose" maxWidth="sm">
     <div class="text-center">
         <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">
             <svg class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 9.75l4.5 4.5m0-4.5l-4.5 4.5M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
@@ -234,7 +234,7 @@
 </x-admin-modal>
 
 {{-- Confirm: Reopen --}}
-<x-admin-modal wire="showConfirmReopen" maxWidth="sm">
+<x-admin-modal state="showConfirmReopen" maxWidth="sm">
     <div class="text-center">
         <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-violet-100 text-violet-600 dark:bg-violet-900/30 dark:text-violet-400">
             <svg class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7"/></svg>
