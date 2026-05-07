@@ -17,6 +17,7 @@ class DatabaseSeeder extends Seeder
             AdminSeeder::class,
             DemoDataSeeder::class,
             SupportTicketSeeder::class,
+            SupportReplyTemplateSeeder::class,
         ]);
     }
 }

@@ -26,6 +26,16 @@ $priorityMap = [
         </div>
     @endif
 
+    @if(session('support_error'))
+        <div x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 6000)"
+             class="flex items-center gap-3 rounded-xl border border-red-200 bg-red-50 p-4 dark:border-red-800/60 dark:bg-red-950/40">
+            <svg class="h-5 w-5 shrink-0 text-red-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z"/>
+            </svg>
+            <p class="text-sm font-medium text-red-800 dark:text-red-200">{{ session('support_error') }}</p>
+        </div>
+    @endif
+
     {{-- ======================================================
          LIST VIEW
     ====================================================== --}}
@@ -96,7 +106,12 @@ $priorityMap = [
                                     @endif
                                 </div>
                                 <p class="mt-1.5 line-clamp-1 text-xs text-slate-500 dark:text-stone-400">{{ $ticket->message }}</p>
-                                <p class="mt-1 text-[11px] text-slate-400 dark:text-stone-500">{{ $ticket->created_at->diffForHumans() }}</p>
+                                <p class="mt-1 text-[11px] text-slate-400 dark:text-stone-500">
+                                    {{ $ticket->created_at->diffForHumans() }}
+                                    @if(($ticket->replies_count ?? 0) > 0)
+                                        • {{ $ticket->replies_count }} yanıt
+                                    @endif
+                                </p>
                             </div>
                             <svg class="h-4 w-4 shrink-0 text-slate-300 transition group-hover:text-violet-400 dark:text-stone-600 dark:group-hover:text-violet-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/>
@@ -248,7 +263,7 @@ $priorityMap = [
                     {{ $isAdminReply ? 'border-violet-100 bg-violet-50/80 dark:border-violet-800/40 dark:bg-violet-900/30' : 'border-slate-100 bg-slate-50/80 dark:border-stone-700/60 dark:bg-stone-900/30' }}">
                     <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-bold
                         {{ $isAdminReply ? 'bg-gradient-to-br from-violet-500 to-indigo-600 text-white shadow-sm shadow-violet-500/30' : 'bg-gradient-to-br from-slate-400 to-slate-600 text-white dark:from-stone-500 dark:to-stone-700' }}">
-                        {{ $isAdminReply ? 'D' : mb_strtoupper(mb_substr(auth()->user()->name, 0, 1)) }}
+                        {{ $isAdminReply ? 'A' : mb_strtoupper(mb_substr(auth()->user()->name, 0, 1)) }}
                     </div>
                     <div>
                         <div class="flex items-center gap-2">
@@ -284,7 +299,9 @@ $priorityMap = [
                         </p>
                     @enderror
                     <div class="mt-4 flex items-center justify-between gap-3 border-t border-slate-100 pt-4 dark:border-stone-700/60">
-                        <button wire:click="closeTicket" type="button"
+                        <button x-data
+                                @click="if (confirm('Talebi kapatmak istediğinize emin misiniz? Bundan sonra yanıt gönderemezsiniz.')) $wire.closeTicket()"
+                                type="button"
                                 class="rounded-xl border border-slate-200 px-4 py-2 text-xs font-semibold text-slate-500 transition hover:bg-slate-50 dark:border-stone-600 dark:text-stone-400 dark:hover:bg-stone-700/50">
                             Talebi Kapat
                         </button>
@@ -301,9 +318,15 @@ $priorityMap = [
         @else
             <div class="rounded-2xl border border-dashed border-slate-300 bg-slate-50/60 p-5 text-center dark:border-stone-700 dark:bg-stone-800/40">
                 <p class="text-sm text-slate-500 dark:text-stone-400">Bu talep kapatılmış durumda.</p>
-                <button wire:click="$set('view','create')" class="mt-2 text-sm font-semibold text-violet-600 hover:text-violet-500 dark:text-violet-400">
-                    Yeni talep oluştur →
-                </button>
+                <div class="mt-3 flex items-center justify-center gap-3">
+                    <button wire:click="reopenTicket" type="button"
+                            class="rounded-xl bg-violet-600 px-4 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-violet-500">
+                        Talebi Yeniden Aç
+                    </button>
+                    <button wire:click="$set('view','create')" type="button" class="text-sm font-semibold text-violet-600 hover:text-violet-500 dark:text-violet-400">
+                        veya yeni talep oluştur →
+                    </button>
+                </div>
             </div>
         @endif
 

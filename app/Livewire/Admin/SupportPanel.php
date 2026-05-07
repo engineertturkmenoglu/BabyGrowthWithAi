@@ -3,16 +3,27 @@
 namespace App\Livewire\Admin;
 
 use App\Models\SupportTicket;
+use App\Models\SupportTicketInternalNote;
 use App\Models\SupportTicketReply;
-use Livewire\Component;
+use App\Models\SupportReplyTemplate;
+use Livewire\Attributes\Url;
 use Livewire\Attributes\Validate;
+use Livewire\Component;
+use Livewire\WithPagination;
 
 class SupportPanel extends Component
 {
+    use WithPagination;
+
     public string $view = 'list'; // list | detail
 
+    #[Url(as: 'status', except: '')]
     public string $filterStatus = '';
+
+    #[Url(as: 'priority', except: '')]
     public string $filterPriority = '';
+
+    #[Url(as: 'q', except: '')]
     public string $search = '';
 
     public ?int $activeTicketId = null;
@@ -26,14 +37,21 @@ class SupportPanel extends Component
     #[Validate('in:low,normal,high,urgent')]
     public string $newPriority = '';
 
+    #[Validate('required|min:3|max:2000')]
+    public string $internalNote = '';
+
     public function mount(): void
     {
-        $ticketId = request()->integer('ticket');
+        $ticketId = (int) request()->query('ticket', 0);
 
         if ($ticketId > 0) {
             $this->openTicket($ticketId);
         }
     }
+
+    public function updatingSearch(): void { $this->resetPage(); }
+    public function updatingFilterStatus(): void { $this->resetPage(); }
+    public function updatingFilterPriority(): void { $this->resetPage(); }
 
     public function openTicket(int $ticketId): void
     {
@@ -46,7 +64,18 @@ class SupportPanel extends Component
         $this->newStatus      = $ticket->status;
         $this->newPriority    = $ticket->priority;
         $this->replyMessage = '';
+        $this->internalNote = '';
         $this->view = 'detail';
+    }
+
+    public function applyTemplate(int $templateId): void
+    {
+        $template = SupportReplyTemplate::find($templateId);
+        if (! $template) {
+            return;
+        }
+
+        $this->replyMessage = trim(($this->replyMessage ? $this->replyMessage."\n\n" : '').$template->body);
     }
 
     public function sendReply(): void
@@ -58,6 +87,7 @@ class SupportPanel extends Component
         $ticket = SupportTicket::findOrFail($this->activeTicketId);
 
         if ($ticket->status === 'closed') {
+            session()->flash('admin_support_error', 'Kapalı talebe yanıt yazılamaz. Önce talebi yeniden açın.');
             return;
         }
 
@@ -75,6 +105,32 @@ class SupportPanel extends Component
 
         $this->newStatus    = 'answered';
         $this->replyMessage = '';
+
+        session()->flash('admin_support_success', 'Yanıt gönderildi.');
+    }
+
+    public function addInternalNote(): void
+    {
+        $this->validate([
+            'internalNote' => 'required|min:3|max:2000',
+        ]);
+
+        SupportTicketInternalNote::create([
+            'ticket_id' => $this->activeTicketId,
+            'user_id'   => auth()->id(),
+            'body'      => $this->internalNote,
+        ]);
+
+        $this->internalNote = '';
+        session()->flash('admin_support_success', 'Iç not eklendi.');
+    }
+
+    public function deleteInternalNote(int $noteId): void
+    {
+        $note = SupportTicketInternalNote::where('ticket_id', $this->activeTicketId)->find($noteId);
+        if ($note && ($note->user_id === auth()->id() || auth()->user()->isAdmin())) {
+            $note->delete();
+        }
     }
 
     public function updateStatus(): void
@@ -95,6 +151,15 @@ class SupportPanel extends Component
         session()->flash('admin_support_success', 'Talep kapatıldı.');
     }
 
+    public function reopenTicket(): void
+    {
+        $ticket = SupportTicket::findOrFail($this->activeTicketId);
+        $ticket->update(['status' => 'open']);
+
+        $this->newStatus = 'open';
+        session()->flash('admin_support_success', 'Talep yeniden açıldı.');
+    }
+
     public function updatePriority(): void
     {
         $this->validate([
@@ -108,22 +173,24 @@ class SupportPanel extends Component
     {
         $this->view           = 'list';
         $this->activeTicketId = null;
+        $this->dispatch('clear-ticket-query');
     }
 
     public function render()
     {
-        $query = SupportTicket::with('user')
+        $tickets = SupportTicket::with('user')
             ->withCount('replies')
             ->when($this->filterStatus, fn ($q) => $q->where('status', $this->filterStatus))
             ->when($this->filterPriority, fn ($q) => $q->where('priority', $this->filterPriority))
             ->when($this->search, fn ($q) => $q->where(function ($q2) {
-                $q2->where('subject', 'like', '%'.$this->search.'%')
-                   ->orWhereHas('user', fn ($u) => $u->where('name', 'like', '%'.$this->search.'%')
-                       ->orWhere('email', 'like', '%'.$this->search.'%'));
+                $term = '%'.$this->search.'%';
+                $q2->where('subject', 'like', $term)
+                   ->orWhere('message', 'like', $term)
+                   ->orWhereHas('user', fn ($u) => $u->where('name', 'like', $term)
+                       ->orWhere('email', 'like', $term));
             }))
-            ->latest();
-
-        $tickets = $query->get();
+            ->latest()
+            ->paginate(20);
 
         $stats = [
             'total'       => SupportTicket::count(),
@@ -135,17 +202,26 @@ class SupportPanel extends Component
 
         $activeTicket = null;
         $replies      = collect();
+        $internalNotes = collect();
+        $templates    = collect();
 
         if ($this->activeTicketId) {
             $activeTicket = SupportTicket::with('user', 'replies.user')->find($this->activeTicketId);
             $replies      = $activeTicket?->replies ?? collect();
+            $internalNotes = SupportTicketInternalNote::with('user')
+                ->where('ticket_id', $this->activeTicketId)
+                ->latest()
+                ->get();
+            $templates = SupportReplyTemplate::orderBy('title')->get();
         }
 
         return view('livewire.admin.support-panel', [
-            'tickets'      => $tickets,
-            'stats'        => $stats,
-            'activeTicket' => $activeTicket,
-            'replies'      => $replies,
+            'tickets'       => $tickets,
+            'stats'         => $stats,
+            'activeTicket'  => $activeTicket,
+            'replies'       => $replies,
+            'internalNotes' => $internalNotes,
+            'templates'     => $templates,
         ]);
     }
 }

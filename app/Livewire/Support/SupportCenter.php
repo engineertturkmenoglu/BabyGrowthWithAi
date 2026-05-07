@@ -4,6 +4,7 @@ namespace App\Livewire\Support;
 
 use App\Models\SupportTicket;
 use App\Models\SupportTicketReply;
+use Illuminate\Support\Facades\RateLimiter;
 use Livewire\Component;
 use Livewire\Attributes\Validate;
 
@@ -11,7 +12,6 @@ class SupportCenter extends Component
 {
     public string $view = 'list'; // list | create | detail
 
-    // New ticket form
     #[Validate('required|min:5|max:120')]
     public string $subject = '';
 
@@ -21,7 +21,6 @@ class SupportCenter extends Component
     #[Validate('in:low,normal,high,urgent')]
     public string $priority = 'normal';
 
-    // Ticket detail
     public ?int $activeTicketId = null;
 
     #[Validate('required|min:5|max:2000')]
@@ -35,6 +34,16 @@ class SupportCenter extends Component
             'priority' => 'in:low,normal,high,urgent',
         ]);
 
+        $key = 'support-ticket-create:'.auth()->id();
+
+        if (RateLimiter::tooManyAttempts($key, 5)) {
+            $seconds = RateLimiter::availableIn($key);
+            session()->flash('support_error', "Çok fazla talep oluşturdunuz. {$seconds} saniye sonra tekrar deneyin.");
+            return;
+        }
+
+        RateLimiter::hit($key, 3600);
+
         SupportTicket::create([
             'user_id'  => auth()->id(),
             'subject'  => $this->subject,
@@ -43,7 +52,7 @@ class SupportCenter extends Component
             'status'   => 'open',
         ]);
 
-        $this->reset('subject', 'message', 'priority');
+        $this->reset('subject', 'message');
         $this->priority = 'normal';
         $this->view = 'list';
 
@@ -70,6 +79,10 @@ class SupportCenter extends Component
 
         $ticket = SupportTicket::where('user_id', auth()->id())->findOrFail($this->activeTicketId);
 
+        if ($ticket->status === 'closed') {
+            return;
+        }
+
         SupportTicketReply::create([
             'ticket_id' => $ticket->id,
             'user_id'   => auth()->id(),
@@ -77,8 +90,14 @@ class SupportCenter extends Component
             'is_admin'  => false,
         ]);
 
+        $newStatus = match ($ticket->status) {
+            'answered' => 'open',
+            'closed'   => 'closed',
+            default    => $ticket->status,
+        };
+
         $ticket->update([
-            'status'          => 'open',
+            'status'          => $newStatus,
             'last_replied_at' => now(),
         ]);
 
@@ -91,6 +110,16 @@ class SupportCenter extends Component
         $ticket->update(['status' => 'closed']);
     }
 
+    public function reopenTicket(): void
+    {
+        $ticket = SupportTicket::where('user_id', auth()->id())->findOrFail($this->activeTicketId);
+
+        if ($ticket->status === 'closed') {
+            $ticket->update(['status' => 'open']);
+            session()->flash('support_success', 'Talep yeniden açıldı.');
+        }
+    }
+
     public function goBack(): void
     {
         $this->view           = 'list';
@@ -100,6 +129,7 @@ class SupportCenter extends Component
     public function render()
     {
         $tickets = SupportTicket::where('user_id', auth()->id())
+            ->withCount('replies')
             ->latest()
             ->get();
 

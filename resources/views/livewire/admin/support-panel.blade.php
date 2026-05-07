@@ -237,7 +237,13 @@
     ];
 @endphp
 
-<div class="support-admin space-y-6 pb-10">
+<div class="support-admin space-y-6 pb-10"
+     x-data
+     x-init="$wire.on('clear-ticket-query', () => {
+        const url = new URL(window.location);
+        url.searchParams.delete('ticket');
+        window.history.replaceState({}, '', url);
+     })">
     @if($view === 'list')
         <section class="support-admin-hero">
             <div class="relative z-10 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
@@ -405,10 +411,17 @@
                                     <p class="truncate text-sm font-bold text-slate-800 dark:text-stone-100">{{ $ticket->subject }}</p>
                                     <p class="mt-1 text-xs text-slate-500 dark:text-stone-400">{{ $ticket->user->name }} • {{ $ticket->created_at->diffForHumans() }}</p>
                                 </div>
-                                <span class="support-badge status-{{ $ticket->status }}">{{ $statusLabels[$ticket->status] ?? $ticket->status }}</span>
+                                <div class="flex shrink-0 flex-col items-end gap-1">
+                                    <span class="support-badge status-{{ $ticket->status }}">{{ $statusLabels[$ticket->status] ?? $ticket->status }}</span>
+                                    <span class="support-badge priority-{{ $ticket->priority }}">{{ $priorityLabels[$ticket->priority] ?? $ticket->priority }}</span>
+                                </div>
                             </div>
                         </button>
                     @endforeach
+                </div>
+
+                <div class="border-t border-slate-200/80 px-4 py-3 dark:border-stone-700/70">
+                    {{ $tickets->links() }}
                 </div>
             @endif
         </section>
@@ -421,6 +434,12 @@
         @if(session('admin_support_success'))
             <div class="rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-800 dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-200" x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 4000)">
                 {{ session('admin_support_success') }}
+            </div>
+        @endif
+
+        @if(session('admin_support_error'))
+            <div class="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-800 dark:border-red-800/60 dark:bg-red-950/40 dark:text-red-200" x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 6000)">
+                {{ session('admin_support_error') }}
             </div>
         @endif
 
@@ -489,8 +508,30 @@
 
                 @if($activeTicket->status !== 'closed')
                     <div class="conversation-card">
-                        <div class="conversation-head">
+                        <div class="conversation-head flex items-center justify-between gap-3">
                             <p class="text-sm font-bold text-slate-800 dark:text-stone-100">Admin Yanıtı</p>
+                            @if($templates->isNotEmpty())
+                                <div x-data="{ open: false }" class="relative">
+                                    <button type="button" @click="open = !open"
+                                            class="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-600 shadow-sm transition hover:bg-slate-50 dark:border-stone-600 dark:bg-stone-800 dark:text-stone-300">
+                                        <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+                                        Hazır Yanıt
+                                    </button>
+                                    <div x-show="open" @click.outside="open = false" x-transition
+                                         class="absolute right-0 top-full z-20 mt-2 w-72 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xl dark:border-stone-700 dark:bg-stone-800">
+                                        <div class="max-h-72 overflow-y-auto p-1.5">
+                                            @foreach($templates as $template)
+                                                <button type="button"
+                                                        @click="$wire.applyTemplate({{ $template->id }}); open = false"
+                                                        class="block w-full rounded-xl px-3 py-2 text-left text-xs font-semibold text-slate-700 transition hover:bg-violet-50 dark:text-stone-200 dark:hover:bg-violet-900/30">
+                                                    <p class="truncate font-bold">{{ $template->title }}</p>
+                                                    <p class="mt-0.5 truncate text-[10px] font-medium text-slate-400 dark:text-stone-500">{{ \Illuminate\Support\Str::limit($template->body, 60) }}</p>
+                                                </button>
+                                            @endforeach
+                                        </div>
+                                    </div>
+                                </div>
+                            @endif
                         </div>
                         <div class="p-5">
                             <textarea wire:model="replyMessage" rows="5" placeholder="Kullanıcıya net, kısa ve çözüm odaklı bir yanıt yazın..."
@@ -499,7 +540,9 @@
                                 <p class="mt-2 text-xs font-semibold text-red-500">{{ $message }}</p>
                             @enderror
                             <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
-                                <button wire:click="closeTicket" type="button"
+                                <button x-data
+                                        @click="if (confirm('Talebi kapatmak istediğinize emin misiniz?')) $wire.closeTicket()"
+                                        type="button"
                                         class="inline-flex items-center justify-center rounded-2xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-bold text-slate-600 shadow-sm transition hover:bg-slate-50 dark:border-stone-600 dark:bg-stone-800 dark:text-stone-300 dark:hover:bg-stone-700">
                                     Talebi Kapat
                                 </button>
@@ -515,9 +558,61 @@
                     </div>
                 @else
                     <div class="rounded-2xl border border-dashed border-slate-300 bg-slate-50/80 px-5 py-4 text-center dark:border-stone-600 dark:bg-stone-800/40">
-                        <p class="text-sm font-semibold text-slate-600 dark:text-stone-400">Bu talep kapalıdır. Yanıt eklenemez. Gerekirse durumu yan panelden güncelleyebilirsiniz.</p>
+                        <p class="text-sm font-semibold text-slate-600 dark:text-stone-400">Bu talep kapalıdır. Yanıt eklenemez.</p>
+                        <button wire:click="reopenTicket" type="button"
+                                class="mt-3 inline-flex items-center gap-2 rounded-xl bg-violet-600 px-4 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-violet-500">
+                            Talebi Yeniden Aç
+                        </button>
                     </div>
                 @endif
+
+                {{-- Internal notes (admin only) --}}
+                <div class="conversation-card border-amber-200 dark:border-amber-700/40">
+                    <div class="conversation-head bg-amber-50/70 dark:bg-amber-900/15">
+                        <div class="flex items-center gap-2">
+                            <svg class="h-4 w-4 text-amber-600 dark:text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                            <p class="text-sm font-bold text-amber-800 dark:text-amber-200">İç Notlar</p>
+                            <span class="rounded-full bg-amber-200 px-2 py-0.5 text-[10px] font-bold text-amber-800 dark:bg-amber-900/60 dark:text-amber-200">Sadece Admin</span>
+                        </div>
+                    </div>
+                    <div class="p-5 space-y-3">
+                        @forelse($internalNotes as $note)
+                            <div class="rounded-xl border border-amber-100 bg-amber-50/50 p-3 dark:border-amber-900/40 dark:bg-amber-900/10">
+                                <div class="flex items-start justify-between gap-2">
+                                    <div class="min-w-0 flex-1">
+                                        <div class="flex items-center gap-2">
+                                            <p class="text-xs font-bold text-amber-900 dark:text-amber-200">{{ $note->user->name ?? 'Admin' }}</p>
+                                            <p class="text-[10px] text-amber-700/70 dark:text-amber-300/70">{{ $note->created_at->diffForHumans() }}</p>
+                                        </div>
+                                        <p class="mt-1.5 whitespace-pre-wrap text-xs leading-6 text-slate-700 dark:text-stone-200">{{ $note->body }}</p>
+                                    </div>
+                                    <button x-data
+                                            @click="if (confirm('Bu notu silmek istediğinize emin misiniz?')) $wire.deleteInternalNote({{ $note->id }})"
+                                            type="button"
+                                            class="shrink-0 rounded-lg p-1.5 text-amber-600 transition hover:bg-amber-100 dark:hover:bg-amber-900/30" title="Sil">
+                                        <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0"/></svg>
+                                    </button>
+                                </div>
+                            </div>
+                        @empty
+                            <p class="text-xs text-amber-700/80 dark:text-amber-300/70">Henüz iç not yok. Aşağıdan ilk notu ekleyin.</p>
+                        @endforelse
+
+                        <div class="border-t border-amber-100 pt-3 dark:border-amber-900/40">
+                            <textarea wire:model="internalNote" rows="2" placeholder="İç not (sadece admin görür)..."
+                                      class="support-admin-control w-full resize-none px-3 py-2 text-xs"></textarea>
+                            @error('internalNote')
+                                <p class="mt-1 text-[11px] font-semibold text-red-500">{{ $message }}</p>
+                            @enderror
+                            <div class="mt-2 flex justify-end">
+                                <button wire:click="addInternalNote" type="button"
+                                        class="inline-flex items-center gap-1.5 rounded-xl bg-amber-600 px-3 py-1.5 text-xs font-bold text-white shadow-sm transition hover:bg-amber-500">
+                                    Not Ekle
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
 
             <aside class="space-y-4">
