@@ -183,10 +183,7 @@
             </div>
         @endif
 
-        <div class="grid grid-cols-1 gap-5 xl:grid-cols-[minmax(0,1fr)_300px]">
-
-            {{-- ---- Left: Conversation + Reply ---- --}}
-            <div class="space-y-4">
+        <div class="space-y-4">
 
                 {{-- Original message --}}
                 <div class="ax-card overflow-hidden">
@@ -342,84 +339,69 @@
                     </div>
                 </div>
 
-            </div>{{-- /left --}}
 
-            {{-- ---- Right: Sidebar ---- --}}
-            <aside class="space-y-4 xl:sticky xl:top-6 xl:self-start">
-
-                {{-- Management actions --}}
-                <div class="ax-card p-5">
-                    <p class="mb-4 text-[11px] font-black uppercase tracking-widest text-slate-400">Yönetim</p>
-                    <div class="space-y-4">
-                        <div>
-                            <label class="ax-label">Durum</label>
-                            <select wire:model.live="newStatus" wire:change="updateStatus" class="ax-select">
-                                <option value="open">Açık</option>
-                                <option value="in_progress">İşlemde</option>
-                                <option value="answered">Yanıtlandı</option>
-                                <option value="closed">Kapatıldı</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label class="ax-label">Öncelik</label>
-                            <select wire:model.live="newPriority" wire:change="updatePriority" class="ax-select">
-                                <option value="low">Düşük</option>
-                                <option value="normal">Normal</option>
-                                <option value="high">Yüksek</option>
-                                <option value="urgent">Acil</option>
-                            </select>
-                        </div>
-                        @if($activeTicket->status !== 'closed')
-                            <button wire:click="askClose" type="button" class="ax-btn ax-btn-secondary w-full">
-                                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 9.75l4.5 4.5m0-4.5l-4.5 4.5M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                                Talebi Kapat
-                            </button>
-                        @else
-                            <button wire:click="askReopen" type="button" class="ax-btn ax-btn-primary w-full">
-                                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7"/></svg>
-                                Yeniden Aç
-                            </button>
-                        @endif
-                    </div>
-                </div>
-
-                {{-- User info --}}
-                <div class="ax-card p-5">
-                    <p class="mb-4 text-[11px] font-black uppercase tracking-widest text-slate-400">Kullanıcı</p>
-                    <div class="flex items-center gap-3">
-                        <div class="ax-avatar ax-avatar-md shrink-0">{{ mb_strtoupper(mb_substr($activeTicket->user->name, 0, 1)) }}</div>
-                        <div class="min-w-0">
-                            <p class="truncate text-sm font-black text-slate-900 dark:text-slate-100">{{ $activeTicket->user->name }}</p>
-                            <p class="truncate text-xs text-slate-400">{{ $activeTicket->user->email }}</p>
-                        </div>
-                    </div>
-                </div>
-
-                {{-- Timeline --}}
+                {{-- Management + User info row --}}
                 <div class="ax-card overflow-hidden">
-                    <div class="divide-y divide-slate-100 dark:divide-slate-800">
-                        <div class="flex items-center justify-between px-5 py-3.5">
-                            <span class="text-xs text-slate-500">Oluşturulma</span>
-                            <span class="text-xs font-bold text-slate-700 dark:text-slate-200">{{ $activeTicket->created_at->format('d M Y') }}</span>
+                    <div class="border-b border-slate-100 bg-slate-50 px-5 py-3.5 dark:border-slate-800 dark:bg-slate-900/40">
+                        <p class="text-[11px] font-black uppercase tracking-widest text-slate-400">Yönetim</p>
+                    </div>
+                    <div class="p-5">
+                        {{-- Status + Priority + User side by side --}}
+                        <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                            <div>
+                                <label class="ax-label">Durum</label>
+                                <select wire:model.live="newStatus" wire:change="updateStatus" class="ax-select">
+                                    <option value="open">Açık</option>
+                                    <option value="in_progress">İşlemde</option>
+                                    <option value="answered">Yanıtlandı</option>
+                                    <option value="closed">Kapatıldı</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="ax-label">Öncelik</label>
+                                <select wire:model.live="newPriority" wire:change="updatePriority" class="ax-select">
+                                    <option value="low">Düşük</option>
+                                    <option value="normal">Normal</option>
+                                    <option value="high">Yüksek</option>
+                                    <option value="urgent">Acil</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="ax-label">Kullanıcı</label>
+                                <div class="flex items-center gap-2.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 dark:border-slate-700 dark:bg-slate-900/50" style="min-height: 42px;">
+                                    <div class="ax-avatar ax-avatar-sm shrink-0">{{ mb_strtoupper(mb_substr($activeTicket->user->name, 0, 1)) }}</div>
+                                    <div class="min-w-0">
+                                        <p class="truncate text-xs font-bold text-slate-800 dark:text-slate-100">{{ $activeTicket->user->name }}</p>
+                                        <p class="truncate text-[10px] text-slate-400">{{ $activeTicket->user->email }}</p>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
-                        <div class="flex items-center justify-between px-5 py-3.5">
-                            <span class="text-xs text-slate-500">Son Yanıt</span>
-                            <span class="text-xs font-bold text-slate-700 dark:text-slate-200">{{ $activeTicket->last_replied_at ? $activeTicket->last_replied_at->diffForHumans() : '—' }}</span>
-                        </div>
-                        <div class="flex items-center justify-between px-5 py-3.5">
-                            <span class="text-xs text-slate-500">Yanıt Sayısı</span>
-                            <span class="text-xs font-bold text-slate-700 dark:text-slate-200">{{ $replies->count() }}</span>
-                        </div>
-                        <div class="flex items-center justify-between px-5 py-3.5">
-                            <span class="text-xs text-slate-500">İç Not</span>
-                            <span class="text-xs font-bold text-slate-700 dark:text-slate-200">{{ $internalNotes->count() }}</span>
+
+                        {{-- Timeline stats row --}}
+                        <div class="mt-4 flex flex-wrap items-center gap-x-6 gap-y-1.5 border-t border-slate-100 pt-4 dark:border-slate-800">
+                            <span class="text-xs text-slate-500">Oluşturulma: <strong class="font-bold text-slate-700 dark:text-slate-200">{{ $activeTicket->created_at->format('d M Y, H:i') }}</strong></span>
+                            <span class="text-xs text-slate-500">Son yanıt: <strong class="font-bold text-slate-700 dark:text-slate-200">{{ $activeTicket->last_replied_at ? $activeTicket->last_replied_at->diffForHumans() : '—' }}</strong></span>
+                            <span class="text-xs text-slate-500">Yanıt: <strong class="font-bold text-slate-700 dark:text-slate-200">{{ $replies->count() }}</strong></span>
+                            <span class="text-xs text-slate-500">İç not: <strong class="font-bold text-slate-700 dark:text-slate-200">{{ $internalNotes->count() }}</strong></span>
+                            <div class="ml-auto">
+                                @if($activeTicket->status !== 'closed')
+                                    <button wire:click="askClose" type="button" class="ax-btn ax-btn-sm ax-btn-secondary">
+                                        <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 9.75l4.5 4.5m0-4.5l-4.5 4.5M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                        Talebi Kapat
+                                    </button>
+                                @else
+                                    <button wire:click="askReopen" type="button" class="ax-btn ax-btn-sm ax-btn-primary">
+                                        <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7"/></svg>
+                                        Yeniden Aç
+                                    </button>
+                                @endif
+                            </div>
                         </div>
                     </div>
                 </div>
 
-            </aside>{{-- /sidebar --}}
-
-        </div>{{-- /grid --}}
+        </div>{{-- /space-y-4 --}}
     </div>{{-- /.ax --}}
 @endif
 
