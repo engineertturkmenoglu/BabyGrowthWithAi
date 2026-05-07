@@ -1,16 +1,28 @@
 <div>
+@php
+    $statusBadge = [
+        'open'        => 'bg-sky-50 text-sky-700 ring-sky-600/20 dark:bg-sky-500/10 dark:text-sky-400 dark:ring-sky-500/30',
+        'in_progress' => 'bg-amber-50 text-amber-800 ring-amber-600/20 dark:bg-amber-500/10 dark:text-amber-400 dark:ring-amber-500/30',
+        'answered'    => 'bg-emerald-50 text-emerald-700 ring-emerald-600/20 dark:bg-emerald-500/10 dark:text-emerald-400 dark:ring-emerald-500/30',
+        'closed'      => 'bg-slate-100 text-slate-700 ring-slate-500/20 dark:bg-slate-500/10 dark:text-slate-400 dark:ring-slate-500/30',
+    ];
+@endphp
+
 <x-admin-shell title="Kullanıcı Yönetimi" subtitle="Kayıtlı tüm kullanıcıları yönet, admin yetkisi ver/al, detayları incele.">
 
-    <div class="space-y-5">
+    <div class="space-y-6">
+
         {{-- Flash --}}
         @if(session('admin_users_success'))
-            <div class="ax-flash ax-flash-success" x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 4000)">
+            <div x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 4000)"
+                 class="flex items-center gap-3 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800 dark:border-emerald-900/40 dark:bg-emerald-500/10 dark:text-emerald-300">
                 <svg class="h-5 w-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                 <span>{{ session('admin_users_success') }}</span>
             </div>
         @endif
         @if(session('admin_users_error'))
-            <div class="ax-flash ax-flash-error" x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 6000)">
+            <div x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 6000)"
+                 class="flex items-center gap-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-800 dark:border-red-900/40 dark:bg-red-500/10 dark:text-red-300">
                 <svg class="h-5 w-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z"/></svg>
                 <span>{{ session('admin_users_error') }}</span>
             </div>
@@ -18,28 +30,31 @@
 
         {{-- Stats --}}
         <div class="grid grid-cols-3 gap-3">
-            <div class="ax-stat">
-                <p class="ax-stat-label">Toplam</p>
-                <p class="ax-stat-value">{{ $totalCount }}</p>
-            </div>
-            <div class="ax-stat">
-                <p class="ax-stat-label">Admin</p>
-                <p class="ax-stat-value" style="color: var(--ax-primary);">{{ $adminCount }}</p>
-            </div>
-            <div class="ax-stat">
-                <p class="ax-stat-label">Bugün</p>
-                <p class="ax-stat-value" style="color: #059669;">{{ $todayCount }}</p>
-            </div>
+            @foreach([
+                ['label' => 'Toplam Kullanıcı', 'value' => $totalCount,  'iconBg' => 'bg-slate-100 text-slate-600 dark:bg-slate-500/10 dark:text-slate-300', 'icon' => 'M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z'],
+                ['label' => 'Admin',            'value' => $adminCount,  'iconBg' => 'bg-violet-50 text-violet-600 dark:bg-violet-500/10 dark:text-violet-400', 'icon' => 'M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z'],
+                ['label' => 'Bugün',            'value' => $todayCount,  'iconBg' => 'bg-emerald-50 text-emerald-600 dark:bg-emerald-500/10 dark:text-emerald-400', 'icon' => 'M12 4.5v15m7.5-7.5h-15'],
+            ] as $s)
+                <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:shadow-md dark:border-slate-800 dark:bg-slate-900">
+                    <div class="flex h-9 w-9 items-center justify-center rounded-lg {{ $s['iconBg'] }}">
+                        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="{{ $s['icon'] }}"/></svg>
+                    </div>
+                    <p class="mt-3 text-xs font-medium text-slate-500 dark:text-slate-400">{{ $s['label'] }}</p>
+                    <p class="mt-1 text-2xl font-bold tabular-nums text-slate-900 sm:text-3xl dark:text-slate-50">{{ $s['value'] }}</p>
+                </div>
+            @endforeach
         </div>
 
         {{-- Filters --}}
-        <div class="ax-card p-4 sm:p-5">
+        <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900">
             <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
                 <div class="relative flex-1">
                     <svg class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></svg>
-                    <input wire:model.live.debounce.300ms="search" type="text" placeholder="İsim veya e-posta ara..." class="ax-input pl-10">
+                    <input wire:model.live.debounce.300ms="search" type="text" placeholder="İsim veya e-posta ara…"
+                           class="block w-full rounded-xl border border-slate-200 bg-slate-50/50 py-2.5 pl-10 pr-4 text-sm text-slate-900 placeholder:text-slate-400 focus:border-violet-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-violet-500/20 dark:border-slate-700 dark:bg-slate-800/50 dark:text-slate-100 dark:focus:bg-slate-800">
                 </div>
-                <select wire:model.live="filterRole" class="ax-select sm:w-44">
+                <select wire:model.live="filterRole"
+                        class="block rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm font-medium text-slate-700 focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-500/20 sm:w-44 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
                     <option value="">Tüm Roller</option>
                     <option value="admin">Sadece Admin</option>
                     <option value="user">Sadece Kullanıcı</option>
@@ -49,53 +64,55 @@
 
         {{-- User cards --}}
         @if($users->isEmpty())
-            <div class="ax-card ax-empty">
-                <div class="ax-empty-icon">
+            <div class="flex flex-col items-center justify-center rounded-2xl border border-slate-200 bg-white px-6 py-16 text-center shadow-sm dark:border-slate-800 dark:bg-slate-900">
+                <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-100 text-slate-400 dark:bg-slate-800 dark:text-slate-500">
                     <svg class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z"/></svg>
                 </div>
-                <p class="text-base font-bold text-slate-700 dark:text-slate-200">Kullanıcı bulunamadı</p>
+                <p class="mt-4 text-base font-semibold text-slate-700 dark:text-slate-200">Kullanıcı bulunamadı</p>
                 <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">Arama veya filtreleri temizlemeyi deneyin.</p>
             </div>
         @else
             <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
                 @foreach($users as $u)
-                    <button wire:key="u-{{ $u->id }}" wire:click="openUser({{ $u->id }})" type="button" class="ax-list-item flex-col items-stretch !p-0">
-                        <div class="flex items-start gap-3 p-4">
-                            <div class="ax-avatar ax-avatar-md">
+                    <button wire:key="u-{{ $u->id }}" wire:click="openUser({{ $u->id }})" type="button"
+                            class="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white text-left shadow-sm transition hover:-translate-y-0.5 hover:border-violet-300 hover:shadow-md dark:border-slate-800 dark:bg-slate-900 dark:hover:border-violet-700">
+                        <div class="flex items-start gap-3 p-5">
+                            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-violet-500 to-indigo-600 text-base font-bold text-white shadow-sm">
                                 {{ mb_strtoupper(mb_substr($u->name, 0, 1)) }}
                             </div>
                             <div class="min-w-0 flex-1">
                                 <div class="flex items-center gap-2">
-                                    <p class="truncate text-sm font-bold text-slate-900 dark:text-slate-100">{{ $u->name }}</p>
+                                    <p class="truncate text-sm font-semibold text-slate-900 dark:text-slate-100">{{ $u->name }}</p>
                                     @if($u->is_admin)
-                                        <span class="ax-badge ax-badge-violet">Admin</span>
+                                        <span class="rounded-full bg-violet-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-violet-700 dark:bg-violet-500/20 dark:text-violet-300">Admin</span>
                                     @endif
                                     @if($u->id === auth()->id())
-                                        <span class="ax-badge ax-badge-emerald">Sen</span>
+                                        <span class="rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300">Sen</span>
                                     @endif
                                 </div>
                                 <p class="mt-0.5 truncate text-xs text-slate-500 dark:text-slate-400">{{ $u->email }}</p>
                             </div>
+                            <svg class="hidden h-4 w-4 text-slate-300 transition-transform group-hover:translate-x-0.5 group-hover:text-violet-500 sm:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
                         </div>
-                        <div class="grid grid-cols-3 divide-x divide-slate-100 border-t border-slate-100 bg-slate-50/60 px-1 py-2 text-center dark:divide-slate-800 dark:border-slate-800 dark:bg-slate-900/40">
+                        <div class="grid grid-cols-3 divide-x divide-slate-100 border-t border-slate-100 bg-slate-50/40 px-1 py-3 text-center dark:divide-slate-800 dark:border-slate-800 dark:bg-slate-800/30">
                             <div>
-                                <p class="text-xs font-bold tabular-nums text-slate-700 dark:text-slate-200">{{ $u->babies_count }}</p>
-                                <p class="text-[10px] font-medium text-slate-400">Bebek</p>
+                                <p class="text-sm font-bold tabular-nums text-slate-900 dark:text-slate-100">{{ $u->babies_count }}</p>
+                                <p class="mt-0.5 text-[10px] font-medium uppercase tracking-wider text-slate-400">Bebek</p>
                             </div>
                             <div>
-                                <p class="text-xs font-bold tabular-nums text-slate-700 dark:text-slate-200">{{ $u->support_tickets_count }}</p>
-                                <p class="text-[10px] font-medium text-slate-400">Talep</p>
+                                <p class="text-sm font-bold tabular-nums text-slate-900 dark:text-slate-100">{{ $u->support_tickets_count }}</p>
+                                <p class="mt-0.5 text-[10px] font-medium uppercase tracking-wider text-slate-400">Talep</p>
                             </div>
                             <div>
-                                <p class="text-xs font-bold tabular-nums text-slate-700 dark:text-slate-200">{{ $u->created_at->format('d M') }}</p>
-                                <p class="text-[10px] font-medium text-slate-400">Üye</p>
+                                <p class="text-sm font-bold tabular-nums text-slate-900 dark:text-slate-100">{{ $u->created_at->format('d M') }}</p>
+                                <p class="mt-0.5 text-[10px] font-medium uppercase tracking-wider text-slate-400">Üye</p>
                             </div>
                         </div>
                     </button>
                 @endforeach
             </div>
 
-            <div class="ax-card px-4 py-3">
+            <div class="rounded-2xl border border-slate-200 bg-white px-4 py-3 shadow-sm dark:border-slate-800 dark:bg-slate-900">
                 {{ $users->links() }}
             </div>
         @endif
@@ -106,57 +123,65 @@
 <x-admin-modal wire="showDetailModal" maxWidth="lg">
     @if($activeUser)
         <div class="flex items-start gap-4">
-            <div class="ax-avatar ax-avatar-xl">
+            <div class="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-500 to-indigo-600 text-2xl font-bold text-white shadow-md">
                 {{ mb_strtoupper(mb_substr($activeUser->name, 0, 1)) }}
             </div>
             <div class="min-w-0 flex-1">
                 <div class="flex flex-wrap items-center gap-2">
-                    <h3 class="truncate text-xl font-black text-slate-900 dark:text-slate-50">{{ $activeUser->name }}</h3>
+                    <h3 class="truncate text-xl font-bold text-slate-900 dark:text-slate-50">{{ $activeUser->name }}</h3>
                     @if($activeUser->is_admin)
-                        <span class="ax-badge ax-badge-violet">Admin</span>
+                        <span class="rounded-full bg-violet-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-violet-700 dark:bg-violet-500/20 dark:text-violet-300">Admin</span>
                     @endif
                 </div>
                 <p class="mt-0.5 truncate text-sm text-slate-500 dark:text-slate-400">{{ $activeUser->email }}</p>
-                <p class="mt-2 text-xs text-slate-400 dark:text-slate-500">
+                <p class="mt-2 flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
+                    <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25"/></svg>
                     Üye: {{ $activeUser->created_at->format('d M Y') }}
-                    @if($activeUser->email_verified_at) • Doğrulandı @else • <span class="text-amber-600 dark:text-amber-400">E-posta doğrulanmadı</span> @endif
+                    @if($activeUser->email_verified_at)
+                        <span class="ml-2 inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400">
+                            <svg class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+                            Doğrulandı
+                        </span>
+                    @else
+                        <span class="ml-2 text-amber-600 dark:text-amber-400">E-posta doğrulanmadı</span>
+                    @endif
                 </p>
             </div>
         </div>
 
         {{-- Stats --}}
-        <div class="mt-5 grid grid-cols-3 gap-2">
-            <div class="ax-card-soft p-3 text-center">
-                <p class="text-xl font-black tabular-nums text-slate-900 dark:text-slate-100">{{ $userBabies->count() }}</p>
-                <p class="text-[10px] font-bold uppercase tracking-wide text-slate-400">Bebek</p>
+        <div class="mt-6 grid grid-cols-3 gap-3">
+            <div class="rounded-xl border border-slate-100 bg-slate-50/60 p-4 text-center dark:border-slate-800 dark:bg-slate-800/40">
+                <p class="text-2xl font-bold tabular-nums text-slate-900 dark:text-slate-50">{{ $userBabies->count() }}</p>
+                <p class="mt-0.5 text-[10px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Bebek</p>
             </div>
-            <div class="ax-card-soft p-3 text-center">
-                <p class="text-xl font-black tabular-nums text-slate-900 dark:text-slate-100">{{ $userTickets->count() }}</p>
-                <p class="text-[10px] font-bold uppercase tracking-wide text-slate-400">Talep</p>
+            <div class="rounded-xl border border-slate-100 bg-slate-50/60 p-4 text-center dark:border-slate-800 dark:bg-slate-800/40">
+                <p class="text-2xl font-bold tabular-nums text-slate-900 dark:text-slate-50">{{ $userTickets->count() }}</p>
+                <p class="mt-0.5 text-[10px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Talep</p>
             </div>
-            <div class="ax-card-soft p-3 text-center">
-                <p class="text-xs font-bold tabular-nums text-slate-700 dark:text-slate-200">{{ $activeUser->locale ?? '—' }}</p>
-                <p class="text-[10px] font-bold uppercase tracking-wide text-slate-400">Locale</p>
+            <div class="rounded-xl border border-slate-100 bg-slate-50/60 p-4 text-center dark:border-slate-800 dark:bg-slate-800/40">
+                <p class="text-base font-bold tabular-nums text-slate-700 dark:text-slate-200">{{ $activeUser->locale ?? '—' }}</p>
+                <p class="mt-1 text-[10px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Locale</p>
             </div>
         </div>
 
         {{-- Babies --}}
-        <div class="mt-5">
-            <h4 class="mb-2 text-xs font-black uppercase tracking-wider text-slate-500 dark:text-slate-400">Bebekler</h4>
+        <div class="mt-6">
+            <h4 class="mb-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400">Bebekler</h4>
             @if($userBabies->isEmpty())
-                <p class="ax-card-soft p-4 text-center text-xs text-slate-400">Henüz bebek profili yok.</p>
+                <p class="rounded-xl border border-slate-100 bg-slate-50/60 px-4 py-3 text-center text-xs text-slate-400 dark:border-slate-800 dark:bg-slate-800/40 dark:text-slate-500">Henüz bebek profili yok.</p>
             @else
                 <div class="space-y-2">
                     @foreach($userBabies as $baby)
-                        <div class="ax-card-soft flex items-center gap-3 p-3">
-                            <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-pink-400 to-rose-500 text-xs font-black text-white">
+                        <div class="flex items-center gap-3 rounded-xl border border-slate-100 bg-slate-50/60 p-3 dark:border-slate-800 dark:bg-slate-800/40">
+                            <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-pink-400 to-rose-500 text-xs font-bold text-white shadow-sm">
                                 {{ mb_strtoupper(mb_substr($baby->name, 0, 1)) }}
                             </div>
                             <div class="min-w-0 flex-1">
-                                <p class="truncate text-sm font-bold text-slate-800 dark:text-slate-100">{{ $baby->name }}</p>
+                                <p class="truncate text-sm font-semibold text-slate-900 dark:text-slate-100">{{ $baby->name }}</p>
                                 <p class="text-[11px] text-slate-500 dark:text-slate-400">
                                     {{ $baby->birth_date?->format('d M Y') ?? '—' }}
-                                    @if($baby->gender) • {{ $baby->gender === 'female' ? 'Kız' : ($baby->gender === 'male' ? 'Erkek' : $baby->gender) }} @endif
+                                    @if($baby->gender) &middot; {{ $baby->gender === 'female' ? 'Kız' : ($baby->gender === 'male' ? 'Erkek' : $baby->gender) }} @endif
                                 </p>
                             </div>
                         </div>
@@ -166,25 +191,29 @@
         </div>
 
         {{-- Tickets --}}
-        <div class="mt-5">
-            <div class="mb-2 flex items-center justify-between">
-                <h4 class="text-xs font-black uppercase tracking-wider text-slate-500 dark:text-slate-400">Destek Talepleri</h4>
+        <div class="mt-6">
+            <div class="mb-2.5 flex items-center justify-between">
+                <h4 class="text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400">Destek Talepleri</h4>
                 @if($userTickets->isNotEmpty())
-                    <a href="{{ route('admin.support.index', ['q' => $activeUser->email]) }}" class="text-xs font-bold text-violet-600 hover:text-violet-500 dark:text-violet-400">Tümü →</a>
+                    <a href="{{ route('admin.support.index', ['q' => $activeUser->email]) }}" class="inline-flex items-center gap-1 text-xs font-semibold text-violet-600 hover:text-violet-500 dark:text-violet-400">
+                        Tümü
+                        <svg class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
+                    </a>
                 @endif
             </div>
             @if($userTickets->isEmpty())
-                <p class="ax-card-soft p-4 text-center text-xs text-slate-400">Henüz destek talebi yok.</p>
+                <p class="rounded-xl border border-slate-100 bg-slate-50/60 px-4 py-3 text-center text-xs text-slate-400 dark:border-slate-800 dark:bg-slate-800/40 dark:text-slate-500">Henüz destek talebi yok.</p>
             @else
                 <div class="space-y-2">
                     @foreach($userTickets as $t)
-                        <a href="{{ route('admin.support.index', ['ticket' => $t->id]) }}" class="ax-card-soft flex items-center gap-3 p-3 transition hover:border-violet-300 dark:hover:border-violet-700">
-                            <span class="font-mono text-[11px] font-bold text-slate-400">#{{ $t->id }}</span>
+                        <a href="{{ route('admin.support.index', ['ticket' => $t->id]) }}"
+                           class="flex items-center gap-3 rounded-xl border border-slate-100 bg-slate-50/60 p-3 transition hover:border-violet-300 hover:bg-violet-50/40 dark:border-slate-800 dark:bg-slate-800/40 dark:hover:border-violet-700 dark:hover:bg-violet-500/5">
+                            <span class="font-mono text-[11px] font-semibold text-slate-400">#{{ $t->id }}</span>
                             <div class="min-w-0 flex-1">
                                 <p class="truncate text-sm font-semibold text-slate-700 dark:text-slate-200">{{ $t->subject }}</p>
-                                <p class="text-[11px] text-slate-400">{{ $t->created_at->diffForHumans() }} • {{ $t->replies_count }} yanıt</p>
+                                <p class="text-[11px] text-slate-500 dark:text-slate-400">{{ $t->created_at->diffForHumans() }} &middot; {{ $t->replies_count }} yanıt</p>
                             </div>
-                            <span class="ax-badge ax-badge-{{ $t->status === 'open' ? 'sky' : ($t->status === 'in_progress' ? 'amber' : ($t->status === 'answered' ? 'emerald' : 'slate')) }}">
+                            <span class="inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-semibold ring-1 ring-inset {{ $statusBadge[$t->status] ?? '' }}">
                                 {{ $t->statusLabel() }}
                             </span>
                         </a>
@@ -195,13 +224,15 @@
     @endif
 
     <x-slot:footer>
-        <button type="button" @click="open = false" class="ax-btn ax-btn-secondary">Kapat</button>
+        <button type="button" @click="open = false" class="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700">Kapat</button>
         @if($activeUser && $activeUser->id !== auth()->id())
-            <button wire:click="askDeleteUser({{ $activeUser?->id }})" type="button" class="ax-btn ax-btn-danger">
+            <button wire:click="askDeleteUser({{ $activeUser?->id }})" type="button"
+                    class="inline-flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-2 text-sm font-semibold text-red-700 transition hover:bg-red-100 dark:border-red-900/40 dark:bg-red-500/10 dark:text-red-400 dark:hover:bg-red-500/20">
                 <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79"/></svg>
                 Sil
             </button>
-            <button wire:click="askToggleAdmin({{ $activeUser?->id }})" type="button" class="ax-btn ax-btn-primary">
+            <button wire:click="askToggleAdmin({{ $activeUser?->id }})" type="button"
+                    class="inline-flex items-center gap-2 rounded-xl bg-violet-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-violet-500">
                 {{ $activeUser?->is_admin ? 'Admin Yetkisini Kaldır' : 'Admin Yap' }}
             </button>
         @endif
@@ -210,31 +241,31 @@
 
 {{-- Confirm: Toggle Admin --}}
 <x-admin-modal wire="showConfirmAdmin" maxWidth="sm">
-    <div class="text-center">
-        <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-violet-100 text-violet-600 dark:bg-violet-900/30 dark:text-violet-400">
-            <svg class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+    <div class="py-2 text-center">
+        <div class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-violet-100 text-violet-600 dark:bg-violet-500/10 dark:text-violet-400">
+            <svg class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
         </div>
-        <h3 class="mt-4 text-lg font-black text-slate-900 dark:text-slate-50">Yetki Değişikliği</h3>
-        <p class="mt-2 text-sm text-slate-500 dark:text-slate-400">{{ $pendingActionLabel }}</p>
+        <h3 class="text-lg font-bold text-slate-900 dark:text-slate-50">Yetki Değişikliği</h3>
+        <p class="mt-2 text-sm leading-6 text-slate-500 dark:text-slate-400">{{ $pendingActionLabel }}</p>
     </div>
     <x-slot:footer>
-        <button type="button" @click="open = false" class="ax-btn ax-btn-secondary">İptal</button>
-        <button wire:click="confirmToggleAdmin" type="button" class="ax-btn ax-btn-primary">Onayla</button>
+        <button type="button" @click="open = false" class="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700">İptal</button>
+        <button wire:click="confirmToggleAdmin" type="button" class="inline-flex items-center gap-2 rounded-xl bg-violet-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-violet-500">Onayla</button>
     </x-slot:footer>
 </x-admin-modal>
 
 {{-- Confirm: Delete --}}
 <x-admin-modal wire="showConfirmDelete" maxWidth="sm">
-    <div class="text-center">
-        <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-red-100 text-red-600 dark:bg-red-900/30 dark:text-red-400">
-            <svg class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z"/></svg>
+    <div class="py-2 text-center">
+        <div class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-red-100 text-red-600 dark:bg-red-500/10 dark:text-red-400">
+            <svg class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79"/></svg>
         </div>
-        <h3 class="mt-4 text-lg font-black text-slate-900 dark:text-slate-50">Kullanıcıyı Sil</h3>
-        <p class="mt-2 text-sm text-slate-500 dark:text-slate-400">{{ $pendingActionLabel }}</p>
+        <h3 class="text-lg font-bold text-slate-900 dark:text-slate-50">Kullanıcıyı Sil</h3>
+        <p class="mt-2 text-sm leading-6 text-slate-500 dark:text-slate-400">{{ $pendingActionLabel }}</p>
     </div>
     <x-slot:footer>
-        <button type="button" @click="open = false" class="ax-btn ax-btn-secondary">İptal</button>
-        <button wire:click="confirmDeleteUser" type="button" class="ax-btn" style="background: #dc2626; color: #fff;">Evet, Sil</button>
+        <button type="button" @click="open = false" class="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700">İptal</button>
+        <button wire:click="confirmDeleteUser" type="button" class="inline-flex items-center gap-2 rounded-xl bg-red-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-red-500">Evet, Sil</button>
     </x-slot:footer>
 </x-admin-modal>
 </div>
