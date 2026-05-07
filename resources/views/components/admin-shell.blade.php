@@ -66,23 +66,30 @@
             letter-spacing: -0.03em;
             line-height: 1.15;
             color: rgb(15, 23, 42);
-            background: linear-gradient(120deg, rgb(15, 23, 42) 0%, rgb(51, 65, 85) 45%, rgb(91, 33, 182) 100%);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
         }
         .dark .ap-admin-title {
-            background: linear-gradient(120deg, rgb(248, 250, 252) 0%, rgb(203, 213, 225) 40%, rgb(196, 181, 253) 100%);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
+            color: rgb(248, 250, 252);
+        }
+        @supports ((-webkit-background-clip: text) or (background-clip: text)) {
+            .ap-admin-title {
+                background: linear-gradient(120deg, rgb(15, 23, 42) 0%, rgb(51, 65, 85) 45%, rgb(91, 33, 182) 100%);
+                -webkit-background-clip: text;
+                background-clip: text;
+                color: transparent;
+            }
+            .dark .ap-admin-title {
+                background: linear-gradient(120deg, rgb(248, 250, 252) 0%, rgb(203, 213, 225) 40%, rgb(196, 181, 253) 100%);
+                -webkit-background-clip: text;
+                background-clip: text;
+                color: transparent;
+            }
         }
 
         /* Elevate common admin “card” patterns used across Livewire views */
         .ap-admin .rounded-2xl.border.border-slate-200.bg-white.shadow-sm,
         .ap-admin .rounded-2xl.border.border-slate-200.bg-white {
             background: linear-gradient(165deg, rgba(255, 255, 255, 0.98) 0%, rgba(248, 250, 252, 0.92) 100%) !important;
-            border-color: rgba(226, 232, 240, 0.95) !important;
+            border-color: rgb(203 213 225) !important;
             box-shadow:
                 0 1px 0 rgba(255, 255, 255, 0.7) inset,
                 0 14px 40px -18px rgba(15, 23, 42, 0.18),
@@ -117,7 +124,7 @@
         /* Chat thread panel (support detail — class on wrapper) */
         .ap-admin .ap-thread-surface {
             background: linear-gradient(180deg, rgba(248, 250, 252, 0.85) 0%, rgba(241, 245, 249, 0.5) 100%) !important;
-            border-color: rgba(226, 232, 240, 0.95) !important;
+            border-color: rgb(203 213 225) !important;
             box-shadow:
                 inset 0 1px 0 rgba(255, 255, 255, 0.65),
                 0 12px 36px -24px rgba(15, 23, 42, 0.2) !important;

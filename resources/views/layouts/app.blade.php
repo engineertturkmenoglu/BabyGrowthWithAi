@@ -25,6 +25,8 @@
         @vite(['resources/css/app.css', 'resources/js/app.js'])
 
         @livewireStyles
+        {{-- Destek Merkezi & ax-* bileşen stilleri (kart / form / rozet tasarımı) --}}
+        <x-ax-styles />
     </head>
     <body class="app-mesh h-full font-sans antialiased text-slate-900 dark:text-white overflow-x-hidden" x-data="{ sidebarOpen: false }">
         <div class="pointer-events-none fixed inset-0 overflow-hidden" aria-hidden="true">

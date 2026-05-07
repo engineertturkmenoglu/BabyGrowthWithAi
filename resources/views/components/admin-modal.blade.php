@@ -68,16 +68,24 @@
             font-weight: 800;
             letter-spacing: -0.03em;
             line-height: 1.2;
-            background: linear-gradient(120deg, rgb(15, 23, 42) 0%, rgb(51, 65, 85) 48%, rgb(91, 33, 182) 100%);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
+            color: rgb(15, 23, 42);
         }
         .dark .ap-modal-title {
-            background: linear-gradient(120deg, rgb(248, 250, 252) 0%, rgb(203, 213, 225) 42%, rgb(196, 181, 253) 100%);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
+            color: rgb(248, 250, 252);
+        }
+        @supports ((-webkit-background-clip: text) or (background-clip: text)) {
+            .ap-modal-title {
+                background: linear-gradient(120deg, rgb(15, 23, 42) 0%, rgb(51, 65, 85) 48%, rgb(91, 33, 182) 100%);
+                -webkit-background-clip: text;
+                background-clip: text;
+                color: transparent;
+            }
+            .dark .ap-modal-title {
+                background: linear-gradient(120deg, rgb(248, 250, 252) 0%, rgb(203, 213, 225) 42%, rgb(196, 181, 253) 100%);
+                -webkit-background-clip: text;
+                background-clip: text;
+                color: transparent;
+            }
         }
 
         .ap-modal-footer {

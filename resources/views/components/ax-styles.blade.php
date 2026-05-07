@@ -4,12 +4,12 @@
     .ax {
         --ax-bg: #f8fafc;
         --ax-surface: #ffffff;
-        --ax-surface-soft: #f8fafc;
-        --ax-border: #e2e8f0;
-        --ax-border-strong: #cbd5e1;
+        --ax-surface-soft: #f1f5f9;
+        --ax-border: #cbd5e1;
+        --ax-border-strong: #94a3b8;
         --ax-text: #0f172a;
-        --ax-muted: #64748b;
-        --ax-subtle: #94a3b8;
+        --ax-muted: #475569;
+        --ax-subtle: #64748b;
         --ax-primary: #7c3aed;
         --ax-primary-soft: #f5f3ff;
         --ax-primary-strong: #6d28d9;
@@ -39,7 +39,7 @@
 
     .ax-card {
         background: var(--ax-surface);
-        border: 1px solid var(--ax-border);
+        border: 1px solid var(--ax-border-strong);
         border-radius: 20px;
         box-shadow: var(--ax-shadow-md);
     }
@@ -112,13 +112,14 @@
         width: 100%;
         background: var(--ax-surface);
         color: var(--ax-text);
-        border: 1px solid var(--ax-border);
+        border: 1px solid var(--ax-border-strong);
         border-radius: 12px;
         padding: 10px 14px;
         font-size: 14px;
         line-height: 1.4;
         transition: border-color .15s ease, box-shadow .15s ease;
         min-height: 42px;
+        box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.04);
     }
     .ax-textarea { resize: vertical; min-height: 96px; padding-top: 12px; }
     .ax-input:focus, .ax-select:focus, .ax-textarea:focus {
@@ -143,7 +144,18 @@
         font-size: 11px; font-weight: 700; line-height: 1;
         white-space: nowrap;
     }
-    .ax-badge-dot { width: 6px; height: 6px; border-radius: 999px; }
+    .ax-badge-dot {
+        width: 6px; height: 6px; border-radius: 999px;
+        flex-shrink: 0;
+        box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.85);
+    }
+    /* Tailwind JIT dinamik sınıfları kullanılmıyor; durum rozeti için sabit renkler */
+    .ax-dot-sky { background-color: rgb(14, 165, 233); }
+    .ax-dot-amber { background-color: rgb(245, 158, 11); }
+    .ax-dot-emerald { background-color: rgb(16, 185, 129); }
+    .ax-dot-slate { background-color: rgb(100, 116, 139); }
+    .ax-dot-blue { background-color: rgb(59, 130, 246); }
+    .ax-dot-red { background-color: rgb(239, 68, 68); }
 
     .ax-badge-violet { background: rgba(124,58,237,.10); color: #6d28d9; }
     .ax-badge-sky { background: rgba(14,165,233,.10); color: #0369a1; }
@@ -194,7 +206,7 @@
     .ax-list-item {
         display: flex; align-items: center; gap: 12px;
         padding: 14px 16px;
-        border: 1px solid var(--ax-border);
+        border: 1px solid var(--ax-border-strong);
         background: var(--ax-surface);
         border-radius: 16px;
         transition: all .15s ease;
@@ -298,6 +310,27 @@
     .ax-scroll::-webkit-scrollbar-track { background: transparent; }
     .ax-scroll::-webkit-scrollbar-thumb { background: var(--ax-border-strong); border-radius: 999px; }
     .ax-scroll::-webkit-scrollbar-thumb:hover { background: var(--ax-muted); }
+
+    /* Destek akışı: bölüm başlıkları (açık arka planlarda kenar görünür) */
+    .ax-support-section-head {
+        border-bottom: 2px solid var(--ax-border-strong);
+        background: linear-gradient(90deg, rgba(245, 243, 255, 0.95) 0%, rgba(241, 245, 249, 0.9) 45%, rgba(248, 250, 252, 0.98) 100%);
+    }
+    .dark .ax-support-section-head {
+        border-bottom-color: #475569;
+        background: linear-gradient(90deg, rgba(76, 29, 149, 0.18) 0%, rgba(15, 23, 42, 0.72) 50%, rgba(15, 23, 42, 0.92) 100%);
+    }
+
+    .ax-support-reply-box {
+        border: 2px solid var(--ax-border-strong);
+        border-radius: 14px;
+        background: var(--ax-surface);
+        overflow: hidden;
+        box-shadow: var(--ax-shadow-sm);
+    }
+    .dark .ax-support-reply-box {
+        border-color: #475569;
+    }
 
     [x-cloak] { display: none !important; }
 </style>

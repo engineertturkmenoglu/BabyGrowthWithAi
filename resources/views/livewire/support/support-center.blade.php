@@ -24,7 +24,7 @@
     @if($view === 'list')
         <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
-                <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Destek Merkezi</p>
+                <p class="text-[11px] font-semibold uppercase tracking-wide text-slate-600 dark:text-slate-400">Destek Merkezi</p>
                 <h2 class="mt-0.5 text-2xl font-black tracking-tight text-slate-900 dark:text-white">Destek Taleplerim</h2>
             </div>
             <button wire:click="$set('view','create')" type="button" class="ax-btn ax-btn-primary">
@@ -57,7 +57,7 @@
                             <div class="flex flex-wrap items-center gap-1.5">
                                 <p class="truncate text-sm font-bold text-slate-900 dark:text-slate-100">{{ $ticket->subject }}</p>
                                 <span class="ax-badge ax-badge-{{ $sTone }}">
-                                    <span class="ax-badge-dot bg-{{ $sTone }}-500"></span>
+                                    <span class="ax-badge-dot ax-dot-{{ $sTone }}" aria-hidden="true"></span>
                                     {{ $statusLabels[$ticket->status] }}
                                 </span>
                                 @if($ticket->priority !== 'normal')
@@ -67,13 +67,13 @@
                                     <span class="ax-badge ax-badge-emerald">Yeni yanıt</span>
                                 @endif
                             </div>
-                            <p class="mt-1.5 line-clamp-1 text-xs text-slate-500 dark:text-slate-400">{{ $ticket->message }}</p>
+                            <p class="mt-1 line-clamp-1 text-xs font-medium text-slate-600 dark:text-slate-300">{{ $ticket->message }}</p>
                             <p class="mt-1 text-[11px] text-slate-400">
                                 {{ $ticket->created_at->diffForHumans() }}
                                 @if(($ticket->replies_count ?? 0) > 0) • {{ $ticket->replies_count }} yanıt @endif
                             </p>
                         </div>
-                        <svg class="hidden h-4 w-4 text-slate-300 sm:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
+                        <svg class="hidden h-4 w-4 text-slate-500 sm:block dark:text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
                     </button>
                 @endforeach
             </div>
@@ -85,16 +85,17 @@
                 <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5"/></svg>
             </button>
             <div>
-                <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Destek Merkezi</p>
+                <p class="text-[11px] font-semibold uppercase tracking-wide text-slate-600 dark:text-slate-400">Destek Merkezi</p>
                 <h2 class="mt-0.5 text-xl font-black text-slate-900 dark:text-white">Yeni Destek Talebi</h2>
             </div>
         </div>
 
         <div class="ax-card overflow-hidden">
-            <div class="border-b border-slate-100 bg-slate-50 px-5 py-3 dark:border-slate-800 dark:bg-slate-900/40">
-                <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Talep Formu</p>
+            <div class="ax-support-section-head px-5 py-3.5">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">Talep Formu</p>
+                <p class="mt-0.5 text-xs font-medium text-slate-700 dark:text-slate-400">Konu ve mesajınız ekibimize iletilir; yanıtları bu sayfadan takip edersiniz.</p>
             </div>
-            <div class="space-y-4 p-5">
+            <div class="space-y-5 p-5 md:p-6">
                 <div>
                     <label class="ax-label">Konu <span class="text-red-500">*</span></label>
                     <input wire:model="subject" type="text" placeholder="Talebinizin konusunu kısaca yazın…" class="ax-input">
@@ -106,10 +107,10 @@
                     <div class="grid grid-cols-2 gap-2 sm:grid-cols-4">
                         @foreach(['low' => 'Düşük', 'normal' => 'Normal', 'high' => 'Yüksek', 'urgent' => 'Acil'] as $val => $label)
                             <button type="button" wire:click="$set('priority','{{ $val }}')"
-                                    class="rounded-xl border px-3 py-2.5 text-xs font-bold transition
+                                    class="rounded-xl border-2 px-3 py-2.5 text-xs font-bold transition
                                         {{ $priority === $val
-                                            ? 'border-violet-400 bg-violet-50 text-violet-700 ring-2 ring-violet-200 dark:border-violet-500 dark:bg-violet-900/30 dark:text-violet-300 dark:ring-violet-900/40'
-                                            : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800/50 dark:text-slate-300 dark:hover:bg-slate-800' }}">
+                                            ? 'border-violet-500 bg-violet-50 text-violet-900 ring-2 ring-violet-300 dark:border-violet-400 dark:bg-violet-950/40 dark:text-violet-200 dark:ring-violet-800/50'
+                                            : 'border-slate-300 bg-slate-50 text-slate-800 hover:border-slate-400 hover:bg-white dark:border-slate-600 dark:bg-slate-900/40 dark:text-slate-200 dark:hover:bg-slate-800' }}">
                                 {{ $label }}
                             </button>
                         @endforeach
@@ -122,7 +123,7 @@
                     @error('message')<p class="ax-error">{{ $message }}</p>@enderror
                 </div>
 
-                <div class="flex items-center justify-end gap-2 border-t border-slate-100 pt-4 dark:border-slate-800">
+                <div class="flex items-center justify-end gap-2 border-t-2 border-slate-200 pt-5 dark:border-slate-700">
                     <button wire:click="goBack" type="button" class="ax-btn ax-btn-secondary">İptal</button>
                     <button wire:click="createTicket" type="button" class="ax-btn ax-btn-primary">
                         <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5"/></svg>
@@ -143,7 +144,7 @@
                 <div class="flex flex-wrap items-center gap-2">
                     <span class="font-mono text-[11px] font-bold text-slate-400">#{{ $activeTicket->id }}</span>
                     <span class="ax-badge ax-badge-{{ $sTone }}">
-                        <span class="ax-badge-dot bg-{{ $sTone }}-500"></span>
+                        <span class="ax-badge-dot ax-dot-{{ $sTone }}" aria-hidden="true"></span>
                         {{ $statusLabels[$activeTicket->status] }}
                     </span>
                 </div>
@@ -153,7 +154,7 @@
 
         {{-- Original message --}}
         <div class="ax-card overflow-hidden">
-            <div class="flex items-center gap-3 border-b border-slate-100 bg-slate-50 px-5 py-3 dark:border-slate-800 dark:bg-slate-900/40">
+            <div class="ax-support-section-head flex items-center gap-3 px-5 py-3.5">
                 <div class="ax-avatar ax-avatar-sm">{{ mb_strtoupper(mb_substr(auth()->user()->name, 0, 1)) }}</div>
                 <div>
                     <p class="text-sm font-bold text-slate-800 dark:text-slate-100">{{ auth()->user()->name }}</p>
@@ -168,8 +169,8 @@
         {{-- Replies --}}
         @foreach($replies as $reply)
             @php $isAdmin = $reply->is_admin; @endphp
-            <div class="ax-card overflow-hidden {{ $isAdmin ? 'ring-1 ring-violet-200 dark:ring-violet-800/40' : '' }}">
-                <div class="flex items-center gap-3 border-b px-5 py-3 {{ $isAdmin ? 'border-violet-100 bg-violet-50 dark:border-violet-900/40 dark:bg-violet-900/15' : 'border-slate-100 bg-slate-50 dark:border-slate-800 dark:bg-slate-900/40' }}">
+            <div class="ax-card overflow-hidden {{ $isAdmin ? 'ring-2 ring-violet-300 dark:ring-violet-700/50' : '' }}">
+                <div class="flex items-center gap-3 border-b-2 px-5 py-3.5 {{ $isAdmin ? 'border-violet-200 bg-violet-100/80 dark:border-violet-800 dark:bg-violet-950/35' : 'border-slate-200 ax-support-section-head dark:border-slate-600' }}">
                     <div class="ax-avatar ax-avatar-sm">{{ $isAdmin ? 'A' : mb_strtoupper(mb_substr(auth()->user()->name, 0, 1)) }}</div>
                     <div>
                         <div class="flex items-center gap-2">
@@ -188,14 +189,15 @@
         @endforeach
 
         @if($activeTicket->status !== 'closed')
-            <div class="ax-card overflow-hidden">
-                <div class="border-b border-slate-100 bg-slate-50 px-5 py-3 dark:border-slate-800 dark:bg-slate-900/40">
-                    <p class="text-sm font-bold text-slate-800 dark:text-slate-100">Yanıtla</p>
+            <div class="ax-support-reply-box">
+                <div class="border-b-2 border-slate-200 bg-gradient-to-r from-violet-50 to-slate-50 px-5 py-3.5 dark:border-slate-600 dark:from-violet-950/30 dark:to-slate-900/50">
+                    <p class="text-sm font-bold text-slate-900 dark:text-slate-100">Yanıtınızı yazın</p>
+                    <p class="mt-0.5 text-xs font-medium text-slate-600 dark:text-slate-400">Mesajınız destek ekibine gider.</p>
                 </div>
-                <div class="p-5">
-                    <textarea wire:model="replyMessage" rows="4" placeholder="Mesajınızı yazın…" class="ax-textarea"></textarea>
+                <div class="space-y-3 p-5 md:p-6">
+                    <textarea wire:model="replyMessage" rows="5" placeholder="Buraya yazın…" class="ax-textarea min-h-[140px]"></textarea>
                     @error('replyMessage')<p class="ax-error">{{ $message }}</p>@enderror
-                    <div class="mt-4 flex items-center justify-between gap-2 border-t border-slate-100 pt-4 dark:border-slate-800">
+                    <div class="flex items-center justify-between gap-2 border-t-2 border-slate-200 pt-4 dark:border-slate-600">
                         <button wire:click="askClose" type="button" class="ax-btn ax-btn-sm ax-btn-secondary">Talebi Kapat</button>
                         <button wire:click="sendReply" type="button" class="ax-btn ax-btn-primary">
                             <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5"/></svg>
@@ -223,7 +225,7 @@
             <svg class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 9.75l4.5 4.5m0-4.5l-4.5 4.5M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
         </div>
         <h3 class="mt-4 text-lg font-black text-slate-900 dark:text-slate-50">Talebi Kapat</h3>
-        <p class="mt-2 text-sm text-slate-500 dark:text-slate-400">Talebi kapatmak istediğinize emin misiniz? Sonradan yeniden açabilirsiniz.</p>
+        <p class="mt-2 text-sm leading-relaxed text-slate-700 dark:text-slate-400">Talebi kapatmak istediğinize emin misiniz? Sonradan yeniden açabilirsiniz.</p>
     </div>
     <x-slot:footer>
         <button type="button" @click="open = false" class="ax-btn ax-btn-secondary">İptal</button>
@@ -238,7 +240,7 @@
             <svg class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7"/></svg>
         </div>
         <h3 class="mt-4 text-lg font-black text-slate-900 dark:text-slate-50">Yeniden Aç</h3>
-        <p class="mt-2 text-sm text-slate-500 dark:text-slate-400">Talep tekrar açık duruma getirilecek.</p>
+        <p class="mt-2 text-sm leading-relaxed text-slate-700 dark:text-slate-400">Talep tekrar açık duruma getirilecek.</p>
     </div>
     <x-slot:footer>
         <button type="button" @click="open = false" class="ax-btn ax-btn-secondary">İptal</button>

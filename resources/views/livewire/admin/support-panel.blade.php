@@ -163,27 +163,42 @@
 @elseif($view === 'detail' && $activeTicket)
     @php
         $dot = $statusDot[$activeTicket->status] ?? 'bg-slate-400';
+        $subtitle = '#'.$activeTicket->id.' · '.\Illuminate\Support\Str::limit($activeTicket->subject, 120);
     @endphp
 
-    <div class="space-y-4">
-
-        {{-- Compact header --}}
-        <div class="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+    <x-admin-shell title="Talep Detayı" :subtitle="$subtitle">
+        <x-slot:actions>
             <button wire:click="goBack" type="button"
-                    class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 shadow-sm transition hover:bg-slate-50 hover:text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700">
+                    class="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700">
                 <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5"/></svg>
+                Listeye Dön
             </button>
+        </x-slot:actions>
+
+        <div class="space-y-4">
+
+        {{-- Kullanıcı özeti --}}
+        <div class="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm dark:border-slate-800 dark:bg-slate-900">
             <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-slate-600 to-slate-800 text-sm font-bold text-white shadow-sm">
                 {{ mb_strtoupper(mb_substr($activeTicket->user->name, 0, 1)) }}
             </div>
             <div class="min-w-0 flex-1">
-                <div class="flex items-center gap-2">
+                <div class="flex flex-wrap items-center gap-2">
                     <p class="truncate text-sm font-bold text-slate-900 dark:text-slate-100">{{ $activeTicket->user->name }}</p>
-                    <span class="font-mono text-[11px] text-slate-400">#{{ $activeTicket->id }}</span>
+                    <span class="font-mono text-[11px] font-semibold text-slate-500 dark:text-slate-400">#{{ $activeTicket->id }}</span>
                 </div>
-                <p class="truncate text-xs text-slate-500 dark:text-slate-400">{{ $activeTicket->subject }}</p>
+                <p class="truncate text-xs text-slate-600 dark:text-slate-400">{{ $activeTicket->user->email }}</p>
+                <div class="mt-2 flex flex-wrap gap-1.5 sm:hidden">
+                    <span class="inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[11px] font-semibold ring-1 ring-inset {{ $statusBadge[$activeTicket->status] ?? '' }}">
+                        <span class="h-1.5 w-1.5 rounded-full {{ $dot }}"></span>
+                        {{ $statusLabels[$activeTicket->status] }}
+                    </span>
+                    <span class="inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-semibold ring-1 ring-inset {{ $priorityBadge[$activeTicket->priority] ?? '' }}">
+                        {{ $priorityLabels[$activeTicket->priority] }}
+                    </span>
+                </div>
             </div>
-            <div class="hidden items-center gap-1.5 sm:flex">
+            <div class="hidden shrink-0 items-center gap-1.5 sm:flex">
                 <span class="inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[11px] font-semibold ring-1 ring-inset {{ $statusBadge[$activeTicket->status] ?? '' }}">
                     <span class="h-1.5 w-1.5 rounded-full {{ $dot }}"></span>
                     {{ $statusLabels[$activeTicket->status] }}
@@ -305,7 +320,7 @@
                               @keydown.meta.enter.prevent="$wire.sendReply()"
                               rows="3"
                               placeholder="Mesajını yaz ve sağdaki mor butona bas (veya Ctrl+Enter)…"
-                              class="block min-h-[56px] w-full resize-y rounded-xl border-0 bg-slate-50 px-4 py-3 text-sm leading-6 text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-violet-500/30 dark:bg-slate-800 dark:text-slate-100 dark:focus:bg-slate-800/80"></textarea>
+                              class="block min-h-[56px] w-full resize-y rounded-xl border-2 border-slate-200 bg-white px-4 py-3 text-sm leading-6 text-slate-900 shadow-inner placeholder:text-slate-500 focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-500/25 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-400 dark:focus:border-violet-500"></textarea>
 
                     <button wire:click="sendReply"
                             wire:loading.attr="disabled"
@@ -459,7 +474,7 @@
         </div>
 
     </div>
-@endif
+    </x-admin-shell>
 
 {{-- ============================== MODALS ============================== --}}
 
