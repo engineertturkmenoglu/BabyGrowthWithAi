@@ -99,7 +99,7 @@
     </style>
 @endonce
 
-<div x-data="{ open: @entangle('{{ $state }}') }"
+<div x-data="{ open: @entangle($state).live }"
      x-show="open"
      x-cloak
      @keydown.escape.window="open = false"
