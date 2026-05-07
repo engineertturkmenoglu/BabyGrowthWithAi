@@ -150,7 +150,7 @@
                                 </div>
                                 <p class="mt-1.5 text-sm font-bold text-slate-900 dark:text-slate-100">{{ $ticket->subject }}</p>
                                 <p class="mt-0.5 truncate text-xs text-slate-500 dark:text-slate-400">{{ $ticket->user?->name ?? 'Silinmiş kullanıcı' }} &middot; {{ $ticket->user?->email ?? '—' }}</p>
-                                <p class="mt-1.5 text-[11px] text-slate-400">{{ $ticket->replies_count }} yanıt &middot; {{ ($ticket->last_replied_at ?? $ticket->created_at)->diffForHumans() }}</p>
+                                <p class="mt-1.5 text-[11px] text-slate-400">{{ $ticket->replies_count ?? 0 }} yanıt &middot; {{ ($ticket->last_replied_at ?? $ticket->created_at)->diffForHumans() }}</p>
                             </div>
                             <svg class="mt-1 hidden h-4 w-4 shrink-0 text-slate-300 transition-all group-hover:translate-x-0.5 group-hover:text-violet-500 sm:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
                         </button>

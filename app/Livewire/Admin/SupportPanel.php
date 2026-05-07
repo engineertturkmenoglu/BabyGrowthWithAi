@@ -229,8 +229,10 @@ class SupportPanel extends Component
             ]);
         }
 
+        $repliesTable = Schema::hasTable('support_ticket_replies');
+
         $tickets = SupportTicket::with('user')
-            ->withCount('replies')
+            ->when($repliesTable, fn ($q) => $q->withCount('replies'))
             ->when($this->filterStatus, fn ($q) => $q->where('status', $this->filterStatus))
             ->when($this->filterPriority, fn ($q) => $q->where('priority', $this->filterPriority))
             ->when($this->search, fn ($q) => $q->where(function ($q2) {
@@ -257,8 +259,12 @@ class SupportPanel extends Component
         $templates = collect();
 
         if ($this->activeTicketId) {
-            $activeTicket = SupportTicket::with('user', 'replies.user')->find($this->activeTicketId);
-            $replies = $activeTicket?->replies ?? collect();
+            $eager = ['user'];
+            if ($repliesTable) {
+                $eager[] = 'replies.user';
+            }
+            $activeTicket = SupportTicket::with($eager)->find($this->activeTicketId);
+            $replies = $repliesTable ? ($activeTicket?->replies ?? collect()) : collect();
             $internalNotes = Schema::hasTable('support_ticket_internal_notes')
                 ? SupportTicketInternalNote::with('user')
                     ->where('ticket_id', $this->activeTicketId)
