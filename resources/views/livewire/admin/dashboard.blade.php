@@ -1,267 +1,183 @@
 <div>
-    @php
-        $statusLabels = [
-            'open' => 'Açık',
-            'in_progress' => 'İşlemde',
-            'answered' => 'Yanıtlandı',
-            'closed' => 'Kapatıldı',
-        ];
+@php
+    $statusLabels = ['open' => 'Açık', 'in_progress' => 'İşlemde', 'answered' => 'Yanıtlandı', 'closed' => 'Kapatıldı'];
+    $statusTone = ['open' => 'sky', 'in_progress' => 'amber', 'answered' => 'emerald', 'closed' => 'slate'];
+    $maxSignup = max(1, collect($signupSeries)->max('value'));
+    $maxTicket = max(1, collect($ticketSeries)->max('value'));
+@endphp
 
-        $maxSignup = max(1, collect($signupSeries)->max('value'));
-        $maxTicket = max(1, collect($ticketSeries)->max('value'));
-    @endphp
+<x-admin-shell title="Kontrol Merkezi" subtitle="Sistem durumu, destek ve kullanıcı operasyonları tek panelden.">
+    <x-slot:actions>
+        <a href="{{ route('admin.users.index') }}" class="ax-btn" style="background: rgba(255,255,255,.12); color: #fff; border-color: rgba(255,255,255,.3);">
+            Kullanıcılar
+        </a>
+        <a href="{{ route('admin.support.index') }}" class="ax-btn ax-btn-secondary">
+            Talep Kuyruğu
+            <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
+        </a>
+    </x-slot:actions>
 
-    @once
-    <style>
-        .admin-home {
-            --panel: rgba(255, 255, 255, 0.92);
-            --panel-soft: rgba(248, 250, 252, 0.88);
-            --border: rgba(226, 232, 240, 0.9);
-            --text: #0f172a;
-            --muted: #64748b;
-            color: var(--text);
-        }
-
-        .dark .admin-home {
-            --panel: rgba(28, 25, 23, 0.84);
-            --panel-soft: rgba(12, 10, 9, 0.38);
-            --border: rgba(87, 83, 78, 0.74);
-            --text: #fafaf9;
-            --muted: #a8a29e;
-        }
-
-        .admin-home-hero {
-            position: relative;
-            overflow: hidden;
-            border-radius: 30px;
-            padding: 28px;
-            color: #fff;
-            background:
-                radial-gradient(circle at top left, rgba(255,255,255,.32), transparent 32%),
-                radial-gradient(circle at 85% 20%, rgba(34,211,238,.26), transparent 28%),
-                linear-gradient(135deg, #312e81 0%, #7c3aed 45%, #111827 100%);
-            box-shadow: 0 24px 60px rgba(79, 70, 229, 0.28);
-        }
-
-        .admin-home-card {
-            background: var(--panel);
-            border: 1px solid var(--border);
-            border-radius: 24px;
-            box-shadow: 0 18px 45px rgba(15, 23, 42, 0.08);
-            overflow: hidden;
-        }
-
-        .dark .admin-home-card {
-            box-shadow: 0 18px 45px rgba(0,0,0,.28);
-        }
-
-        .admin-metric {
-            background: var(--panel);
-            border: 1px solid var(--border);
-            border-radius: 22px;
-            padding: 18px;
-        }
-
-        .chart-bar {
-            background: linear-gradient(180deg, rgba(124, 58, 237, 0.85) 0%, rgba(99, 102, 241, 0.7) 100%);
-            border-radius: 6px 6px 2px 2px;
-            min-height: 4px;
-            transition: filter 0.18s ease;
-        }
-        .chart-bar:hover { filter: brightness(1.1); }
-        .chart-bar.tickets {
-            background: linear-gradient(180deg, rgba(14, 165, 233, 0.85) 0%, rgba(99, 102, 241, 0.6) 100%);
-        }
-    </style>
-    @endonce
-
-    <div class="admin-home space-y-6 pb-10">
-        <section class="admin-home-hero">
-            <div class="relative z-10 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-                <div>
-                    <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/15 px-3 py-1 text-xs font-semibold text-white/90 backdrop-blur">
-                        <span class="h-1.5 w-1.5 rounded-full bg-emerald-300"></span>
-                        Premium Admin Workspace
-                    </div>
-                    <h1 class="text-3xl font-black tracking-tight sm:text-4xl">Kontrol Merkezi</h1>
-                    <p class="mt-3 max-w-2xl text-sm leading-6 text-white/75">
-                        Destek talepleri, kullanıcı durumu ve operasyonel öncelikleri tek, net ve modern bir panelden yönetin.
-                    </p>
-                </div>
-                <div class="flex flex-col gap-2 sm:flex-row">
-                    <a href="{{ route('admin.users.index') }}"
-                       class="inline-flex items-center justify-center gap-2 rounded-2xl border border-white/30 bg-white/10 px-5 py-3 text-sm font-black text-white backdrop-blur transition hover:bg-white/20">
-                        Kullanıcı Yönetimi
-                    </a>
-                    <a href="{{ route('admin.support.index') }}"
-                       class="inline-flex items-center justify-center gap-2 rounded-2xl border border-white/20 bg-white px-5 py-3 text-sm font-black text-violet-700 shadow-xl shadow-black/10 transition hover:bg-violet-50">
-                        Destek Taleplerine Git
-                        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/>
-                        </svg>
-                    </a>
-                </div>
-            </div>
-        </section>
-
+    <div class="space-y-6">
         {{-- Ticket metrics --}}
-        <section class="grid grid-cols-2 gap-3 lg:grid-cols-4">
-            @foreach([
-                ['label' => 'Toplam Talep', 'value' => $ticketStats['total'], 'color' => 'text-slate-900 dark:text-white'],
-                ['label' => 'Açık Talep', 'value' => $ticketStats['open'], 'color' => 'text-sky-600 dark:text-sky-300'],
-                ['label' => 'İşlemde', 'value' => $ticketStats['in_progress'], 'color' => 'text-amber-600 dark:text-amber-300'],
-                ['label' => 'Acil', 'value' => $ticketStats['urgent'], 'color' => 'text-red-600 dark:text-red-300'],
-            ] as $metric)
-                <div class="admin-metric">
-                    <p class="text-xs font-bold uppercase tracking-wide text-slate-400 dark:text-stone-500">{{ $metric['label'] }}</p>
-                    <p class="mt-2 text-3xl font-black tabular-nums {{ $metric['color'] }}">{{ $metric['value'] }}</p>
-                </div>
-            @endforeach
-        </section>
+        <div class="grid grid-cols-2 gap-3 lg:grid-cols-4">
+            <div class="ax-stat">
+                <p class="ax-stat-label">Toplam Talep</p>
+                <p class="ax-stat-value">{{ $ticketStats['total'] }}</p>
+            </div>
+            <div class="ax-stat">
+                <p class="ax-stat-label">Açık</p>
+                <p class="ax-stat-value" style="color: #0284c7;">{{ $ticketStats['open'] }}</p>
+            </div>
+            <div class="ax-stat">
+                <p class="ax-stat-label">İşlemde</p>
+                <p class="ax-stat-value" style="color: #d97706;">{{ $ticketStats['in_progress'] }}</p>
+            </div>
+            <div class="ax-stat">
+                <p class="ax-stat-label">Acil</p>
+                <p class="ax-stat-value" style="color: #dc2626;">{{ $ticketStats['urgent'] }}</p>
+            </div>
+        </div>
 
         {{-- System overview --}}
-        <section class="admin-home-card p-5">
+        <div class="ax-card p-5">
             <div class="mb-4 flex items-center justify-between">
-                <div>
-                    <h2 class="text-sm font-black text-slate-900 dark:text-white">Sistem Geneli</h2>
-                    <p class="mt-0.5 text-xs text-slate-500 dark:text-stone-400">Uygulamanın anlık operasyonel durumu.</p>
-                </div>
+                <h2 class="text-sm font-black text-slate-900 dark:text-slate-50">Sistem Geneli</h2>
+                <span class="ax-badge ax-badge-emerald">Anlık</span>
             </div>
-            <div class="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-5">
+            <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
                 @foreach([
-                    ['label' => 'Bebek Profilleri', 'value' => $systemStats['babies'], 'tone' => 'rose'],
-                    ['label' => 'AI Sohbet', 'value' => $systemStats['ai_conversations'], 'tone' => 'indigo'],
-                    ['label' => 'AI Mesaj', 'value' => $systemStats['ai_messages'], 'tone' => 'fuchsia'],
-                    ['label' => 'Bugünkü Talep', 'value' => $systemStats['tickets_today'], 'tone' => 'amber'],
-                    ['label' => 'Ort. Yanıt (sa)', 'value' => $systemStats['avg_response_hours'] ?? '—', 'tone' => 'emerald'],
-                ] as $item)
-                    <div class="rounded-2xl border border-slate-200/70 bg-slate-50/70 p-4 text-center dark:border-stone-700/60 dark:bg-stone-900/35">
-                        <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-stone-500">{{ $item['label'] }}</p>
-                        <p class="mt-2 text-2xl font-black tabular-nums text-slate-900 dark:text-white">{{ $item['value'] }}</p>
+                    ['Bebek Profilleri', $systemStats['babies']],
+                    ['AI Sohbet', $systemStats['ai_conversations']],
+                    ['AI Mesaj', $systemStats['ai_messages']],
+                    ['Bugünkü Talep', $systemStats['tickets_today']],
+                    ['Ort. Yanıt (sa)', $systemStats['avg_response_hours'] ?? '—'],
+                ] as [$lbl, $val])
+                    <div class="ax-card-soft p-4 text-center">
+                        <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">{{ $lbl }}</p>
+                        <p class="mt-2 text-xl font-black tabular-nums text-slate-900 dark:text-slate-100 sm:text-2xl">{{ $val }}</p>
                     </div>
                 @endforeach
             </div>
-        </section>
+        </div>
 
         {{-- Charts --}}
-        <section class="grid grid-cols-1 gap-5 lg:grid-cols-2">
-            <div class="admin-home-card p-5">
+        <div class="grid grid-cols-1 gap-5 lg:grid-cols-2">
+            <div class="ax-card p-5">
                 <div class="mb-4 flex items-baseline justify-between">
                     <div>
-                        <h3 class="text-sm font-black text-slate-900 dark:text-white">Yeni Kayıtlar (7 gün)</h3>
-                        <p class="mt-0.5 text-xs text-slate-500 dark:text-stone-400">Son 7 günlük yeni kullanıcı sayısı.</p>
+                        <h3 class="text-sm font-black text-slate-900 dark:text-slate-50">Yeni Kayıtlar</h3>
+                        <p class="mt-0.5 text-xs text-slate-400">Son 7 gün</p>
                     </div>
-                    <span class="rounded-full bg-violet-100 px-2.5 py-1 text-[11px] font-black text-violet-700 dark:bg-violet-900/40 dark:text-violet-300">
-                        +{{ collect($signupSeries)->sum('value') }}
-                    </span>
+                    <span class="ax-badge ax-badge-violet">+{{ collect($signupSeries)->sum('value') }}</span>
                 </div>
                 <div class="flex h-32 items-end justify-between gap-2">
                     @foreach($signupSeries as $point)
-                        <div class="group flex flex-1 flex-col items-center justify-end gap-1.5">
-                            <span class="text-[10px] font-bold tabular-nums text-slate-400 dark:text-stone-500">{{ $point['value'] }}</span>
-                            <div class="chart-bar w-full" style="height: {{ max(4, ($point['value'] / $maxSignup) * 100) }}%"></div>
-                            <span class="text-[10px] font-medium text-slate-400 dark:text-stone-500">{{ $point['label'] }}</span>
+                        <div class="flex flex-1 flex-col items-center justify-end gap-1.5">
+                            <span class="text-[10px] font-bold tabular-nums text-slate-400">{{ $point['value'] }}</span>
+                            <div class="w-full rounded-t-md bg-gradient-to-t from-violet-500 to-indigo-400 transition-all hover:brightness-110" style="height: {{ max(4, ($point['value'] / $maxSignup) * 100) }}%"></div>
+                            <span class="text-[10px] font-medium text-slate-400">{{ $point['label'] }}</span>
                         </div>
                     @endforeach
                 </div>
             </div>
 
-            <div class="admin-home-card p-5">
+            <div class="ax-card p-5">
                 <div class="mb-4 flex items-baseline justify-between">
                     <div>
-                        <h3 class="text-sm font-black text-slate-900 dark:text-white">Yeni Talepler (7 gün)</h3>
-                        <p class="mt-0.5 text-xs text-slate-500 dark:text-stone-400">Son 7 günde açılan destek talepleri.</p>
+                        <h3 class="text-sm font-black text-slate-900 dark:text-slate-50">Yeni Talepler</h3>
+                        <p class="mt-0.5 text-xs text-slate-400">Son 7 gün</p>
                     </div>
-                    <span class="rounded-full bg-sky-100 px-2.5 py-1 text-[11px] font-black text-sky-700 dark:bg-sky-900/40 dark:text-sky-300">
-                        {{ collect($ticketSeries)->sum('value') }}
-                    </span>
+                    <span class="ax-badge ax-badge-sky">{{ collect($ticketSeries)->sum('value') }}</span>
                 </div>
                 <div class="flex h-32 items-end justify-between gap-2">
                     @foreach($ticketSeries as $point)
-                        <div class="group flex flex-1 flex-col items-center justify-end gap-1.5">
-                            <span class="text-[10px] font-bold tabular-nums text-slate-400 dark:text-stone-500">{{ $point['value'] }}</span>
-                            <div class="chart-bar tickets w-full" style="height: {{ max(4, ($point['value'] / $maxTicket) * 100) }}%"></div>
-                            <span class="text-[10px] font-medium text-slate-400 dark:text-stone-500">{{ $point['label'] }}</span>
+                        <div class="flex flex-1 flex-col items-center justify-end gap-1.5">
+                            <span class="text-[10px] font-bold tabular-nums text-slate-400">{{ $point['value'] }}</span>
+                            <div class="w-full rounded-t-md bg-gradient-to-t from-sky-500 to-cyan-400 transition-all hover:brightness-110" style="height: {{ max(4, ($point['value'] / $maxTicket) * 100) }}%"></div>
+                            <span class="text-[10px] font-medium text-slate-400">{{ $point['label'] }}</span>
                         </div>
                     @endforeach
                 </div>
             </div>
-        </section>
+        </div>
 
-        <section class="grid grid-cols-1 gap-5 xl:grid-cols-[minmax(0,1fr)_340px]">
-            <div class="admin-home-card">
-                <div class="border-b border-slate-200/80 bg-slate-50/80 px-5 py-4 dark:border-stone-700/70 dark:bg-stone-900/35">
-                    <div class="flex items-center justify-between gap-3">
-                        <div>
-                            <h2 class="text-sm font-black text-slate-900 dark:text-white">Son Destek Talepleri</h2>
-                            <p class="mt-0.5 text-xs text-slate-500 dark:text-stone-400">En yeni 5 talep ve hızlı erişim.</p>
-                        </div>
-                        <a href="{{ route('admin.support.index') }}" class="text-xs font-black text-violet-600 hover:text-violet-500 dark:text-violet-300">Tümünü Gör</a>
+        {{-- Latest tickets + sidebar --}}
+        <div class="grid grid-cols-1 gap-5 xl:grid-cols-[minmax(0,1fr)_320px]">
+            <div class="ax-card overflow-hidden">
+                <div class="flex items-center justify-between border-b border-slate-100 bg-slate-50 px-5 py-3 dark:border-slate-800 dark:bg-slate-900/40">
+                    <div>
+                        <h2 class="text-sm font-black text-slate-900 dark:text-slate-50">Son Destek Talepleri</h2>
+                        <p class="mt-0.5 text-xs text-slate-400">En yeni 5 talep</p>
                     </div>
+                    <a href="{{ route('admin.support.index') }}" class="text-xs font-bold text-violet-600 hover:text-violet-500 dark:text-violet-400">Tümü →</a>
                 </div>
-                <div class="divide-y divide-slate-100 dark:divide-stone-700/60">
-                    @forelse($latestTickets as $ticket)
-                        <a href="{{ route('admin.support.index', ['ticket' => $ticket->id]) }}" class="flex items-center gap-4 px-5 py-4 transition hover:bg-violet-50/70 dark:hover:bg-violet-900/15">
-                            <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-500 to-indigo-700 text-xs font-black text-white shadow-md shadow-violet-500/20">
-                                {{ mb_strtoupper(mb_substr($ticket->user->name, 0, 1)) }}
-                            </div>
-                            <div class="min-w-0 flex-1">
-                                <p class="truncate text-sm font-bold text-slate-800 dark:text-stone-100">{{ $ticket->subject }}</p>
-                                <p class="mt-0.5 truncate text-xs text-slate-400 dark:text-stone-500">{{ $ticket->user->name }} • {{ $ticket->replies_count }} yanıt</p>
-                            </div>
-                            <span class="rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-black text-slate-600 dark:bg-stone-700 dark:text-stone-300">
-                                {{ $statusLabels[$ticket->status] ?? $ticket->status }}
-                            </span>
-                        </a>
-                    @empty
-                        <div class="px-5 py-12 text-center">
-                            <p class="text-sm font-semibold text-slate-500 dark:text-stone-400">Henüz destek talebi yok.</p>
-                        </div>
-                    @endforelse
-                </div>
+                @if($latestTickets->isEmpty())
+                    <div class="ax-empty">
+                        <p class="text-sm font-semibold text-slate-500 dark:text-slate-400">Henüz destek talebi yok.</p>
+                    </div>
+                @else
+                    <div class="divide-y divide-slate-100 dark:divide-slate-800">
+                        @foreach($latestTickets as $ticket)
+                            <a href="{{ route('admin.support.index', ['ticket' => $ticket->id]) }}" class="flex items-center gap-3 px-5 py-3 transition hover:bg-violet-50 dark:hover:bg-violet-900/15">
+                                <div class="ax-avatar ax-avatar-sm">{{ mb_strtoupper(mb_substr($ticket->user->name, 0, 1)) }}</div>
+                                <div class="min-w-0 flex-1">
+                                    <p class="truncate text-sm font-bold text-slate-800 dark:text-slate-100">{{ $ticket->subject }}</p>
+                                    <p class="mt-0.5 truncate text-xs text-slate-400">{{ $ticket->user->name }} • {{ $ticket->replies_count }} yanıt</p>
+                                </div>
+                                <span class="ax-badge ax-badge-{{ $statusTone[$ticket->status] ?? 'slate' }}">{{ $statusLabels[$ticket->status] ?? $ticket->status }}</span>
+                            </a>
+                        @endforeach
+                    </div>
+                @endif
             </div>
 
-            <aside class="space-y-5">
-                <div class="admin-home-card p-5">
-                    <p class="text-xs font-black uppercase tracking-wider text-slate-400 dark:text-stone-500">Kullanıcılar</p>
+            <aside class="space-y-4">
+                <div class="ax-card p-5">
+                    <p class="text-[11px] font-black uppercase tracking-wider text-slate-400">Kullanıcılar</p>
                     <div class="mt-4 grid grid-cols-3 gap-2">
-                        <div class="rounded-2xl bg-slate-50 p-3 text-center dark:bg-stone-900/40">
-                            <p class="text-xl font-black text-slate-900 dark:text-white">{{ $userStats['total'] }}</p>
-                            <p class="text-[10px] font-bold text-slate-400 dark:text-stone-500">Toplam</p>
+                        <div class="ax-card-soft p-3 text-center">
+                            <p class="text-xl font-black tabular-nums text-slate-900 dark:text-slate-100">{{ $userStats['total'] }}</p>
+                            <p class="text-[10px] font-bold text-slate-400">Toplam</p>
                         </div>
-                        <div class="rounded-2xl bg-violet-50 p-3 text-center dark:bg-violet-900/20">
-                            <p class="text-xl font-black text-violet-700 dark:text-violet-300">{{ $userStats['admins'] }}</p>
+                        <div class="ax-card-soft p-3 text-center" style="background: rgba(124,58,237,.08);">
+                            <p class="text-xl font-black tabular-nums" style="color: #7c3aed;">{{ $userStats['admins'] }}</p>
                             <p class="text-[10px] font-bold text-violet-400">Admin</p>
                         </div>
-                        <div class="rounded-2xl bg-emerald-50 p-3 text-center dark:bg-emerald-900/20">
-                            <p class="text-xl font-black text-emerald-700 dark:text-emerald-300">{{ $userStats['today'] }}</p>
+                        <div class="ax-card-soft p-3 text-center" style="background: rgba(16,185,129,.08);">
+                            <p class="text-xl font-black tabular-nums" style="color: #059669;">{{ $userStats['today'] }}</p>
                             <p class="text-[10px] font-bold text-emerald-400">Bugün</p>
                         </div>
                     </div>
                 </div>
 
-                <div class="admin-home-card p-5">
-                    <p class="text-xs font-black uppercase tracking-wider text-slate-400 dark:text-stone-500">Hızlı Aksiyonlar</p>
+                <div class="ax-card p-5">
+                    <p class="text-[11px] font-black uppercase tracking-wider text-slate-400">Hızlı Aksiyonlar</p>
                     <div class="mt-4 space-y-2">
-                        <a href="{{ route('admin.users.index') }}" class="flex items-center justify-between rounded-2xl bg-emerald-50 px-4 py-3 text-sm font-black text-emerald-700 transition hover:bg-emerald-100 dark:bg-emerald-900/20 dark:text-emerald-300 dark:hover:bg-emerald-900/30">
-                            Kullanıcı Yönetimi
-                            <span>→</span>
+                        <a href="{{ route('admin.users.index') }}" class="ax-list-item">
+                            <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-100 text-emerald-600 dark:bg-emerald-900/30 dark:text-emerald-400">
+                                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z"/></svg>
+                            </div>
+                            <span class="flex-1 text-sm font-bold text-slate-700 dark:text-slate-200">Kullanıcı Yönetimi</span>
+                            <svg class="h-4 w-4 text-slate-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
                         </a>
-                        <a href="{{ route('admin.support.index') }}" class="flex items-center justify-between rounded-2xl bg-violet-50 px-4 py-3 text-sm font-black text-violet-700 transition hover:bg-violet-100 dark:bg-violet-900/20 dark:text-violet-300 dark:hover:bg-violet-900/30">
-                            Destek Kuyruğu
-                            <span>→</span>
+                        <a href="{{ route('admin.support.index') }}" class="ax-list-item">
+                            <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-violet-100 text-violet-600 dark:bg-violet-900/30 dark:text-violet-400">
+                                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12.76c0 1.6 1.123 2.994 2.707 3.227 1.087.16 2.185.283 3.293.369V21l4.184-4.183a1.14 1.14 0 01.778-.332 48.294 48.294 0 005.83-.498c1.585-.233 2.708-1.626 2.708-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0012 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018z"/></svg>
+                            </div>
+                            <span class="flex-1 text-sm font-bold text-slate-700 dark:text-slate-200">Destek Kuyruğu</span>
+                            <svg class="h-4 w-4 text-slate-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
                         </a>
-                        <a href="{{ route('admin.templates.index') }}" class="flex items-center justify-between rounded-2xl bg-amber-50 px-4 py-3 text-sm font-black text-amber-700 transition hover:bg-amber-100 dark:bg-amber-900/20 dark:text-amber-300 dark:hover:bg-amber-900/30">
-                            Hazır Yanıt Şablonları
-                            <span>→</span>
-                        </a>
-                        <a href="{{ route('dashboard') }}" class="flex items-center justify-between rounded-2xl bg-slate-50 px-4 py-3 text-sm font-black text-slate-700 transition hover:bg-slate-100 dark:bg-stone-900/40 dark:text-stone-200 dark:hover:bg-stone-700/60">
-                            Uygulama Paneli
-                            <span>→</span>
+                        <a href="{{ route('admin.templates.index') }}" class="ax-list-item">
+                            <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-100 text-amber-600 dark:bg-amber-900/30 dark:text-amber-400">
+                                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/></svg>
+                            </div>
+                            <span class="flex-1 text-sm font-bold text-slate-700 dark:text-slate-200">Yanıt Şablonları</span>
+                            <svg class="h-4 w-4 text-slate-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
                         </a>
                     </div>
                 </div>
             </aside>
-        </section>
+        </div>
     </div>
+</x-admin-shell>
 </div>

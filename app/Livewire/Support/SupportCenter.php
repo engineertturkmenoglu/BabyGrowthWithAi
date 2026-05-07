@@ -5,8 +5,8 @@ namespace App\Livewire\Support;
 use App\Models\SupportTicket;
 use App\Models\SupportTicketReply;
 use Illuminate\Support\Facades\RateLimiter;
-use Livewire\Component;
 use Livewire\Attributes\Validate;
+use Livewire\Component;
 
 class SupportCenter extends Component
 {
@@ -25,6 +25,9 @@ class SupportCenter extends Component
 
     #[Validate('required|min:5|max:2000')]
     public string $replyMessage = '';
+
+    public bool $showConfirmClose = false;
+    public bool $showConfirmReopen = false;
 
     public function createTicket(): void
     {
@@ -62,10 +65,9 @@ class SupportCenter extends Component
     public function openTicket(int $ticketId): void
     {
         $ticket = SupportTicket::where('user_id', auth()->id())->find($ticketId);
-        if (! $ticket) {
-            return;
-        }
+        if (! $ticket) return;
 
+        $this->resetValidation();
         $this->activeTicketId = $ticketId;
         $this->replyMessage   = '';
         $this->view           = 'detail';
@@ -73,15 +75,10 @@ class SupportCenter extends Component
 
     public function sendReply(): void
     {
-        $this->validate([
-            'replyMessage' => 'required|min:5|max:2000',
-        ]);
+        $this->validate(['replyMessage' => 'required|min:5|max:2000']);
 
         $ticket = SupportTicket::where('user_id', auth()->id())->findOrFail($this->activeTicketId);
-
-        if ($ticket->status === 'closed') {
-            return;
-        }
+        if ($ticket->status === 'closed') return;
 
         SupportTicketReply::create([
             'ticket_id' => $ticket->id,
@@ -96,28 +93,29 @@ class SupportCenter extends Component
             default    => $ticket->status,
         };
 
-        $ticket->update([
-            'status'          => $newStatus,
-            'last_replied_at' => now(),
-        ]);
-
+        $ticket->update(['status' => $newStatus, 'last_replied_at' => now()]);
         $this->replyMessage = '';
     }
 
-    public function closeTicket(): void
+    public function askClose(): void { $this->showConfirmClose = true; }
+
+    public function confirmClose(): void
     {
         $ticket = SupportTicket::where('user_id', auth()->id())->findOrFail($this->activeTicketId);
         $ticket->update(['status' => 'closed']);
+        $this->showConfirmClose = false;
     }
 
-    public function reopenTicket(): void
+    public function askReopen(): void { $this->showConfirmReopen = true; }
+
+    public function confirmReopen(): void
     {
         $ticket = SupportTicket::where('user_id', auth()->id())->findOrFail($this->activeTicketId);
-
         if ($ticket->status === 'closed') {
             $ticket->update(['status' => 'open']);
             session()->flash('support_success', 'Talep yeniden açıldı.');
         }
+        $this->showConfirmReopen = false;
     }
 
     public function goBack(): void

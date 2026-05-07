@@ -8,7 +8,11 @@ use Livewire\Component;
 
 class ReplyTemplates extends Component
 {
+    public bool $showFormModal = false;
+    public bool $showConfirmDelete = false;
+
     public ?int $editingId = null;
+    public ?int $deletingId = null;
 
     #[Validate('required|min:3|max:120')]
     public string $title = '';
@@ -18,18 +22,23 @@ class ReplyTemplates extends Component
 
     public function startNew(): void
     {
+        $this->resetValidation();
         $this->editingId = null;
         $this->title = '';
         $this->body = '';
+        $this->showFormModal = true;
     }
 
     public function edit(int $id): void
     {
         $tpl = SupportReplyTemplate::find($id);
         if (! $tpl) return;
+
+        $this->resetValidation();
         $this->editingId = $tpl->id;
         $this->title = $tpl->title;
         $this->body = $tpl->body;
+        $this->showFormModal = true;
     }
 
     public function save(): void
@@ -51,19 +60,28 @@ class ReplyTemplates extends Component
             session()->flash('admin_templates_success', 'Şablon oluşturuldu.');
         }
 
-        $this->startNew();
+        $this->showFormModal = false;
+        $this->reset(['editingId', 'title', 'body']);
     }
 
-    public function delete(int $id): void
+    public function askDelete(int $id): void
     {
-        $tpl = SupportReplyTemplate::find($id);
+        $this->deletingId = $id;
+        $this->showConfirmDelete = true;
+    }
+
+    public function confirmDelete(): void
+    {
+        if (! $this->deletingId) return;
+
+        $tpl = SupportReplyTemplate::find($this->deletingId);
         if ($tpl) {
             $tpl->delete();
-            if ($this->editingId === $id) {
-                $this->startNew();
-            }
             session()->flash('admin_templates_success', 'Şablon silindi.');
         }
+
+        $this->showConfirmDelete = false;
+        $this->deletingId = null;
     }
 
     public function render()

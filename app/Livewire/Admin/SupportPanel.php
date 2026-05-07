@@ -40,10 +40,15 @@ class SupportPanel extends Component
     #[Validate('required|min:3|max:2000')]
     public string $internalNote = '';
 
+    // Confirm modals
+    public bool $showConfirmClose = false;
+    public bool $showConfirmReopen = false;
+    public bool $showConfirmDeleteNote = false;
+    public ?int $deletingNoteId = null;
+
     public function mount(): void
     {
         $ticketId = (int) request()->query('ticket', 0);
-
         if ($ticketId > 0) {
             $this->openTicket($ticketId);
         }
@@ -56,36 +61,30 @@ class SupportPanel extends Component
     public function openTicket(int $ticketId): void
     {
         $ticket = SupportTicket::find($ticketId);
-        if (! $ticket) {
-            return;
-        }
+        if (! $ticket) return;
 
+        $this->resetValidation();
         $this->activeTicketId = $ticketId;
         $this->newStatus      = $ticket->status;
         $this->newPriority    = $ticket->priority;
-        $this->replyMessage = '';
-        $this->internalNote = '';
+        $this->replyMessage   = '';
+        $this->internalNote   = '';
         $this->view = 'detail';
     }
 
     public function applyTemplate(int $templateId): void
     {
         $template = SupportReplyTemplate::find($templateId);
-        if (! $template) {
-            return;
-        }
+        if (! $template) return;
 
         $this->replyMessage = trim(($this->replyMessage ? $this->replyMessage."\n\n" : '').$template->body);
     }
 
     public function sendReply(): void
     {
-        $this->validate([
-            'replyMessage' => 'required|min:5|max:2000',
-        ]);
+        $this->validate(['replyMessage' => 'required|min:5|max:2000']);
 
         $ticket = SupportTicket::findOrFail($this->activeTicketId);
-
         if ($ticket->status === 'closed') {
             session()->flash('admin_support_error', 'Kapalı talebe yanıt yazılamaz. Önce talebi yeniden açın.');
             return;
@@ -98,22 +97,16 @@ class SupportPanel extends Component
             'is_admin'  => true,
         ]);
 
-        $ticket->update([
-            'status'          => 'answered',
-            'last_replied_at' => now(),
-        ]);
+        $ticket->update(['status' => 'answered', 'last_replied_at' => now()]);
 
         $this->newStatus    = 'answered';
         $this->replyMessage = '';
-
         session()->flash('admin_support_success', 'Yanıt gönderildi.');
     }
 
     public function addInternalNote(): void
     {
-        $this->validate([
-            'internalNote' => 'required|min:3|max:2000',
-        ]);
+        $this->validate(['internalNote' => 'required|min:3|max:2000']);
 
         SupportTicketInternalNote::create([
             'ticket_id' => $this->activeTicketId,
@@ -122,51 +115,57 @@ class SupportPanel extends Component
         ]);
 
         $this->internalNote = '';
-        session()->flash('admin_support_success', 'Iç not eklendi.');
+        session()->flash('admin_support_success', 'İç not eklendi.');
     }
 
-    public function deleteInternalNote(int $noteId): void
+    public function askDeleteNote(int $noteId): void
     {
-        $note = SupportTicketInternalNote::where('ticket_id', $this->activeTicketId)->find($noteId);
-        if ($note && ($note->user_id === auth()->id() || auth()->user()->isAdmin())) {
-            $note->delete();
-        }
+        $this->deletingNoteId = $noteId;
+        $this->showConfirmDeleteNote = true;
+    }
+
+    public function confirmDeleteNote(): void
+    {
+        if (! $this->deletingNoteId) return;
+        $note = SupportTicketInternalNote::where('ticket_id', $this->activeTicketId)->find($this->deletingNoteId);
+        if ($note) $note->delete();
+
+        $this->showConfirmDeleteNote = false;
+        $this->deletingNoteId = null;
     }
 
     public function updateStatus(): void
     {
-        $this->validate([
-            'newStatus' => 'required|in:open,in_progress,answered,closed',
-        ]);
-
+        $this->validate(['newStatus' => 'required|in:open,in_progress,answered,closed']);
         SupportTicket::findOrFail($this->activeTicketId)->update(['status' => $this->newStatus]);
-    }
-
-    public function closeTicket(): void
-    {
-        $ticket = SupportTicket::findOrFail($this->activeTicketId);
-        $ticket->update(['status' => 'closed']);
-
-        $this->newStatus = 'closed';
-        session()->flash('admin_support_success', 'Talep kapatıldı.');
-    }
-
-    public function reopenTicket(): void
-    {
-        $ticket = SupportTicket::findOrFail($this->activeTicketId);
-        $ticket->update(['status' => 'open']);
-
-        $this->newStatus = 'open';
-        session()->flash('admin_support_success', 'Talep yeniden açıldı.');
     }
 
     public function updatePriority(): void
     {
-        $this->validate([
-            'newPriority' => 'required|in:low,normal,high,urgent',
-        ]);
-
+        $this->validate(['newPriority' => 'required|in:low,normal,high,urgent']);
         SupportTicket::findOrFail($this->activeTicketId)->update(['priority' => $this->newPriority]);
+    }
+
+    public function askClose(): void { $this->showConfirmClose = true; }
+
+    public function confirmClose(): void
+    {
+        $ticket = SupportTicket::findOrFail($this->activeTicketId);
+        $ticket->update(['status' => 'closed']);
+        $this->newStatus = 'closed';
+        $this->showConfirmClose = false;
+        session()->flash('admin_support_success', 'Talep kapatıldı.');
+    }
+
+    public function askReopen(): void { $this->showConfirmReopen = true; }
+
+    public function confirmReopen(): void
+    {
+        $ticket = SupportTicket::findOrFail($this->activeTicketId);
+        $ticket->update(['status' => 'open']);
+        $this->newStatus = 'open';
+        $this->showConfirmReopen = false;
+        session()->flash('admin_support_success', 'Talep yeniden açıldı.');
     }
 
     public function goBack(): void
