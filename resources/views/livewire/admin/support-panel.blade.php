@@ -171,7 +171,7 @@
 @elseif($view === 'detail' && $activeTicket)
     @php
         $dot = $statusDot[$activeTicket->status] ?? 'bg-slate-400';
-        $subtitle = '#'.$activeTicket->id.' · '.\Illuminate\Support\Str::limit($activeTicket->subject, 120);
+        $subtitle = '#'.$activeTicket->id.' · '.\Illuminate\Support\Str::limit((string) ($activeTicket->subject ?? ''), 120);
     @endphp
 
     <x-admin-shell title="Talep Detayı" :subtitle="$subtitle">
@@ -199,20 +199,20 @@
                 <div class="mt-2 flex flex-wrap gap-1.5 sm:hidden">
                     <span class="inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[11px] font-semibold ring-1 ring-inset {{ $statusBadge[$activeTicket->status] ?? '' }}">
                         <span class="h-1.5 w-1.5 rounded-full {{ $dot }}"></span>
-                        {{ $statusLabels[$activeTicket->status] }}
+                        {{ $statusLabels[$activeTicket->status] ?? $activeTicket->status }}
                     </span>
                     <span class="inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-semibold ring-1 ring-inset {{ $priorityBadge[$activeTicket->priority] ?? '' }}">
-                        {{ $priorityLabels[$activeTicket->priority] }}
+                        {{ $priorityLabels[$activeTicket->priority] ?? $activeTicket->priority }}
                     </span>
                 </div>
             </div>
             <div class="hidden shrink-0 items-center gap-1.5 sm:flex">
                 <span class="inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[11px] font-semibold ring-1 ring-inset {{ $statusBadge[$activeTicket->status] ?? '' }}">
                     <span class="h-1.5 w-1.5 rounded-full {{ $dot }}"></span>
-                    {{ $statusLabels[$activeTicket->status] }}
+                    {{ $statusLabels[$activeTicket->status] ?? $activeTicket->status }}
                 </span>
                 <span class="inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-semibold ring-1 ring-inset {{ $priorityBadge[$activeTicket->priority] ?? '' }}">
-                    {{ $priorityLabels[$activeTicket->priority] }}
+                    {{ $priorityLabels[$activeTicket->priority] ?? $activeTicket->priority }}
                 </span>
             </div>
         </div>

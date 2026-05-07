@@ -6,6 +6,7 @@ use App\Models\SupportReplyTemplate;
 use App\Models\SupportTicket;
 use App\Models\SupportTicketInternalNote;
 use App\Models\SupportTicketReply;
+use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\Schema;
 use Livewire\Attributes\Url;
 use Livewire\Attributes\Validate;
@@ -75,6 +76,10 @@ class SupportPanel extends Component
 
     public function openTicket(int $ticketId): void
     {
+        if (! Schema::hasTable('support_tickets')) {
+            return;
+        }
+
         $ticket = SupportTicket::find($ticketId);
         if (! $ticket) {
             return;
@@ -207,6 +212,23 @@ class SupportPanel extends Component
 
     public function render()
     {
+        if (! Schema::hasTable('support_tickets')) {
+            return view('livewire.admin.support-panel', [
+                'tickets' => new LengthAwarePaginator([], 0, 20, request()->integer('page', 1)),
+                'stats' => [
+                    'total' => 0,
+                    'open' => 0,
+                    'in_progress' => 0,
+                    'answered' => 0,
+                    'closed' => 0,
+                ],
+                'activeTicket' => null,
+                'replies' => collect(),
+                'internalNotes' => collect(),
+                'templates' => collect(),
+            ]);
+        }
+
         $tickets = SupportTicket::with('user')
             ->withCount('replies')
             ->when($this->filterStatus, fn ($q) => $q->where('status', $this->filterStatus))
