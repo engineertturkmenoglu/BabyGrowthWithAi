@@ -131,7 +131,7 @@
                         <button wire:key="t-{{ $ticket->id }}" wire:click="openTicket({{ $ticket->id }})" type="button"
                                 class="group relative flex w-full items-start gap-4 border-l-4 px-5 py-4 text-left transition-all hover:bg-gradient-to-r hover:from-violet-50/40 hover:to-transparent dark:hover:from-violet-500/5 {{ $bdr }} {{ $i > 0 ? 'border-t border-t-slate-100 dark:border-t-slate-800' : '' }}">
                             <div class="mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-violet-500 via-purple-500 to-indigo-600 text-sm font-bold text-white shadow-md shadow-violet-500/30 transition group-hover:shadow-lg group-hover:shadow-violet-500/40">
-                                {{ mb_strtoupper(mb_substr($ticket->user->name, 0, 1)) }}
+                                {{ mb_strtoupper(mb_substr($ticket->user?->name ?? '?', 0, 1)) }}
                             </div>
                             <div class="min-w-0 flex-1">
                                 <div class="flex flex-wrap items-center gap-2">
@@ -149,7 +149,7 @@
                                     </span>
                                 </div>
                                 <p class="mt-1.5 text-sm font-bold text-slate-900 dark:text-slate-100">{{ $ticket->subject }}</p>
-                                <p class="mt-0.5 truncate text-xs text-slate-500 dark:text-slate-400">{{ $ticket->user->name }} &middot; {{ $ticket->user->email }}</p>
+                                <p class="mt-0.5 truncate text-xs text-slate-500 dark:text-slate-400">{{ $ticket->user?->name ?? 'Silinmiş kullanıcı' }} &middot; {{ $ticket->user?->email ?? '—' }}</p>
                                 <p class="mt-1.5 text-[11px] text-slate-400">{{ $ticket->replies_count }} yanıt &middot; {{ ($ticket->last_replied_at ?? $ticket->created_at)->diffForHumans() }}</p>
                             </div>
                             <svg class="mt-1 hidden h-4 w-4 shrink-0 text-slate-300 transition-all group-hover:translate-x-0.5 group-hover:text-violet-500 sm:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
@@ -188,14 +188,14 @@
         {{-- Kullanıcı özeti --}}
         <div class="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm dark:border-slate-800 dark:bg-slate-900">
             <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-slate-600 to-slate-800 text-sm font-bold text-white shadow-sm">
-                {{ mb_strtoupper(mb_substr($activeTicket->user->name, 0, 1)) }}
+                {{ mb_strtoupper(mb_substr($activeTicket->user?->name ?? '?', 0, 1)) }}
             </div>
             <div class="min-w-0 flex-1">
                 <div class="flex flex-wrap items-center gap-2">
-                    <p class="truncate text-sm font-bold text-slate-900 dark:text-slate-100">{{ $activeTicket->user->name }}</p>
+                    <p class="truncate text-sm font-bold text-slate-900 dark:text-slate-100">{{ $activeTicket->user?->name ?? 'Silinmiş kullanıcı' }}</p>
                     <span class="font-mono text-[11px] font-semibold text-slate-500 dark:text-slate-400">#{{ $activeTicket->id }}</span>
                 </div>
-                <p class="truncate text-xs text-slate-600 dark:text-slate-400">{{ $activeTicket->user->email }}</p>
+                <p class="truncate text-xs text-slate-600 dark:text-slate-400">{{ $activeTicket->user?->email ?? '—' }}</p>
                 <div class="mt-2 flex flex-wrap gap-1.5 sm:hidden">
                     <span class="inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[11px] font-semibold ring-1 ring-inset {{ $statusBadge[$activeTicket->status] ?? '' }}">
                         <span class="h-1.5 w-1.5 rounded-full {{ $dot }}"></span>
@@ -247,13 +247,13 @@
                 {{-- Original message bubble (user, left) --}}
                 <div class="flex items-end gap-2.5">
                     <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-slate-600 to-slate-800 text-xs font-bold text-white shadow-sm">
-                        {{ mb_strtoupper(mb_substr($activeTicket->user->name, 0, 1)) }}
+                        {{ mb_strtoupper(mb_substr($activeTicket->user?->name ?? '?', 0, 1)) }}
                     </div>
                     <div class="flex max-w-[85%] flex-col items-start sm:max-w-[75%]">
                         <div class="rounded-2xl rounded-bl-sm border border-slate-200 bg-white px-4 py-3 shadow-sm dark:border-slate-700 dark:bg-slate-800">
                             <p class="whitespace-pre-wrap text-sm leading-6 text-slate-800 dark:text-slate-100">{{ $activeTicket->message }}</p>
                         </div>
-                        <p class="mt-1 px-1 text-[10px] text-slate-400">{{ $activeTicket->user->name }} · {{ $activeTicket->created_at->format('H:i') }}</p>
+                        <p class="mt-1 px-1 text-[10px] text-slate-400">{{ $activeTicket->user?->name ?? 'Kullanıcı' }} · {{ $activeTicket->created_at->format('H:i') }}</p>
                     </div>
                 </div>
 
@@ -274,13 +274,13 @@
                         {{-- User reply: left side, white --}}
                         <div class="flex items-end gap-2.5">
                             <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-slate-600 to-slate-800 text-xs font-bold text-white shadow-sm">
-                                {{ mb_strtoupper(mb_substr($reply->user->name, 0, 1)) }}
+                                {{ mb_strtoupper(mb_substr($reply->user?->name ?? '?', 0, 1)) }}
                             </div>
                             <div class="flex max-w-[85%] flex-col items-start sm:max-w-[75%]">
                                 <div class="rounded-2xl rounded-bl-sm border border-slate-200 bg-white px-4 py-3 shadow-sm dark:border-slate-700 dark:bg-slate-800">
                                     <p class="whitespace-pre-wrap text-sm leading-6 text-slate-800 dark:text-slate-100">{{ $reply->message }}</p>
                                 </div>
-                                <p class="mt-1 px-1 text-[10px] text-slate-400">{{ $reply->user->name }} · {{ $reply->created_at->diffForHumans() }}</p>
+                                <p class="mt-1 px-1 text-[10px] text-slate-400">{{ $reply->user?->name ?? 'Kullanıcı' }} · {{ $reply->created_at->diffForHumans() }}</p>
                             </div>
                         </div>
                     @endif
@@ -404,10 +404,10 @@
 
                     <div class="rounded-xl border border-slate-100 bg-slate-50/60 p-3 dark:border-slate-800 dark:bg-slate-800/40">
                         <div class="flex items-center gap-2.5">
-                            <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-slate-600 to-slate-800 text-xs font-bold text-white">{{ mb_strtoupper(mb_substr($activeTicket->user->name, 0, 1)) }}</div>
+                            <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-slate-600 to-slate-800 text-xs font-bold text-white">{{ mb_strtoupper(mb_substr($activeTicket->user?->name ?? '?', 0, 1)) }}</div>
                             <div class="min-w-0 flex-1">
-                                <p class="truncate text-sm font-semibold text-slate-800 dark:text-slate-100">{{ $activeTicket->user->name }}</p>
-                                <p class="truncate text-[11px] text-slate-500 dark:text-slate-400">{{ $activeTicket->user->email }}</p>
+                                <p class="truncate text-sm font-semibold text-slate-800 dark:text-slate-100">{{ $activeTicket->user?->name ?? 'Silinmiş kullanıcı' }}</p>
+                                <p class="truncate text-[11px] text-slate-500 dark:text-slate-400">{{ $activeTicket->user?->email ?? '—' }}</p>
                             </div>
                         </div>
                     </div>
@@ -447,7 +447,7 @@
                             <div class="flex items-start justify-between gap-2">
                                 <div class="min-w-0 flex-1">
                                     <div class="flex flex-wrap items-center gap-2">
-                                        <p class="text-xs font-semibold text-amber-900 dark:text-amber-200">{{ $note->user->name ?? 'Admin' }}</p>
+                                        <p class="text-xs font-semibold text-amber-900 dark:text-amber-200">{{ $note->user?->name ?? 'Admin' }}</p>
                                         <span class="text-[10px] text-amber-600/80 dark:text-amber-400/70">{{ $note->created_at->diffForHumans() }}</span>
                                     </div>
                                     <p class="mt-1.5 whitespace-pre-wrap text-xs leading-6 text-slate-700 dark:text-slate-200">{{ $note->body }}</p>
@@ -520,7 +520,7 @@
 <x-admin-modal state="showConfirmDeleteNote" maxWidth="sm">
     <div class="py-2 text-center">
         <div class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-red-100 text-red-600 dark:bg-red-500/10 dark:text-red-400">
-            <svg class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084 a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0"/></svg>
+            <svg class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0"/></svg>
         </div>
         <h3 class="text-lg font-bold text-slate-900 dark:text-slate-50">Notu Sil</h3>
         <p class="mt-2 text-sm leading-6 text-slate-500 dark:text-slate-400">Bu iç notu silmek istediğinize emin misiniz? Bu işlem geri alınamaz.</p>

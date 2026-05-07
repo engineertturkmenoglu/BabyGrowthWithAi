@@ -21,13 +21,13 @@
         /* Premium admin modal — matches ap-admin vocabulary */
         .ap-modal-backdrop {
             background:
-                radial-gradient(ellipse 90% 60% at 50% -20%, rgba(124, 58, 237, 0.18), transparent 55%),
-                radial-gradient(ellipse 70% 50% at 100% 100%, rgba(14, 165, 233, 0.1), transparent 50%),
-                rgba(15, 23, 42, 0.62) !important;
+                radial-gradient(ellipse 90% 60% at 50% -20%, rgba(217, 70, 239, 0.22), transparent 55%),
+                radial-gradient(ellipse 70% 50% at 100% 100%, rgba(34, 211, 238, 0.15), transparent 50%),
+                rgba(15, 23, 42, 0.65) !important;
         }
         .ap-modal-sheet {
-            --ap-violet: rgb(124, 58, 237);
-            --ap-indigo: rgb(79, 70, 229);
+            --ap-violet: rgb(139, 92, 246);
+            --ap-indigo: rgb(99, 102, 241);
             background: linear-gradient(165deg, rgba(255, 255, 255, 0.99) 0%, rgba(248, 250, 252, 0.94) 100%) !important;
             border: 1px solid rgba(226, 232, 240, 0.92) !important;
             box-shadow:
@@ -99,7 +99,8 @@
     </style>
 @endonce
 
-<div x-data="{ open: @entangle($state).live }"
+{{-- $wire.entangle: Livewire kökü içinde çalışır; @entangle direktifi anonim bileşende ortam hatasına yol açabiliyor --}}
+<div x-data="{ open: $wire.entangle('{{ $state }}').live }"
      x-show="open"
      x-cloak
      @keydown.escape.window="open = false"
