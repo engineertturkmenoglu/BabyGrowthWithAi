@@ -11,16 +11,16 @@
         'low' => 'Düşük', 'normal' => 'Normal', 'high' => 'Yüksek', 'urgent' => 'Acil',
     ];
     $statusBadge = [
-        'open'        => 'bg-sky-50 text-sky-700 ring-sky-600/20 dark:bg-sky-500/10 dark:text-sky-400 dark:ring-sky-500/30',
-        'in_progress' => 'bg-amber-50 text-amber-800 ring-amber-600/20 dark:bg-amber-500/10 dark:text-amber-400 dark:ring-amber-500/30',
-        'answered'    => 'bg-emerald-50 text-emerald-700 ring-emerald-600/20 dark:bg-emerald-500/10 dark:text-emerald-400 dark:ring-emerald-500/30',
-        'closed'      => 'bg-slate-100 text-slate-700 ring-slate-500/20 dark:bg-slate-500/10 dark:text-slate-400 dark:ring-slate-500/30',
+        'open'        => 'bg-gradient-to-r from-sky-500 to-cyan-500 text-white shadow-md shadow-sky-500/30',
+        'in_progress' => 'bg-gradient-to-r from-amber-500 to-orange-500 text-white shadow-md shadow-amber-500/30',
+        'answered'    => 'bg-gradient-to-r from-emerald-500 to-teal-500 text-white shadow-md shadow-emerald-500/30',
+        'closed'      => 'bg-gradient-to-r from-slate-500 to-slate-600 text-white shadow-md shadow-slate-500/30',
     ];
     $priorityBadge = [
-        'low'    => 'bg-slate-100 text-slate-700 ring-slate-500/20 dark:bg-slate-500/10 dark:text-slate-400 dark:ring-slate-500/30',
-        'normal' => 'bg-blue-50 text-blue-700 ring-blue-600/20 dark:bg-blue-500/10 dark:text-blue-400 dark:ring-blue-500/30',
-        'high'   => 'bg-amber-50 text-amber-800 ring-amber-600/20 dark:bg-amber-500/10 dark:text-amber-400 dark:ring-amber-500/30',
-        'urgent' => 'bg-red-50 text-red-700 ring-red-600/20 dark:bg-red-500/10 dark:text-red-400 dark:ring-red-500/30',
+        'low'    => 'bg-slate-100 text-slate-700 ring-1 ring-slate-300/60 dark:bg-slate-500/15 dark:text-slate-300 dark:ring-slate-500/30',
+        'normal' => 'bg-gradient-to-r from-blue-500 to-indigo-500 text-white shadow-md shadow-blue-500/25',
+        'high'   => 'bg-gradient-to-r from-amber-500 to-orange-500 text-white shadow-md shadow-amber-500/25',
+        'urgent' => 'bg-gradient-to-r from-rose-500 to-red-600 text-white shadow-md shadow-rose-500/40 animate-pulse',
     ];
     $statusDot = [
         'open' => 'bg-sky-500', 'in_progress' => 'bg-amber-500',
@@ -29,6 +29,10 @@
     $statusBorder = [
         'open' => 'border-l-sky-500', 'in_progress' => 'border-l-amber-500',
         'answered' => 'border-l-emerald-500', 'closed' => 'border-l-slate-400',
+    ];
+    $statusGradient = [
+        'open' => 'from-sky-500 to-cyan-500', 'in_progress' => 'from-amber-500 to-orange-500',
+        'answered' => 'from-emerald-500 to-teal-500', 'closed' => 'from-slate-500 to-slate-600',
     ];
 @endphp
 
@@ -54,36 +58,40 @@
                 </div>
             @endif
 
-            {{-- Stats grid --}}
+            {{-- Stats grid (vivid premium) --}}
             <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
                 @foreach([
-                    ['label' => 'Toplam',     'value' => $stats['total'],       'iconBg' => 'bg-violet-50 text-violet-600 dark:bg-violet-500/10 dark:text-violet-400',     'icon' => 'M2.25 12.76c0 1.6 1.123 2.994 2.707 3.227 1.087.16 2.185.283 3.293.369V21l4.184-4.183a1.14 1.14 0 01.778-.332 48.294 48.294 0 005.83-.498c1.585-.233 2.708-1.626 2.708-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0012 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018z'],
-                    ['label' => 'Açık',       'value' => $stats['open'],        'iconBg' => 'bg-sky-50 text-sky-600 dark:bg-sky-500/10 dark:text-sky-400',                 'icon' => 'M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z'],
-                    ['label' => 'İşlemde',    'value' => $stats['in_progress'], 'iconBg' => 'bg-amber-50 text-amber-600 dark:bg-amber-500/10 dark:text-amber-400',         'icon' => 'M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z'],
-                    ['label' => 'Yanıtlandı', 'value' => $stats['answered'],    'iconBg' => 'bg-emerald-50 text-emerald-600 dark:bg-emerald-500/10 dark:text-emerald-400', 'icon' => 'M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z'],
-                    ['label' => 'Kapatıldı',  'value' => $stats['closed'],      'iconBg' => 'bg-slate-100 text-slate-600 dark:bg-slate-500/10 dark:text-slate-400',         'icon' => 'M9.75 9.75l4.5 4.5m0-4.5l-4.5 4.5M21 12a9 9 0 11-18 0 9 9 0 0118 0z'],
+                    ['label' => 'Toplam',     'value' => $stats['total'],       'grad' => 'from-violet-500 via-purple-500 to-indigo-600', 'glow' => 'shadow-violet-500/40',  'icon' => 'M2.25 12.76c0 1.6 1.123 2.994 2.707 3.227 1.087.16 2.185.283 3.293.369V21l4.184-4.183a1.14 1.14 0 01.778-.332 48.294 48.294 0 005.83-.498c1.585-.233 2.708-1.626 2.708-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0012 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018z'],
+                    ['label' => 'Açık',       'value' => $stats['open'],        'grad' => 'from-sky-500 via-cyan-500 to-blue-600',         'glow' => 'shadow-sky-500/40',     'icon' => 'M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z'],
+                    ['label' => 'İşlemde',    'value' => $stats['in_progress'], 'grad' => 'from-amber-400 via-orange-500 to-amber-600',    'glow' => 'shadow-amber-500/40',   'icon' => 'M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z'],
+                    ['label' => 'Yanıtlandı', 'value' => $stats['answered'],    'grad' => 'from-emerald-500 via-teal-500 to-green-600',    'glow' => 'shadow-emerald-500/40', 'icon' => 'M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z'],
+                    ['label' => 'Kapatıldı',  'value' => $stats['closed'],      'grad' => 'from-slate-500 via-slate-600 to-slate-700',     'glow' => 'shadow-slate-500/30',   'icon' => 'M9.75 9.75l4.5 4.5m0-4.5l-4.5 4.5M21 12a9 9 0 11-18 0 9 9 0 0118 0z'],
                 ] as $s)
-                    <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:shadow-md dark:border-slate-800 dark:bg-slate-900">
-                        <div class="flex h-9 w-9 items-center justify-center rounded-lg {{ $s['iconBg'] }}">
-                            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="{{ $s['icon'] }}"/></svg>
+                    <div class="group relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-xl dark:border-slate-800 dark:bg-slate-900">
+                        <div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r {{ $s['grad'] }}"></div>
+                        <div class="pointer-events-none absolute -right-4 -top-4 h-20 w-20 rounded-full bg-gradient-to-br {{ $s['grad'] }} opacity-10 blur-2xl transition group-hover:opacity-20"></div>
+                        <div class="relative">
+                            <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br {{ $s['grad'] }} text-white shadow-lg {{ $s['glow'] }}">
+                                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="{{ $s['icon'] }}"/></svg>
+                            </div>
+                            <p class="mt-3 text-[10px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">{{ $s['label'] }}</p>
+                            <p class="mt-1 bg-gradient-to-br {{ $s['grad'] }} bg-clip-text text-3xl font-extrabold tracking-tight text-transparent tabular-nums">{{ $s['value'] }}</p>
                         </div>
-                        <p class="mt-3 text-xs font-medium text-slate-500 dark:text-slate-400">{{ $s['label'] }}</p>
-                        <p class="mt-1 text-2xl font-bold tabular-nums text-slate-900 dark:text-slate-50">{{ $s['value'] }}</p>
                     </div>
                 @endforeach
             </div>
 
             {{-- Filters --}}
-            <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+            <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900">
                 <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
-                    <div class="relative flex-1">
-                        <svg class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></svg>
+                    <div class="group relative flex-1">
+                        <svg class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400 transition group-focus-within:text-violet-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></svg>
                         <input wire:model.live.debounce.300ms="search" type="text" placeholder="Kullanıcı, e-posta, konu veya mesaj ara…"
-                               class="block w-full rounded-xl border border-slate-200 bg-slate-50/50 py-2.5 pl-10 pr-4 text-sm text-slate-900 placeholder:text-slate-400 focus:border-violet-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-violet-500/20 dark:border-slate-700 dark:bg-slate-800/50 dark:text-slate-100 dark:focus:bg-slate-800">
+                               class="block w-full rounded-xl border border-slate-200 bg-slate-50/50 py-2.5 pl-10 pr-4 text-sm text-slate-900 placeholder:text-slate-400 focus:border-violet-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-violet-500/30 dark:border-slate-700 dark:bg-slate-800/50 dark:text-slate-100 dark:focus:bg-slate-800">
                     </div>
                     <div class="flex gap-2">
                         <select wire:model.live="filterStatus"
-                                class="block rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm font-medium text-slate-700 focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-500/20 sm:w-40 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
+                                class="block rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm font-semibold text-slate-700 focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-500/30 sm:w-40 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
                             <option value="">Tüm Durumlar</option>
                             <option value="open">Açık</option>
                             <option value="in_progress">İşlemde</option>
@@ -91,7 +99,7 @@
                             <option value="closed">Kapatıldı</option>
                         </select>
                         <select wire:model.live="filterPriority"
-                                class="block rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm font-medium text-slate-700 focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-500/20 sm:w-40 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
+                                class="block rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm font-semibold text-slate-700 focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-500/30 sm:w-40 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
                             <option value="">Tüm Öncelikler</option>
                             <option value="low">Düşük</option>
                             <option value="normal">Normal</option>
@@ -105,10 +113,10 @@
             {{-- Tickets --}}
             @if($tickets->isEmpty())
                 <div class="flex flex-col items-center justify-center rounded-2xl border border-slate-200 bg-white px-6 py-16 text-center shadow-sm dark:border-slate-800 dark:bg-slate-900">
-                    <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-100 text-slate-400 dark:bg-slate-800 dark:text-slate-500">
-                        <svg class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12.76c0 1.6 1.123 2.994 2.707 3.227 1.087.16 2.185.283 3.293.369V21l4.184-4.183a1.14 1.14 0 01.778-.332 48.294 48.294 0 005.83-.498c1.585-.233 2.708-1.626 2.708-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0012 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018z"/></svg>
+                    <div class="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-100 to-indigo-100 text-violet-500 shadow-md shadow-violet-500/20 dark:from-violet-500/15 dark:to-indigo-500/15 dark:text-violet-300">
+                        <svg class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12.76c0 1.6 1.123 2.994 2.707 3.227 1.087.16 2.185.283 3.293.369V21l4.184-4.183a1.14 1.14 0 01.778-.332 48.294 48.294 0 005.83-.498c1.585-.233 2.708-1.626 2.708-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0012 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018z"/></svg>
                     </div>
-                    <p class="mt-4 text-base font-semibold text-slate-700 dark:text-slate-200">Talep bulunamadı</p>
+                    <p class="mt-4 text-base font-bold text-slate-700 dark:text-slate-200">Talep bulunamadı</p>
                     <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">Arama veya filtreleri temizleyin.</p>
                 </div>
             @else
@@ -118,33 +126,33 @@
                             $isNew = ! $ticket->last_replied_at && $ticket->status === 'open';
                             $bdr = $statusBorder[$ticket->status] ?? 'border-l-slate-400';
                             $dot = $statusDot[$ticket->status] ?? 'bg-slate-400';
+                            $sgrad = $statusGradient[$ticket->status] ?? 'from-slate-500 to-slate-600';
                         @endphp
                         <button wire:key="t-{{ $ticket->id }}" wire:click="openTicket({{ $ticket->id }})" type="button"
-                                class="group flex w-full items-start gap-4 border-l-4 px-5 py-4 text-left transition-colors hover:bg-slate-50 dark:hover:bg-slate-800/60 {{ $bdr }} {{ $i > 0 ? 'border-t border-t-slate-100 dark:border-t-slate-800' : '' }}">
-                            <div class="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-violet-500 to-indigo-600 text-sm font-bold text-white shadow-sm">
+                                class="group relative flex w-full items-start gap-4 border-l-4 px-5 py-4 text-left transition-all hover:bg-gradient-to-r hover:from-violet-50/40 hover:to-transparent dark:hover:from-violet-500/5 {{ $bdr }} {{ $i > 0 ? 'border-t border-t-slate-100 dark:border-t-slate-800' : '' }}">
+                            <div class="mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-violet-500 via-purple-500 to-indigo-600 text-sm font-bold text-white shadow-md shadow-violet-500/30 transition group-hover:shadow-lg group-hover:shadow-violet-500/40">
                                 {{ mb_strtoupper(mb_substr($ticket->user->name, 0, 1)) }}
                             </div>
                             <div class="min-w-0 flex-1">
                                 <div class="flex flex-wrap items-center gap-2">
-                                    <span class="font-mono text-[11px] font-semibold text-slate-400">#{{ $ticket->id }}</span>
+                                    <span class="font-mono text-[11px] font-bold text-slate-400">#{{ $ticket->id }}</span>
                                     @if($isNew)
-                                        <span class="inline-flex items-center gap-1 rounded-full bg-sky-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-sky-700 dark:bg-sky-500/20 dark:text-sky-300">
-                                            <span class="h-1 w-1 rounded-full bg-sky-500"></span>Yeni
+                                        <span class="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-sky-500 to-cyan-500 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white shadow-md shadow-sky-500/30">
+                                            <span class="h-1 w-1 rounded-full bg-white"></span>Yeni
                                         </span>
                                     @endif
-                                    <span class="inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[11px] font-semibold ring-1 ring-inset {{ $statusBadge[$ticket->status] ?? '' }}">
-                                        <span class="h-1.5 w-1.5 rounded-full {{ $dot }}"></span>
+                                    <span class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider {{ $statusBadge[$ticket->status] ?? '' }}">
                                         {{ $statusLabels[$ticket->status] ?? $ticket->status }}
                                     </span>
-                                    <span class="inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-semibold ring-1 ring-inset {{ $priorityBadge[$ticket->priority] ?? '' }}">
+                                    <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider {{ $priorityBadge[$ticket->priority] ?? '' }}">
                                         {{ $priorityLabels[$ticket->priority] ?? $ticket->priority }}
                                     </span>
                                 </div>
-                                <p class="mt-1.5 text-sm font-semibold text-slate-900 dark:text-slate-100">{{ $ticket->subject }}</p>
+                                <p class="mt-1.5 text-sm font-bold text-slate-900 dark:text-slate-100">{{ $ticket->subject }}</p>
                                 <p class="mt-0.5 truncate text-xs text-slate-500 dark:text-slate-400">{{ $ticket->user->name }} &middot; {{ $ticket->user->email }}</p>
                                 <p class="mt-1.5 text-[11px] text-slate-400">{{ $ticket->replies_count }} yanıt &middot; {{ ($ticket->last_replied_at ?? $ticket->created_at)->diffForHumans() }}</p>
                             </div>
-                            <svg class="mt-1 hidden h-4 w-4 shrink-0 text-slate-300 transition-transform group-hover:translate-x-0.5 group-hover:text-violet-500 sm:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
+                            <svg class="mt-1 hidden h-4 w-4 shrink-0 text-slate-300 transition-all group-hover:translate-x-0.5 group-hover:text-violet-500 sm:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
                         </button>
                     @endforeach
                 </div>
