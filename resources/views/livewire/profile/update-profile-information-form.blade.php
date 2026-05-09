@@ -10,26 +10,23 @@ new class extends Component
 {
     public string $name = '';
     public string $email = '';
+    public string $timezone = 'Europe/Istanbul';
 
-    /**
-     * Mount the component.
-     */
     public function mount(): void
     {
-        $this->name = Auth::user()->name;
-        $this->email = Auth::user()->email;
+        $this->name     = Auth::user()->name;
+        $this->email    = Auth::user()->email;
+        $this->timezone = Auth::user()->timezone ?? 'Europe/Istanbul';
     }
 
-    /**
-     * Update the profile information for the currently authenticated user.
-     */
     public function updateProfileInformation(): void
     {
         $user = Auth::user();
 
         $validated = $this->validate([
-            'name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'string', 'lowercase', 'email', 'max:255', Rule::unique(User::class)->ignore($user->id)],
+            'name'     => ['required', 'string', 'max:255'],
+            'email'    => ['required', 'string', 'lowercase', 'email', 'max:255', Rule::unique(User::class)->ignore($user->id)],
+            'timezone' => ['required', 'string', 'timezone:all'],
         ]);
 
         $user->fill($validated);
@@ -102,6 +99,33 @@ new class extends Component
                     @endif
                 </div>
             @endif
+        </div>
+
+        <div>
+            <x-input-label for="timezone" value="Saat Dilimi" />
+            <select wire:model="timezone" id="timezone" name="timezone"
+                class="mt-1 block w-full border-gray-300 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-300 focus:border-violet-500 dark:focus:border-violet-600 focus:ring-violet-500 dark:focus:ring-violet-600 rounded-md shadow-sm">
+                @php
+                    $grouped = [];
+                    foreach (DateTimeZone::listIdentifiers() as $tz) {
+                        $parts = explode('/', $tz, 2);
+                        $region = $parts[0];
+                        $grouped[$region][] = $tz;
+                    }
+                    ksort($grouped);
+                @endphp
+                @foreach($grouped as $region => $timezones)
+                    <optgroup label="{{ $region }}">
+                        @foreach($timezones as $tz)
+                            <option value="{{ $tz }}" @selected($tz === $timezone)>
+                                {{ str_replace('_', ' ', $tz) }}
+                                (UTC{{ now()->setTimezone($tz)->format('P') }})
+                            </option>
+                        @endforeach
+                    </optgroup>
+                @endforeach
+            </select>
+            <x-input-error class="mt-2" :messages="$errors->get('timezone')" />
         </div>
 
         <div class="flex items-center gap-4">

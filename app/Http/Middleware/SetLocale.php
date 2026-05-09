@@ -30,6 +30,11 @@ class SetLocale
         App::setLocale($locale);
         session(['locale' => $locale]);
 
+        // Persist to DB when user explicitly switches language
+        if ($request->query('lang') && $request->user() && $request->user()->locale !== $locale) {
+            $request->user()->updateQuietly(['locale' => $locale]);
+        }
+
         $userTz = $request->user()?->timezone;
         if (is_string($userTz) && $userTz !== '') {
             try {

@@ -57,8 +57,8 @@ class NotificationSettings extends Component
 
     public function render()
     {
-        $notifications = auth()->user()->notifications()->latest()->limit(20)->get();
-        $unreadCount = auth()->user()->unreadNotifications()->count();
+        $notifications = auth()->user()->notifications()->where('created_at', '>=', now()->subMonth())->latest()->get();
+        $unreadCount = auth()->user()->unreadNotifications()->where('created_at', '>=', now()->subMonth())->count();
 
         $notificationTypes = [
             'sweet_spot' => [
