@@ -6,8 +6,8 @@
             <div class="flex items-start gap-3">
                 <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-slate-600 dark:text-slate-400 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" /></svg>
                 <div>
-                    <p class="text-sm font-medium text-slate-800 dark:text-slate-100">Beyaz gürültü bebekleri sakinleştirir</p>
-                    <p class="text-xs text-slate-600 dark:text-slate-400 mt-0.5">Anne karnındaki seslere benzer frekanslarda ses üreterek bebeğin rahatlamasını sağlar. Ses seviyesini 50-60 dB'de tutun.</p>
+                    <p class="text-sm font-medium text-slate-800 dark:text-slate-100">{{ __('messages.white_noise_calms_baby') }}</p>
+                    <p class="text-xs text-slate-600 dark:text-slate-400 mt-0.5">{{ __('messages.white_noise_description') }}</p>
                 </div>
             </div>
         </div>
@@ -56,7 +56,7 @@
                         <button @click="setTimer({{ $min }})"
                                 class="px-2.5 py-1 text-xs font-medium rounded-lg transition-colors"
                                 :class="timerMinutes === {{ $min }} ? 'bg-white text-slate-800' : 'bg-white/20 text-white hover:bg-white/30'">
-                            {{ $min === 0 ? __('messages.timer_off') : $min . 'dk' }}
+                            {{ $min === 0 ? __('messages.timer_off') : $min . __('messages.min_abbr') }}
                         </button>
                     @endforeach
                 </div>

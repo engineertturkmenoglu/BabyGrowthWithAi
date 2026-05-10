@@ -19,7 +19,7 @@
                 </svg>
             </div>
             <h2 class="text-xl font-semibold text-slate-900 dark:text-stone-50 mb-2">{{ __('messages.no_babies') }}</h2>
-            <p class="text-slate-500 dark:text-stone-400 mb-6 max-w-sm">Bebeginizi ekleyin ve yasina uygun uyku programini hemen gorun.</p>
+            <p class="text-slate-500 dark:text-stone-400 mb-6 max-w-sm">{{ __('messages.add_baby_prompt') }}</p>
             <button wire:click="openForm" class="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-slate-700 hover:bg-slate-800 rounded-xl transition-colors shadow-lg shadow-slate-900/15 dark:shadow-black/30">
                 {{ __('messages.add_baby') }}
             </button>
@@ -47,7 +47,7 @@
                                 </div>
                                 <div>
                                     <h4 class="text-lg font-bold">{{ $baby->name }}</h4>
-                                    <p class="text-white/80 text-sm">{{ $baby->birth_date->format('d.m.Y') }} dogumlu</p>
+                                    <p class="text-white/80 text-sm">{{ $baby->birth_date->format('d.m.Y') }} {{ __('messages.born_on') }}</p>
                                     <div class="flex items-center gap-2 mt-1">
                                         <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-white/20">
                                             {{ $devInfo['label'] }}
@@ -63,7 +63,7 @@
                             </div>
                             <div class="text-right">
                                 <p class="text-2xl font-bold">{{ $devInfo['age_short'] }}</p>
-                                <p class="text-white/80 text-xs">{{ $devInfo['total_days'] }} gun | {{ $devInfo['total_weeks'] }} hafta</p>
+                                <p class="text-white/80 text-xs">{{ $devInfo['total_days'] }} {{ __('messages.days') }} | {{ $devInfo['total_weeks'] }} {{ __('messages.weeks_label') }}</p>
                                 <div class="flex items-center gap-2 mt-2">
                                     <button wire:click="editBaby({{ $baby->id }})" class="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium bg-white/20 hover:bg-white/30 rounded-lg transition-colors">
                                         <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125" /></svg>
@@ -79,8 +79,8 @@
                         <!-- Progress bar -->
                         <div class="mt-4">
                             <div class="flex items-center justify-between mb-1">
-                                <span class="text-xs text-white/70">Ay ilerleme</span>
-                                <span class="text-xs text-white/70">Sonraki aya {{ $devInfo['days_until_next_month'] }} gun</span>
+                                <span class="text-xs text-white/70">{{ __('messages.month_progress') }}</span>
+                                <span class="text-xs text-white/70">{{ __('messages.days_until_next_month', ['days' => $devInfo['days_until_next_month']]) }}</span>
                             </div>
                             <div class="w-full bg-white/20 rounded-full h-1.5">
                                 <div class="h-full rounded-full bg-white transition-all" style="width: {{ $devInfo['month_progress'] }}%"></div>
@@ -93,22 +93,22 @@
                         <div class="p-4 bg-white dark:bg-stone-800/80 text-center">
                             <p class="text-xs text-slate-500 dark:text-stone-400">{{ __('messages.total_sleep') }}</p>
                             <p class="text-lg font-bold text-slate-900 dark:text-stone-50 mt-0.5">{{ intdiv($todayTotal, 60) }}h {{ $todayTotal % 60 }}m</p>
-                            <p class="text-xs text-slate-400 dark:text-stone-500">Onerilen: {{ $devInfo['sleep']['total_hours'] ?? '-' }}s</p>
+                            <p class="text-xs text-slate-400 dark:text-stone-500">{{ __('messages.recommended') }}: {{ $devInfo['sleep']['total_hours'] ?? '-' }}{{ __('messages.hours_abbr') }}</p>
                         </div>
                         <div class="p-4 bg-white dark:bg-stone-800/80 text-center">
                             <p class="text-xs text-slate-500 dark:text-stone-400">{{ __('messages.naps_today') }}</p>
                             <p class="text-lg font-bold text-slate-900 dark:text-stone-50 mt-0.5">{{ $todayNaps }}</p>
-                            <p class="text-xs text-slate-400 dark:text-stone-500">Onerilen: {{ $devInfo['sleep']['nap_count'] ?? '-' }}</p>
+                            <p class="text-xs text-slate-400 dark:text-stone-500">{{ __('messages.recommended') }}: {{ $devInfo['sleep']['nap_count'] ?? '-' }}</p>
                         </div>
                         <div class="p-4 bg-white dark:bg-stone-800/80 text-center">
                             <p class="text-xs text-slate-500 dark:text-stone-400">{{ __('messages.wake_window') }}</p>
                             <p class="text-lg font-bold text-slate-900 dark:text-stone-50 mt-0.5">{{ ($devInfo['sleep']['wake_window_min'] ?? 0) }}-{{ ($devInfo['sleep']['wake_window_max'] ?? 0) }} dk</p>
-                            <p class="text-xs text-slate-400 dark:text-stone-500">Uyaniklik penceresi</p>
+                            <p class="text-xs text-slate-400 dark:text-stone-500">{{ __('messages.wake_window') }}</p>
                         </div>
                         <div class="p-4 bg-white dark:bg-stone-800/80 text-center">
-                            <p class="text-xs text-slate-500 dark:text-stone-400">Yatma Saati</p>
+                            <p class="text-xs text-slate-500 dark:text-stone-400">{{ __('messages.bedtime') }}</p>
                             <p class="text-lg font-bold text-slate-900 dark:text-stone-50 mt-0.5">{{ $devInfo['sleep']['bedtime'] ?? '-' }}</p>
-                            <p class="text-xs text-slate-400 dark:text-stone-500">Onerilen</p>
+                            <p class="text-xs text-slate-400 dark:text-stone-500">{{ __('messages.recommended') }}</p>
                         </div>
                     </div>
 
@@ -131,13 +131,13 @@
 
                         <!-- Feeding Info -->
                         <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700">
-                            <h5 class="text-sm font-semibold text-slate-900 dark:text-stone-50 mb-2">Beslenme</h5>
+                            <h5 class="text-sm font-semibold text-slate-900 dark:text-stone-50 mb-2">{{ __('messages.feeding') }}</h5>
                             @php $feeding = $devInfo['feeding']; @endphp
                             <div class="space-y-1.5 text-xs text-slate-600 dark:text-stone-400">
-                                <p><span class="font-medium text-slate-700 dark:text-stone-300">Tur:</span> {{ $feeding['type'] ?? '' }}</p>
-                                <p><span class="font-medium text-slate-700 dark:text-stone-300">Siklik:</span> {{ $feeding['frequency'] ?? '' }}</p>
+                                <p><span class="font-medium text-slate-700 dark:text-stone-300">{{ __('messages.type') }}:</span> {{ $feeding['type'] ?? '' }}</p>
+                                <p><span class="font-medium text-slate-700 dark:text-stone-300">{{ __('messages.frequency') }}:</span> {{ $feeding['frequency'] ?? '' }}</p>
                                 @if(!empty($feeding['amount']))
-                                <p><span class="font-medium text-slate-700 dark:text-stone-300">Miktar:</span> {{ $feeding['amount'] }}</p>
+                                <p><span class="font-medium text-slate-700 dark:text-stone-300">{{ __('messages.amount') }}:</span> {{ $feeding['amount'] }}</p>
                                 @endif
                             </div>
                         </div>
@@ -146,7 +146,7 @@
                         <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700">
                             <h5 class="text-sm font-semibold text-slate-900 dark:text-stone-50 mb-2">{{ __('messages.development_stage') }}</h5>
                             <div class="space-y-2">
-                                @foreach(['motor' => 'Motor', 'cognitive' => 'Bilissel', 'social' => 'Sosyal', 'language' => 'Dil'] as $key => $label)
+                                @foreach(['motor' => __('messages.dev_motor'), 'cognitive' => __('messages.dev_cognitive'), 'social' => __('messages.dev_social'), 'language' => __('messages.dev_language')] as $key => $label)
                                     @php $items = $devInfo['development'][$key] ?? []; @endphp
                                     @if(!empty($items))
                                     <div>
@@ -177,7 +177,7 @@
                         <!-- Recommended Activities -->
                         @if(!empty($devInfo['activities']))
                         <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700">
-                            <h5 class="text-sm font-semibold text-slate-900 dark:text-stone-50 mb-2">Onerilen Aktiviteler</h5>
+                            <h5 class="text-sm font-semibold text-slate-900 dark:text-stone-50 mb-2">{{ __('messages.recommended_activities') }}</h5>
                             <div class="flex flex-wrap gap-1.5">
                                 @foreach($devInfo['activities'] as $act)
                                 <span class="inline-flex items-center px-2 py-1 rounded-full text-xs bg-slate-200/80 dark:bg-slate-700 text-slate-800 dark:text-slate-100">{{ $act }}</span>
@@ -189,7 +189,7 @@
                         <!-- Warnings -->
                         @if(!empty($devInfo['warnings']))
                         <div class="p-4 rounded-xl bg-amber-50 dark:bg-amber-950/35 border border-amber-200/90 dark:border-amber-800/80">
-                            <h5 class="text-sm font-semibold text-amber-950 dark:text-amber-100 mb-2">Dikkat Edilmesi Gerekenler</h5>
+                            <h5 class="text-sm font-semibold text-amber-950 dark:text-amber-100 mb-2">{{ __('messages.things_to_watch') }}</h5>
                             <ul class="space-y-1">
                                 @foreach($devInfo['warnings'] as $w)
                                 <li class="flex items-start gap-2 text-xs text-stone-900 dark:text-stone-100">
@@ -207,15 +207,15 @@
                         <div class="flex flex-wrap gap-2">
                             <a href="{{ route('daily-plan') }}" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
                                 <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" /></svg>
-                                Gunluk Plan
+                                {{ __('messages.daily_plan') }}
                             </a>
                             <a href="{{ route('development.index') }}" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
                                 <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" /></svg>
-                                Gelisim Takvimi
+                                {{ __('messages.development_schedule') }}
                             </a>
                             <a href="{{ route('sleep.index') }}" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
                                 <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" /></svg>
-                                Uyku Takibi
+                                {{ __('messages.sleep_tracking') }}
                             </a>
                         </div>
                     </div>

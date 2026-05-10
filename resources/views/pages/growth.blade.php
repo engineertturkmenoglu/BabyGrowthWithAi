@@ -1,4 +1,4 @@
 <x-app-layout>
-    <x-slot name="header">Buyume Takibi</x-slot>
+    <x-slot name="header">{{ __('messages.growth_tracking') }}</x-slot>
     <livewire:growth.growth-tracker />
 </x-app-layout>

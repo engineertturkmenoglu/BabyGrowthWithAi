@@ -1,5 +1,5 @@
 <x-app-layout>
-    <x-slot name="header">Gunluk Plan</x-slot>
+    <x-slot name="header">{{ __('messages.daily_plan') }}</x-slot>
 
     @php
         $baby = null;
@@ -18,14 +18,14 @@
 
     @if(!$baby)
         <div class="flex flex-col items-center justify-center py-20 text-center">
-            <p class="text-slate-500 dark:text-stone-400 mb-4">Gunluk plan gormek icin bebek ekleyin.</p>
+            <p class="text-slate-500 dark:text-stone-400 mb-4">{{ __('messages.add_baby_for_daily_plan') }}</p>
             <a href="{{ route('babies.index') }}" class="px-4 py-2 text-sm font-medium text-white bg-slate-700 rounded-xl hover:bg-slate-800">{{ __('messages.add_baby') }}</a>
         </div>
     @else
         <!-- Header -->
         <div class="mb-6">
             <div class="flex items-center gap-3 mb-1">
-                <h1 class="text-2xl font-bold text-slate-900 dark:text-stone-50">{{ $baby->name }} - Gunluk Plan</h1>
+                <h1 class="text-2xl font-bold text-slate-900 dark:text-stone-50">{{ $baby->name }} - {{ __('messages.daily_plan') }}</h1>
                 <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">{{ $devInfo['age_short'] }}</span>
             </div>
             <p class="text-sm text-slate-500 dark:text-stone-400">{{ $devInfo['label'] }} - {{ now()->isoFormat('D MMMM Y, dddd') }}</p>
@@ -36,9 +36,9 @@
             <div class="lg:col-span-2">
                 <div class="bg-white dark:bg-stone-800/80 rounded-2xl border border-stone-200/90 dark:border-stone-700/75 shadow-sm">
                     <div class="px-5 py-4 border-b border-stone-200/90 dark:border-stone-700/75">
-                        <h3 class="text-lg font-semibold text-slate-900 dark:text-stone-50">Uyku & Beslenme Programi</h3>
+                        <h3 class="text-lg font-semibold text-slate-900 dark:text-stone-50">{{ __('messages.sleep_feeding_schedule') }}</h3>
                         <p class="text-sm text-slate-500 dark:text-stone-400 mt-1">
-                            Uyaniklik penceresi: {{ $dailyPlan['wake_window'] }} | Hedef yatma: {{ $dailyPlan['bedtime'] }}
+                            {{ __('messages.wake_window') }}: {{ $dailyPlan['wake_window'] }} | {{ __('messages.bedtime') }}: {{ $dailyPlan['bedtime'] }}
                         </p>
                     </div>
                     <div class="p-5">
@@ -81,7 +81,7 @@
                                         @if($isCurrent)
                                             <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
                                                 <span class="w-1.5 h-1.5 rounded-full bg-slate-600 dark:bg-slate-300 animate-pulse"></span>
-                                                Simdi
+                                                {{ __('messages.now') }}
                                             </span>
                                         @endif
                                     </div>
@@ -99,31 +99,31 @@
 
                 <!-- Sleep Summary -->
                 <div class="bg-white dark:bg-stone-800/80 rounded-2xl border border-stone-200/90 dark:border-stone-700/75 shadow-sm p-5">
-                    <h3 class="text-sm font-semibold text-slate-900 dark:text-stone-50 mb-4">Uyku Onerisi</h3>
+                    <h3 class="text-sm font-semibold text-slate-900 dark:text-stone-50 mb-4">{{ __('messages.sleep_recommendation') }}</h3>
                     @php $sleepInfo = $devInfo['sleep']; @endphp
                     <div class="space-y-4">
                         <div class="text-center p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-700">
                             <p class="text-3xl font-bold text-slate-800 dark:text-slate-100">{{ $sleepInfo['total_hours'] ?? '-' }}</p>
-                            <p class="text-xs text-slate-500 dark:text-stone-400 mt-1">saat/gun toplam uyku</p>
+                            <p class="text-xs text-slate-500 dark:text-stone-400 mt-1">{{ __('messages.hours_per_day_total') }}</p>
                         </div>
                         <div class="grid grid-cols-2 gap-3">
                             <div class="text-center p-3 rounded-xl bg-stone-50 dark:bg-stone-800/55">
                                 <p class="text-xl font-bold text-slate-900 dark:text-stone-50">{{ $sleepInfo['night_hours'] ?? '-' }}</p>
-                                <p class="text-xs text-slate-500 dark:text-stone-400">gece</p>
+                                <p class="text-xs text-slate-500 dark:text-stone-400">{{ __('messages.night') }}</p>
                             </div>
                             <div class="text-center p-3 rounded-xl bg-stone-50 dark:bg-stone-800/55">
                                 <p class="text-xl font-bold text-slate-900 dark:text-stone-50">{{ $sleepInfo['day_hours'] ?? '-' }}</p>
-                                <p class="text-xs text-slate-500 dark:text-stone-400">gunduz</p>
+                                <p class="text-xs text-slate-500 dark:text-stone-400">{{ __('messages.day') }}</p>
                             </div>
                         </div>
                         <div class="grid grid-cols-2 gap-3">
                             <div class="text-center p-3 rounded-xl bg-stone-50 dark:bg-stone-800/55">
                                 <p class="text-xl font-bold text-slate-900 dark:text-stone-50">{{ $sleepInfo['nap_count'] ?? '-' }}</p>
-                                <p class="text-xs text-slate-500 dark:text-stone-400">gunduz uykusu</p>
+                                <p class="text-xs text-slate-500 dark:text-stone-400">{{ __('messages.sleep_type_nap') }}</p>
                             </div>
                             <div class="text-center p-3 rounded-xl bg-stone-50 dark:bg-stone-800/55">
                                 <p class="text-xl font-bold text-slate-900 dark:text-stone-50">{{ ($sleepInfo['wake_window_min'] ?? 0) }}-{{ ($sleepInfo['wake_window_max'] ?? 0) }}</p>
-                                <p class="text-xs text-slate-500 dark:text-stone-400">dk uyaniklik</p>
+                                <p class="text-xs text-slate-500 dark:text-stone-400">{{ __('messages.min_awake') }}</p>
                             </div>
                         </div>
                     </div>
@@ -131,7 +131,7 @@
 
                 <!-- Feeding Guide -->
                 <div class="bg-white dark:bg-stone-800/80 rounded-2xl border border-stone-200/90 dark:border-stone-700/75 shadow-sm p-5">
-                    <h3 class="text-sm font-semibold text-slate-900 dark:text-stone-50 mb-3">Beslenme Rehberi</h3>
+                    <h3 class="text-sm font-semibold text-slate-900 dark:text-stone-50 mb-3">{{ __('messages.feeding_guide') }}</h3>
                     @php $feeding = $devInfo['feeding']; @endphp
                     <div class="space-y-3">
                         <div class="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-600">
@@ -140,7 +140,7 @@
                         </div>
                         @if(!empty($feeding['amount']))
                         <div class="flex justify-between text-sm">
-                            <span class="text-slate-500 dark:text-stone-400">Miktar</span>
+                            <span class="text-slate-500 dark:text-stone-400">{{ __('messages.amount') }}</span>
                             <span class="font-medium text-slate-900 dark:text-stone-50">{{ $feeding['amount'] }}</span>
                         </div>
                         @endif
@@ -148,7 +148,7 @@
 
                         @if(!empty($feeding['signs_of_hunger']))
                         <div class="pt-2 border-t border-stone-100 dark:border-stone-700/50 dark:border-stone-700/75">
-                            <p class="text-xs font-semibold text-slate-700 dark:text-stone-300 mb-1.5">Aclik Isretleri:</p>
+                            <p class="text-xs font-semibold text-slate-700 dark:text-stone-300 mb-1.5">{{ __('messages.hunger_signs') }}:</p>
                             <ul class="space-y-1">
                                 @foreach($feeding['signs_of_hunger'] as $sign)
                                 <li class="flex items-center gap-2 text-xs text-slate-600 dark:text-stone-400">
@@ -165,7 +165,7 @@
                 <!-- Today's Activities -->
                 @if(!empty($devInfo['activities']))
                 <div class="bg-white dark:bg-stone-800/80 rounded-2xl border border-stone-200/90 dark:border-stone-700/75 shadow-sm p-5">
-                    <h3 class="text-sm font-semibold text-slate-900 dark:text-stone-50 mb-3">Bugunku Aktiviteler</h3>
+                    <h3 class="text-sm font-semibold text-slate-900 dark:text-stone-50 mb-3">{{ __('messages.todays_activities') }}</h3>
                     <div class="space-y-2">
                         @foreach($devInfo['activities'] as $activity)
                         <label class="flex items-center gap-3 p-2.5 rounded-lg bg-stone-50 dark:bg-stone-800/40 cursor-pointer hover:bg-stone-100 dark:hover:bg-stone-700/55 transition-colors">
@@ -180,7 +180,7 @@
                 <!-- Tips -->
                 @if(!empty($devInfo['tips']))
                 <div class="bg-slate-50 dark:bg-slate-800/40 rounded-2xl border border-slate-200 dark:border-slate-700 p-5">
-                    <h3 class="text-sm font-semibold text-slate-800 dark:text-slate-200 mb-3">Gunun Ipuclari</h3>
+                    <h3 class="text-sm font-semibold text-slate-800 dark:text-slate-200 mb-3">{{ __('messages.daily_tips') }}</h3>
                     <div class="space-y-2">
                         @foreach($devInfo['tips'] as $tip)
                         <div class="flex items-start gap-2">

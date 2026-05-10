@@ -26,10 +26,10 @@ new #[Layout('layouts.guest')] class extends Component
 
 <div>
     <div class="mb-8">
-        <p class="text-xs font-bold uppercase tracking-[0.18em] text-violet-600">Welcome back</p>
-        <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-slate-900">Giris yapin</h2>
+        <p class="text-xs font-bold uppercase tracking-[0.18em] text-violet-600">{{ __('messages.login_kicker') }}</p>
+        <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-slate-900">{{ __('messages.login_heading') }}</h2>
         <p class="mt-3 text-sm leading-7 text-slate-500">
-            Hesabiniza girerek kayitlari, akilli bildirimleri ve AI yorumlarini ayni panelden yonetin.
+            {{ __('messages.login_subtext') }}
         </p>
     </div>
 
@@ -77,7 +77,7 @@ new #[Layout('layouts.guest')] class extends Component
         </div>
 
         <div class="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-xs leading-6 text-slate-500">
-            {{ app()->getLocale() === 'tr' ? 'Giris yaptiktan sonra bildirimler, kayitlar ve AI analizi ayni arayuzde gorunur.' : 'After login, reminders, records and AI insights appear in the same interface.' }}
+            {{ __('messages.login_info_box') }}
         </div>
     </form>
 </div>

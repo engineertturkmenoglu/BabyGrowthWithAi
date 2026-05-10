@@ -70,17 +70,17 @@
         <section class="bg-white dark:bg-stone-800/80 border border-slate-200/90 dark:border-stone-700/75 rounded-2xl shadow-sm p-5">
             <div class="flex items-center justify-between gap-3">
                 <div>
-                    <p class="text-slate-500 dark:text-slate-400 text-xs font-medium uppercase tracking-wider">Bildirim Merkezi</p>
-                    <h2 class="text-slate-900 dark:text-white text-lg font-semibold mt-0.5">Bildirim Ayarları</h2>
+                    <p class="text-slate-500 dark:text-slate-400 text-xs font-medium uppercase tracking-wider">{{ __('messages.notification_center') }}</p>
+                    <h2 class="text-slate-900 dark:text-white text-lg font-semibold mt-0.5">{{ __('messages.notification_settings') }}</h2>
                 </div>
                 <div class="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-medium border border-slate-200/80 dark:border-slate-600">
-                    {{ $unreadCount }} okunmamış
+                    {{ __('messages.unread_count', ['count' => $unreadCount]) }}
                 </div>
             </div>
         </section>
 
         <section class="space-y-3">
-            <h3 class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider px-1">Bildirim Tercihleri</h3>
+            <h3 class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider px-1">{{ __('messages.notification_preferences') }}</h3>
 
             <div class="bg-white dark:bg-stone-800/80 rounded-2xl border border-slate-200/90 dark:border-stone-700/75 shadow-sm p-2">
                 @foreach($notificationTypes as $type => $meta)
@@ -118,21 +118,21 @@
 
         <section class="space-y-3">
             <div class="flex items-center justify-between px-1">
-                <h3 class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Son Bildirimler</h3>
+                <h3 class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">{{ __('messages.recent_notifications') }}</h3>
                 @if($unreadCount > 0)
                     <button
                         type="button"
                         wire:click="markAllRead"
                         class="text-[11px] font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white"
                     >
-                        Tümünü Okundu İşaretle
+                        {{ __('messages.mark_all_read') }}
                     </button>
                 @endif
             </div>
 
             @if($notifications->isEmpty())
                 <div class="bg-white dark:bg-stone-800/80 rounded-2xl border border-slate-200/90 dark:border-stone-700/75 shadow-sm p-6 text-center">
-                    <p class="text-sm text-slate-500 dark:text-slate-400 dark:text-stone-500">Henüz bildirim bulunmuyor.</p>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 dark:text-stone-500">{{ __('messages.no_notifications_yet') }}</p>
                 </div>
             @else
                 <div class="space-y-3">

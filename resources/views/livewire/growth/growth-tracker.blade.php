@@ -1,8 +1,8 @@
 <div>
     @if(!$baby)
         <div class="text-center py-12">
-            <p class="text-slate-500 dark:text-stone-400">Lutfen once bir bebek ekleyin.</p>
-            <a href="{{ route('babies.index') }}" class="mt-4 inline-flex items-center gap-2 px-4 py-2 bg-slate-700 text-white rounded-lg text-sm font-medium hover:bg-slate-800">Bebek Ekle</a>
+            <p class="text-slate-500 dark:text-stone-400">{{ __('messages.please_add_baby') }}</p>
+            <a href="{{ route('babies.index') }}" class="mt-4 inline-flex items-center gap-2 px-4 py-2 bg-slate-700 text-white rounded-lg text-sm font-medium hover:bg-slate-800">{{ __('messages.add_baby') }}</a>
         </div>
     @else
         <!-- Latest Summary -->
@@ -15,11 +15,11 @@
                         <svg class="w-5 h-5 text-slate-600 dark:text-slate-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v17.25m0 0c-1.472 0-2.882.265-4.185.75M12 20.25c1.472 0 2.882.265 4.185.75M18.75 4.97A48.416 48.416 0 0012 4.5c-2.291 0-4.545.16-6.75.47m13.5 0c1.01.143 2.01.317 3 .52m-3-.52l2.62 10.726c.122.499-.106 1.028-.589 1.202a5.988 5.988 0 01-2.031.352 5.988 5.988 0 01-2.031-.352c-.483-.174-.711-.703-.59-1.202L18.75 4.971zm-16.5.52c.99-.203 1.99-.377 3-.52m0 0l2.62 10.726c.122.499-.106 1.028-.589 1.202a5.989 5.989 0 01-2.031.352 5.989 5.989 0 01-2.031-.352c-.483-.174-.711-.703-.59-1.202L5.25 4.971z" /></svg>
                     </div>
                     <div>
-                        <p class="text-xs text-slate-500 dark:text-stone-400">Kilo</p>
+                        <p class="text-xs text-slate-500 dark:text-stone-400">{{ __('messages.weight') }}</p>
                         <p class="text-xl font-bold text-slate-900 dark:text-stone-50">{{ $summary['weight']['value'] }} kg</p>
                     </div>
                 </div>
-                <p class="text-xs font-medium text-slate-600 dark:text-slate-400">Persentil: {{ $summary['weight']['percentile'] }}</p>
+                <p class="text-xs font-medium text-slate-600 dark:text-slate-400">{{ __('messages.percentile') }}: {{ $summary['weight']['percentile'] }}</p>
             </div>
             @endif
 
@@ -30,11 +30,11 @@
                         <svg class="w-5 h-5 text-slate-600 dark:text-slate-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7.5L7.5 3m0 0L12 7.5M7.5 3v13.5m13.5-4.5L16.5 7.5m0 0L12 12m4.5-4.5V21" /></svg>
                     </div>
                     <div>
-                        <p class="text-xs text-slate-500 dark:text-stone-400">Boy</p>
+                        <p class="text-xs text-slate-500 dark:text-stone-400">{{ __('messages.height') }}</p>
                         <p class="text-xl font-bold text-slate-900 dark:text-stone-50">{{ $summary['height']['value'] }} cm</p>
                     </div>
                 </div>
-                <p class="text-xs font-medium text-green-600 dark:text-green-400">Persentil: {{ $summary['height']['percentile'] }}</p>
+                <p class="text-xs font-medium text-green-600 dark:text-green-400">{{ __('messages.percentile') }}: {{ $summary['height']['percentile'] }}</p>
             </div>
             @endif
 
@@ -45,11 +45,11 @@
                         <svg class="w-5 h-5 text-slate-600 dark:text-slate-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15.182 15.182a4.5 4.5 0 01-6.364 0M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
                     </div>
                     <div>
-                        <p class="text-xs text-slate-500 dark:text-stone-400">Bas Cevresi</p>
+                        <p class="text-xs text-slate-500 dark:text-stone-400">{{ __('messages.head_circumference') }}</p>
                         <p class="text-xl font-bold text-slate-900 dark:text-stone-50">{{ $summary['head']['value'] }} cm</p>
                     </div>
                 </div>
-                <p class="text-xs font-medium text-slate-600 dark:text-slate-400">Persentil: {{ $summary['head']['percentile'] }}</p>
+                <p class="text-xs font-medium text-slate-600 dark:text-slate-400">{{ __('messages.percentile') }}: {{ $summary['head']['percentile'] }}</p>
             </div>
             @endif
         </div>
@@ -59,9 +59,9 @@
         <div class="mb-6 bg-white dark:bg-stone-800/80 rounded-2xl border border-stone-200/90 dark:border-stone-700/75 shadow-sm">
             <div class="px-4 sm:px-5 py-4 border-b border-stone-200/90 dark:border-stone-700/75">
                 <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-                    <h3 class="text-base font-semibold text-slate-900 dark:text-stone-50 shrink-0">Buyume Grafigi (WHO)</h3>
+                    <h3 class="text-base font-semibold text-slate-900 dark:text-stone-50 shrink-0">{{ __('messages.growth_chart_who') }}</h3>
                     <div class="flex gap-2 overflow-x-auto pb-1 sm:pb-0 -mx-1 px-1 sm:mx-0 sm:px-0">
-                        @foreach(['weight' => 'Kilo', 'height' => 'Boy', 'head_circumference' => 'Bas'] as $key => $label)
+                        @foreach(['weight' => __('messages.weight'), 'height' => __('messages.height'), 'head_circumference' => __('messages.head_abbr')] as $key => $label)
                         <button type="button" wire:click="setChart('{{ $key }}')"
                             class="shrink-0 px-3 py-1.5 text-xs font-medium rounded-lg transition-colors border border-transparent {{ $activeChart === $key ? 'bg-slate-200 dark:bg-slate-700 text-slate-900 dark:text-stone-50 border-slate-300/60 dark:border-slate-600' : 'text-slate-700 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-700/55' }}">
                             {{ $label }}
@@ -80,9 +80,9 @@
                     <canvas x-ref="chartCanvas"></canvas>
                 </div>
                 <div class="mt-3 flex flex-wrap items-center gap-4 text-xs text-slate-500 dark:text-stone-400">
-                    <span class="flex items-center gap-1"><span class="w-3 h-0.5 bg-gray-300 rounded"></span>P3 - P97 Araligi</span>
-                    <span class="flex items-center gap-1"><span class="w-3 h-0.5 bg-slate-400 rounded"></span>P50 (Ortalama)</span>
-                    <span class="flex items-center gap-1"><span class="w-3 h-3 bg-slate-700 rounded-full"></span>Bebeginiz</span>
+                    <span class="flex items-center gap-1"><span class="w-3 h-0.5 bg-gray-300 rounded"></span>{{ __('messages.p3_p97_range') }}</span>
+                    <span class="flex items-center gap-1"><span class="w-3 h-0.5 bg-slate-400 rounded"></span>{{ __('messages.p50_average') }}</span>
+                    <span class="flex items-center gap-1"><span class="w-3 h-3 bg-slate-700 rounded-full"></span>{{ __('messages.your_baby') }}</span>
                 </div>
             </div>
         </div>
@@ -91,40 +91,40 @@
         <div class="flex justify-end mb-4">
             <button wire:click="$toggle('showForm')" class="inline-flex items-center gap-2 px-4 py-2 bg-slate-700 hover:bg-slate-800 text-white rounded-lg text-sm font-medium transition-colors">
                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" /></svg>
-                Olcum Ekle
+                {{ __('messages.add_measurement') }}
             </button>
         </div>
 
         <!-- Add Record Form -->
         @if($showForm)
         <div class="mb-6 p-5 bg-white dark:bg-stone-800/80 rounded-2xl border border-stone-200/90 dark:border-stone-700/75 shadow-sm">
-            <h4 class="text-sm font-semibold text-slate-900 dark:text-stone-50 mb-4">Yeni Olcum</h4>
+            <h4 class="text-sm font-semibold text-slate-900 dark:text-stone-50 mb-4">{{ __('messages.new_measurement') }}</h4>
             <form wire:submit="saveRecord" class="space-y-4">
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
                     <div>
-                        <label class="block text-sm font-medium text-slate-700 dark:text-stone-300 mb-1">Tarih</label>
+                        <label class="block text-sm font-medium text-slate-700 dark:text-stone-300 mb-1">{{ __('messages.date') }}</label>
                         <input type="date" wire:model="measuredAt" class="w-full rounded-lg border-stone-300/90 dark:border-stone-600/60 bg-white dark:bg-stone-800/55 text-slate-900 dark:text-stone-50 text-sm">
                     </div>
                     <div>
-                        <label class="block text-sm font-medium text-slate-700 dark:text-stone-300 mb-1">Kilo (kg)</label>
+                        <label class="block text-sm font-medium text-slate-700 dark:text-stone-300 mb-1">{{ __('messages.weight_kg') }}</label>
                         <input type="number" wire:model="weightKg" step="0.01" min="0" max="30" class="w-full rounded-lg border-stone-300/90 dark:border-stone-600/60 bg-white dark:bg-stone-800/55 text-slate-900 dark:text-stone-50 text-sm" placeholder="3.50">
                     </div>
                     <div>
-                        <label class="block text-sm font-medium text-slate-700 dark:text-stone-300 mb-1">Boy (cm)</label>
+                        <label class="block text-sm font-medium text-slate-700 dark:text-stone-300 mb-1">{{ __('messages.height_cm') }}</label>
                         <input type="number" wire:model="heightCm" step="0.1" min="0" max="120" class="w-full rounded-lg border-stone-300/90 dark:border-stone-600/60 bg-white dark:bg-stone-800/55 text-slate-900 dark:text-stone-50 text-sm" placeholder="50.0">
                     </div>
                     <div>
-                        <label class="block text-sm font-medium text-slate-700 dark:text-stone-300 mb-1">Bas Cevresi (cm)</label>
+                        <label class="block text-sm font-medium text-slate-700 dark:text-stone-300 mb-1">{{ __('messages.head_circumference_cm') }}</label>
                         <input type="number" wire:model="headCircumferenceCm" step="0.1" min="0" max="60" class="w-full rounded-lg border-stone-300/90 dark:border-stone-600/60 bg-white dark:bg-stone-800/55 text-slate-900 dark:text-stone-50 text-sm" placeholder="34.5">
                     </div>
                 </div>
                 <div>
-                    <label class="block text-sm font-medium text-slate-700 dark:text-stone-300 mb-1">Not</label>
-                    <textarea wire:model="notes" rows="2" class="w-full rounded-lg border-stone-300/90 dark:border-stone-600/60 bg-white dark:bg-stone-800/55 text-slate-900 dark:text-stone-50 text-sm" placeholder="Doktor kontrolu notlari..."></textarea>
+                    <label class="block text-sm font-medium text-slate-700 dark:text-stone-300 mb-1">{{ __('messages.sleep_notes') }}</label>
+                    <textarea wire:model="notes" rows="2" class="w-full rounded-lg border-stone-300/90 dark:border-stone-600/60 bg-white dark:bg-stone-800/55 text-slate-900 dark:text-stone-50 text-sm" placeholder="{{ __('messages.doctor_notes_placeholder') }}"></textarea>
                 </div>
                 <div class="flex gap-3">
-                    <button type="submit" class="px-4 py-2 bg-slate-700 hover:bg-slate-800 text-white rounded-lg text-sm font-medium">Kaydet</button>
-                    <button type="button" wire:click="$set('showForm', false)" class="px-4 py-2 bg-stone-100 dark:bg-stone-800/55 text-slate-700 dark:text-stone-300 rounded-lg text-sm font-medium hover:bg-stone-200 dark:hover:bg-stone-700">Iptal</button>
+                    <button type="submit" class="px-4 py-2 bg-slate-700 hover:bg-slate-800 text-white rounded-lg text-sm font-medium">{{ __('messages.save') }}</button>
+                    <button type="button" wire:click="$set('showForm', false)" class="px-4 py-2 bg-stone-100 dark:bg-stone-800/55 text-slate-700 dark:text-stone-300 rounded-lg text-sm font-medium hover:bg-stone-200 dark:hover:bg-stone-700">{{ __('messages.cancel') }}</button>
                 </div>
             </form>
         </div>
@@ -137,12 +137,12 @@
             <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-700">
                 <div class="flex items-center gap-2">
                     <svg class="w-5 h-5 text-slate-600 dark:text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3m0 0l.5 1.5m-.5-1.5h-9.5m0 0l-.5 1.5m.75-9l3-3 2.148 2.148A12.061 12.061 0 0116.5 7.605" /></svg>
-                    <h3 class="text-base font-semibold text-slate-800 dark:text-slate-100">Buyume Tahmini (6 Ay)</h3>
+                    <h3 class="text-base font-semibold text-slate-800 dark:text-slate-100">{{ __('messages.growth_prediction_6m') }}</h3>
                 </div>
             </div>
             <div class="p-5">
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                    @foreach(['weight' => 'Kilo', 'height' => 'Boy', 'head' => 'Bas Cevresi'] as $key => $label)
+                    @foreach(['weight' => __('messages.weight'), 'height' => __('messages.height'), 'head' => __('messages.head_circumference')] as $key => $label)
                     @if(isset($predictions[$key]))
                     @php $p = $predictions[$key]; @endphp
                     <div class="p-4 bg-white dark:bg-stone-800/80 rounded-xl border border-slate-200 dark:border-slate-700">
@@ -153,22 +153,22 @@
                             <span class="text-lg font-bold text-slate-700 dark:text-slate-200">{{ $p['six_month_estimate'] }}</span>
                             <span class="text-xs text-slate-500 dark:text-stone-400 mb-0.5">{{ $p['unit'] }}</span>
                         </div>
-                        <p class="text-[10px] text-slate-400 dark:text-stone-500">Aylik artis: {{ $p['growth_rate'] > 0 ? '+' : '' }}{{ round($p['growth_rate'], 2) }} {{ $p['unit'] }}</p>
+                        <p class="text-[10px] text-slate-400 dark:text-stone-500">{{ __('messages.monthly_increase') }}: {{ $p['growth_rate'] > 0 ? '+' : '' }}{{ round($p['growth_rate'], 2) }} {{ $p['unit'] }}</p>
                     </div>
                     @endif
                     @endforeach
                 </div>
-                <p class="text-[10px] text-slate-500 dark:text-slate-400 mt-3 text-center">* Tahminler mevcut buyume hizina dayanmaktadir, kesin sonuc degildir.</p>
+                <p class="text-[10px] text-slate-500 dark:text-slate-400 mt-3 text-center">{{ __('messages.growth_prediction_disclaimer') }}</p>
             </div>
         </div>
         @endif
 
         <div class="bg-white dark:bg-stone-800/80 rounded-2xl border border-stone-200/90 dark:border-stone-700/75 shadow-sm overflow-hidden">
             <div class="px-4 sm:px-5 py-4 border-b border-stone-200/90 dark:border-stone-700/75">
-                <h3 class="text-base font-semibold text-slate-900 dark:text-stone-50">Olcum Gecmisi</h3>
+                <h3 class="text-base font-semibold text-slate-900 dark:text-stone-50">{{ __('messages.measurement_history') }}</h3>
             </div>
             @if($records->isEmpty())
-                <div class="p-8 text-center text-slate-500 dark:text-stone-400 text-sm">Henuz olcum kaydi yok.</div>
+                <div class="p-8 text-center text-slate-500 dark:text-stone-400 text-sm">{{ __('messages.no_measurement_records') }}</div>
             @else
                 {{-- Mobil: Kart layout --}}
                 <div class="sm:hidden divide-y divide-stone-100 dark:divide-stone-700/70">
@@ -185,7 +185,7 @@
                             <p class="mt-1.5 text-xs text-slate-500 dark:text-stone-400 break-words">{{ $record->notes }}</p>
                             @endif
                         </div>
-                        <button wire:click="deleteRecord({{ $record->id }})" wire:confirm="Bu kaydi silmek istediginize emin misiniz?" class="shrink-0 p-1.5 text-slate-400 dark:text-stone-500 hover:text-red-500 rounded-lg hover:bg-stone-100 dark:hover:bg-stone-700/55 transition-colors">
+                        <button wire:click="deleteRecord({{ $record->id }})" wire:confirm="{{ __('messages.confirm_delete_record') }}" class="shrink-0 p-1.5 text-slate-400 dark:text-stone-500 hover:text-red-500 rounded-lg hover:bg-stone-100 dark:hover:bg-stone-700/55 transition-colors">
                             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0" /></svg>
                         </button>
                     </div>
@@ -197,11 +197,11 @@
                     <table class="w-full text-sm min-w-[500px]">
                         <thead class="bg-stone-50 dark:bg-stone-800/40">
                             <tr>
-                                <th class="px-5 py-3 text-left text-xs font-semibold text-slate-500 dark:text-stone-400 uppercase">Tarih</th>
-                                <th class="px-5 py-3 text-left text-xs font-semibold text-slate-500 dark:text-stone-400 uppercase">Kilo</th>
-                                <th class="px-5 py-3 text-left text-xs font-semibold text-slate-500 dark:text-stone-400 uppercase">Boy</th>
-                                <th class="px-5 py-3 text-left text-xs font-semibold text-slate-500 dark:text-stone-400 uppercase">Bas Cevresi</th>
-                                <th class="px-5 py-3 text-left text-xs font-semibold text-slate-500 dark:text-stone-400 uppercase">Not</th>
+                                <th class="px-5 py-3 text-left text-xs font-semibold text-slate-500 dark:text-stone-400 uppercase">{{ __('messages.date') }}</th>
+                                <th class="px-5 py-3 text-left text-xs font-semibold text-slate-500 dark:text-stone-400 uppercase">{{ __('messages.weight') }}</th>
+                                <th class="px-5 py-3 text-left text-xs font-semibold text-slate-500 dark:text-stone-400 uppercase">{{ __('messages.height') }}</th>
+                                <th class="px-5 py-3 text-left text-xs font-semibold text-slate-500 dark:text-stone-400 uppercase">{{ __('messages.head_circumference') }}</th>
+                                <th class="px-5 py-3 text-left text-xs font-semibold text-slate-500 dark:text-stone-400 uppercase">{{ __('messages.sleep_notes') }}</th>
                                 <th class="px-5 py-3"></th>
                             </tr>
                         </thead>
@@ -214,7 +214,7 @@
                                 <td class="px-5 py-3 text-gray-600 dark:text-gray-300">{{ $record->head_circumference_cm ? $record->head_circumference_cm . ' cm' : '-' }}</td>
                                 <td class="px-5 py-3 text-slate-500 dark:text-stone-400 text-xs max-w-xs">{{ $record->notes ?? '-' }}</td>
                                 <td class="px-5 py-3">
-                                    <button wire:click="deleteRecord({{ $record->id }})" wire:confirm="Bu kaydi silmek istediginize emin misiniz?" class="p-1.5 text-slate-400 dark:text-stone-500 hover:text-red-500 rounded-lg hover:bg-stone-100 dark:hover:bg-stone-700/55 transition-colors">
+                                    <button wire:click="deleteRecord({{ $record->id }})" wire:confirm="{{ __('messages.confirm_delete_record') }}" class="p-1.5 text-slate-400 dark:text-stone-500 hover:text-red-500 rounded-lg hover:bg-stone-100 dark:hover:bg-stone-700/55 transition-colors">
                                         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0" /></svg>
                                     </button>
                                 </td>

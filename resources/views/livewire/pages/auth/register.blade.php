@@ -38,10 +38,10 @@ new #[Layout('layouts.guest')] class extends Component
 
 <div>
     <div class="mb-8">
-        <p class="text-xs font-bold uppercase tracking-[0.18em] text-violet-600">Create account</p>
-        <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-slate-900">Yeni hesap olustur</h2>
+        <p class="text-xs font-bold uppercase tracking-[0.18em] text-violet-600">{{ __('messages.register_kicker') }}</p>
+        <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-slate-900">{{ __('messages.register_heading') }}</h2>
         <p class="mt-3 text-sm leading-7 text-slate-500">
-            Uyku, beslenme, gelisim ve bildirim kayitlarini tek bir profesyonel panelde toplamak icin hemen baslayin.
+            {{ __('messages.register_subtext') }}
         </p>
     </div>
 
@@ -94,7 +94,7 @@ new #[Layout('layouts.guest')] class extends Component
         </div>
 
         <div class="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-xs leading-6 text-slate-500">
-            {{ app()->getLocale() === 'tr' ? 'Ucretsiz baslayin; daha sonra AI ozellikleri ve premium modullerle devam edin.' : 'Start free, then continue with AI features and premium modules when needed.' }}
+            {{ __('messages.register_info_box') }}
         </div>
     </form>
 </div>

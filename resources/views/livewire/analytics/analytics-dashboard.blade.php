@@ -1,7 +1,7 @@
 <div>
     @if(!$baby)
         <div class="text-center py-12">
-            <p class="text-slate-500 dark:text-stone-400">Lutfen once bir bebek ekleyin.</p>
+            <p class="text-slate-500 dark:text-stone-400">{{ __('messages.please_add_baby') }}</p>
         </div>
     @else
         <!-- Weekly Summary Cards -->
@@ -9,9 +9,9 @@
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
             @php
                 $summaryItems = [
-                    ['key' => 'sleep', 'label' => 'Haftalik Uyku', 'unit' => 'saat', 'icon' => 'M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z', 'color' => 'slate'],
-                    ['key' => 'feeding', 'label' => 'Haftalik Beslenme', 'unit' => 'sefer', 'icon' => 'M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z', 'color' => 'slate'],
-                    ['key' => 'diaper', 'label' => 'Haftalik Bez', 'unit' => 'adet', 'icon' => 'M15.362 5.214A8.252 8.252 0 0112 21 8.25 8.25 0 016.038 7.048 8.287 8.287 0 009 9.6a8.983 8.983 0 013.361-6.867 8.21 8.21 0 003 2.48z', 'color' => 'slate'],
+                    ['key' => 'sleep', 'label' => __('messages.weekly_sleep'), 'unit' => __('messages.hours_abbr'), 'icon' => 'M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z', 'color' => 'slate'],
+                    ['key' => 'feeding', 'label' => __('messages.weekly_feeding'), 'unit' => __('messages.times_unit'), 'icon' => 'M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z', 'color' => 'slate'],
+                    ['key' => 'diaper', 'label' => __('messages.weekly_diaper'), 'unit' => __('messages.pieces_unit'), 'icon' => 'M15.362 5.214A8.252 8.252 0 0112 21 8.25 8.25 0 016.038 7.048 8.287 8.287 0 009 9.6a8.983 8.983 0 013.361-6.867 8.21 8.21 0 003 2.48z', 'color' => 'slate'],
                 ];
             @endphp
             @foreach($summaryItems as $item)
@@ -31,7 +31,7 @@
                     @endif
                 </div>
                 <p class="text-2xl font-bold text-slate-900 dark:text-stone-50">{{ $data['this_week'] }} <span class="text-sm font-normal text-slate-400 dark:text-stone-500">{{ $item['unit'] }}</span></p>
-                <p class="text-xs text-slate-500 dark:text-stone-400 mt-1">Gecen hafta: {{ $data['last_week'] }} {{ $item['unit'] }}</p>
+                <p class="text-xs text-slate-500 dark:text-stone-400 mt-1">{{ __('messages.last_week') }}: {{ $data['last_week'] }} {{ $item['unit'] }}</p>
             </div>
             @endforeach
         </div>
@@ -40,7 +40,7 @@
         <!-- Growth Summary -->
         @if($growthSummary)
         <div class="mb-6 p-5 bg-slate-50 dark:bg-slate-800/40 rounded-2xl border border-slate-200 dark:border-slate-700">
-            <h3 class="text-sm font-semibold text-slate-800 dark:text-slate-100 mb-3">Son Buyume Olcumu ({{ $growthSummary['date'] }})</h3>
+            <h3 class="text-sm font-semibold text-slate-800 dark:text-slate-100 mb-3">{{ __('messages.last_growth_measurement') }} ({{ $growthSummary['date'] }})</h3>
             <div class="grid grid-cols-3 gap-4">
                 @if(isset($growthSummary['weight']))
                 <div>
@@ -69,7 +69,7 @@
             <div class="px-5 py-4 border-b border-stone-200/90 dark:border-stone-700/75">
                 <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                     <div class="flex gap-2 overflow-x-auto">
-                        @foreach(['sleep' => 'Uyku', 'feeding' => 'Beslenme', 'diaper' => 'Bez', 'temperature' => 'Ates'] as $chart => $label)
+                        @foreach(['sleep' => __('messages.sleep'), 'feeding' => __('messages.feeding'), 'diaper' => __('messages.diaper'), 'temperature' => __('messages.temperature')] as $chart => $label)
                         <button type="button" wire:click="setChart('{{ $chart }}')"
                             class="px-3 py-1.5 text-xs font-medium rounded-lg transition-colors whitespace-nowrap border border-transparent {{ $activeChart === $chart ? 'bg-slate-200 dark:bg-slate-700 text-slate-900 dark:text-stone-50 border-slate-300/60 dark:border-slate-600' : 'text-slate-700 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-700/55' }}">
                             {{ $label }}
@@ -107,7 +107,7 @@
                 </div>
                 @else
                 <div class="text-center py-12 text-slate-500 dark:text-stone-400 text-sm">
-                    Bu donem icin veri yok.
+                    {{ __('messages.no_data_for_period') }}
                 </div>
                 @endif
             </div>
@@ -122,15 +122,15 @@
                         <svg class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.455 2.456L21.75 6l-1.036.259a3.375 3.375 0 00-2.455 2.456zM16.894 20.567L16.5 21.75l-.394-1.183a2.25 2.25 0 00-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 001.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 001.423 1.423l1.183.394-1.183.394a2.25 2.25 0 00-1.423 1.423z" /></svg>
                     </div>
                     <div>
-                        <h3 class="text-base font-semibold text-slate-900 dark:text-stone-50">AI Koc Analizi</h3>
-                        <p class="text-xs text-slate-500 dark:text-stone-400">Son {{ $days }} gunde {{ $aiAnalytics['total_questions'] }} soru soruldu</p>
+                        <h3 class="text-base font-semibold text-slate-900 dark:text-stone-50">{{ __('messages.ai_coach_analysis') }}</h3>
+                        <p class="text-xs text-slate-500 dark:text-stone-400">{{ __('messages.questions_asked_in_days', ['count' => $aiAnalytics['total_questions'], 'days' => $days]) }}</p>
                     </div>
                 </div>
             </div>
             <div class="p-5">
                 <!-- Category Distribution -->
                 <div class="mb-6">
-                    <h4 class="text-sm font-medium text-slate-700 dark:text-stone-300 mb-3">En Cok Sorulan Konular</h4>
+                    <h4 class="text-sm font-medium text-slate-700 dark:text-stone-300 mb-3">{{ __('messages.most_asked_topics') }}</h4>
                     <div class="space-y-2">
                         @php
                             $categoryColors = [
@@ -144,9 +144,9 @@
                                 'general' => ['bg' => 'bg-slate-400', 'light' => 'bg-slate-100 dark:bg-slate-800/50'],
                             ];
                             $categoryLabels = [
-                                'sleep' => 'Uyku', 'feeding' => 'Beslenme', 'health' => 'Saglik',
-                                'development' => 'Gelisim', 'behavior' => 'Davranis', 'crying' => 'Aglama',
-                                'growth' => 'Buyume', 'general' => 'Genel',
+                                'sleep' => __('messages.cat_sleep'), 'feeding' => __('messages.cat_feeding'), 'health' => __('messages.cat_health'),
+                                'development' => __('messages.cat_development'), 'behavior' => __('messages.cat_behavior'), 'crying' => __('messages.cat_crying'),
+                                'growth' => __('messages.cat_growth'), 'general' => __('messages.cat_general'),
                             ];
                             $maxCount = max(array_values($aiAnalytics['category_distribution']));
                         @endphp
@@ -158,7 +158,7 @@
                         <div>
                             <div class="flex items-center justify-between mb-1">
                                 <span class="text-xs font-medium text-slate-600 dark:text-stone-400">{{ $categoryLabels[$cat] ?? $cat }}</span>
-                                <span class="text-xs text-slate-500 dark:text-stone-400">{{ $count }} soru</span>
+                                <span class="text-xs text-slate-500 dark:text-stone-400">{{ __('messages.question_count', ['count' => $count]) }}</span>
                             </div>
                             <div class="w-full h-2 rounded-full {{ $color['light'] }}">
                                 <div class="{{ $color['bg'] }} h-2 rounded-full transition-all" style="width: {{ $percentage }}%"></div>
@@ -171,7 +171,7 @@
                 <!-- Popular Tags -->
                 @if(!empty($aiAnalytics['top_tags']))
                 <div class="mb-6">
-                    <h4 class="text-sm font-medium text-slate-700 dark:text-stone-300 mb-3">Sik Gecen Konular</h4>
+                    <h4 class="text-sm font-medium text-slate-700 dark:text-stone-300 mb-3">{{ __('messages.frequent_topics') }}</h4>
                     <div class="flex flex-wrap gap-2">
                         @foreach($aiAnalytics['top_tags'] as $tag => $count)
                         <span class="inline-flex items-center gap-1 px-2.5 py-1 bg-stone-100 dark:bg-stone-800/55 text-slate-700 dark:text-stone-300 rounded-full text-xs">
@@ -185,7 +185,7 @@
 
                 <!-- Concern Level Distribution -->
                 @php
-                    $concernLabels = [1 => 'Bilgi', 2 => 'Hafif Endise', 3 => 'Orta Endise', 4 => 'Dikkat Gerekli', 5 => 'Acil'];
+                    $concernLabels = [1 => __('messages.concern_info'), 2 => __('messages.concern_mild'), 3 => __('messages.concern_moderate'), 4 => __('messages.concern_attention'), 5 => __('messages.concern_urgent')];
                 @endphp
                 @if(!empty($aiAnalytics['concern_distribution']))
                 <div class="mb-6">
@@ -204,7 +204,7 @@
                         @endphp
                         <div class="flex items-center gap-1.5 px-3 py-2 border rounded-xl {{ $concernChip['box'] }}">
                             <span class="w-2 h-2 rounded-full shrink-0 {{ $concernChip['dot'] }}"></span>
-                            <span class="text-xs font-medium {{ $concernChip['label'] }}">{{ $concernLabels[$level] ?? 'Diger' }}</span>
+                            <span class="text-xs font-medium {{ $concernChip['label'] }}">{{ $concernLabels[$level] ?? __('messages.other') }}</span>
                             <span class="text-xs {{ $concernChip['count'] }}">({{ $count }})</span>
                         </div>
                         @endforeach
@@ -217,7 +217,7 @@
                 <div>
                     <h4 class="text-sm font-medium text-red-600 dark:text-red-400 mb-3 flex items-center gap-2">
                         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" /></svg>
-                        Dikkat Gerektiren Konular
+                        {{ __('messages.attention_required_topics') }}
                     </h4>
                     <div class="space-y-2">
                         @foreach($aiAnalytics['high_concern'] as $insight)
@@ -243,7 +243,7 @@
         <div class="flex justify-end">
             <button onclick="window.print()" class="inline-flex items-center gap-2 px-4 py-2 bg-stone-100 dark:bg-stone-800/55 text-slate-700 dark:text-stone-300 rounded-lg text-sm font-medium hover:bg-stone-200 dark:hover:bg-stone-700 transition-colors">
                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M6.72 13.829c-.24.03-.48.062-.72.096m.72-.096a42.415 42.415 0 0110.56 0m-10.56 0L6.34 18m10.94-4.171c.24.03.48.062.72.096m-.72-.096L17.66 18m0 0l.229 2.523a1.125 1.125 0 01-1.12 1.227H7.231c-.662 0-1.18-.568-1.12-1.227L6.34 18m11.318 0h1.091A2.25 2.25 0 0021 15.75V9.456c0-1.081-.768-2.015-1.837-2.175a48.055 48.055 0 00-1.913-.247M6.34 18H5.25A2.25 2.25 0 013 15.75V9.456c0-1.081.768-2.015 1.837-2.175a48.041 48.041 0 011.913-.247m10.5 0a48.536 48.536 0 00-10.5 0m10.5 0V3.375c0-.621-.504-1.125-1.125-1.125h-8.25c-.621 0-1.125.504-1.125 1.125v3.659M18 10.5h.008v.008H18V10.5zm-3 0h.008v.008H15V10.5z" /></svg>
-                Yazdir / PDF
+                {{ __('messages.print_pdf') }}
             </button>
         </div>
     @endif

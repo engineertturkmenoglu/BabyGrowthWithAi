@@ -1,29 +1,29 @@
 <div>
     @if(!$baby)
         <div class="text-center py-12">
-            <p class="text-slate-500 dark:text-stone-400">Lutfen once bir bebek ekleyin.</p>
+            <p class="text-slate-500 dark:text-stone-400">{{ __('messages.please_add_baby') }}</p>
         </div>
     @else
         <!-- Summary Stats -->
         <div class="grid grid-cols-3 gap-4 mb-6">
             <div class="p-4 bg-white dark:bg-stone-800/80 rounded-2xl border border-stone-200/90 dark:border-stone-700/75 text-center">
                 <p class="text-3xl font-bold text-slate-900 dark:text-stone-50">{{ $emergedCount }}</p>
-                <p class="text-xs text-slate-500 dark:text-stone-400 mt-1">Cikan Dis</p>
+                <p class="text-xs text-slate-500 dark:text-stone-400 mt-1">{{ __('messages.emerged_teeth') }}</p>
             </div>
             <div class="p-4 bg-white dark:bg-stone-800/80 rounded-2xl border border-stone-200/90 dark:border-stone-700/75 text-center">
                 <p class="text-3xl font-bold text-amber-600 dark:text-amber-400">{{ $expectedNow }}</p>
-                <p class="text-xs text-slate-500 dark:text-stone-400 mt-1">Beklenen</p>
+                <p class="text-xs text-slate-500 dark:text-stone-400 mt-1">{{ __('messages.expected_teeth') }}</p>
             </div>
             <div class="p-4 bg-white dark:bg-stone-800/80 rounded-2xl border border-stone-200/90 dark:border-stone-700/75 text-center">
                 <p class="text-3xl font-bold text-slate-400 dark:text-stone-500">{{ $totalTeeth - $emergedCount }}</p>
-                <p class="text-xs text-slate-500 dark:text-stone-400 mt-1">Kalan</p>
+                <p class="text-xs text-slate-500 dark:text-stone-400 mt-1">{{ __('messages.remaining_teeth') }}</p>
             </div>
         </div>
 
         <!-- Progress Bar -->
         <div class="mb-6 p-4 bg-white dark:bg-stone-800/80 rounded-2xl border border-stone-200/90 dark:border-stone-700/75">
             <div class="flex items-center justify-between mb-2">
-                <span class="text-sm font-medium text-slate-700 dark:text-stone-300">Dis Gelisimi</span>
+                <span class="text-sm font-medium text-slate-700 dark:text-stone-300">{{ __('messages.tooth_development') }}</span>
                 <span class="text-sm text-slate-500 dark:text-stone-400">{{ $emergedCount }}/{{ $totalTeeth }}</span>
             </div>
             <div class="w-full bg-stone-200 dark:bg-gray-700 rounded-full h-3">
@@ -35,7 +35,7 @@
         <!-- Upper Teeth -->
         <div class="bg-white dark:bg-stone-800/80 rounded-2xl border border-stone-200/90 dark:border-stone-700/75 shadow-sm mb-4">
             <div class="px-5 py-3 border-b border-stone-200/90 dark:border-stone-700/75">
-                <h3 class="text-sm font-semibold text-slate-900 dark:text-stone-50">Ust Cene</h3>
+                <h3 class="text-sm font-semibold text-slate-900 dark:text-stone-50">{{ __('messages.upper_jaw') }}</h3>
             </div>
             <div class="divide-y divide-stone-100 dark:divide-stone-700/70">
                 @foreach($upperTeeth as $tooth)
@@ -70,25 +70,25 @@
                         <p class="text-sm font-medium" style="color: {{ $tooth['emerged'] ? '#15803d' : '#111827' }};">{{ $tooth['name'] }}</p>
                         <p class="text-xs" style="color: {{ $tooth['emerged'] ? '#16a34a' : '#9ca3af' }};">
                             @if($tooth['emerged'] && $tooth['emerged_date'])
-                                {{ \Carbon\Carbon::parse($tooth['emerged_date'])->format('d.m.Y') }} tarihinde cikti
+                                {{ __('messages.tooth_emerged_on', ['date' => \Carbon\Carbon::parse($tooth['emerged_date'])->format('d.m.Y')]) }}
                             @else
-                                {{ $tooth['range_start'] }}-{{ $tooth['range_end'] }} ay arasi beklenir
+                                {{ __('messages.tooth_expected_range', ['start' => $tooth['range_start'], 'end' => $tooth['range_end']]) }}
                             @endif
                         </p>
                     </div>
                     {{-- Badge --}}
                     <div class="shrink-0">
                         @if($tooth['emerged'])
-                            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold" style="background-color: #dcfce7; color: #15803d;">Cikti</span>
+                            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold" style="background-color: #dcfce7; color: #15803d;">{{ __('messages.tooth_emerged') }}</span>
                         @elseif($tooth['is_expected'])
                             <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold" style="background-color: #fef3c7; color: #92400e;">
                                 <span class="w-1.5 h-1.5 rounded-full animate-pulse" style="background-color: #f59e0b;"></span>
-                                Bekleniyor
+                                {{ __('messages.tooth_expected') }}
                             </span>
                         @elseif($tooth['is_late'])
-                            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold" style="background-color: #fee2e2; color: #dc2626;">Gecikti</span>
+                            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold" style="background-color: #fee2e2; color: #dc2626;">{{ __('messages.tooth_late') }}</span>
                         @else
-                            <span class="text-[10px] font-medium" style="color: #d1d5db;">{{ $tooth['avg_month'] }}. ay</span>
+                            <span class="text-[10px] font-medium" style="color: #d1d5db;">{{ $tooth['avg_month'] }}. {{ __('messages.month_abbr') }}</span>
                         @endif
                     </div>
                 </button>
@@ -99,7 +99,7 @@
         <!-- Lower Teeth -->
         <div class="bg-white dark:bg-stone-800/80 rounded-2xl border border-stone-200/90 dark:border-stone-700/75 shadow-sm mb-6">
             <div class="px-5 py-3 border-b border-stone-200/90 dark:border-stone-700/75">
-                <h3 class="text-sm font-semibold text-slate-900 dark:text-stone-50">Alt Cene</h3>
+                <h3 class="text-sm font-semibold text-slate-900 dark:text-stone-50">{{ __('messages.lower_jaw') }}</h3>
             </div>
             <div class="divide-y divide-stone-100 dark:divide-stone-700/70">
                 @foreach($lowerTeeth as $tooth)
@@ -134,25 +134,25 @@
                         <p class="text-sm font-medium" style="color: {{ $tooth['emerged'] ? '#15803d' : '#111827' }};">{{ $tooth['name'] }}</p>
                         <p class="text-xs" style="color: {{ $tooth['emerged'] ? '#16a34a' : '#9ca3af' }};">
                             @if($tooth['emerged'] && $tooth['emerged_date'])
-                                {{ \Carbon\Carbon::parse($tooth['emerged_date'])->format('d.m.Y') }} tarihinde cikti
+                                {{ __('messages.tooth_emerged_on', ['date' => \Carbon\Carbon::parse($tooth['emerged_date'])->format('d.m.Y')]) }}
                             @else
-                                {{ $tooth['range_start'] }}-{{ $tooth['range_end'] }} ay arasi beklenir
+                                {{ __('messages.tooth_expected_range', ['start' => $tooth['range_start'], 'end' => $tooth['range_end']]) }}
                             @endif
                         </p>
                     </div>
                     {{-- Badge --}}
                     <div class="shrink-0">
                         @if($tooth['emerged'])
-                            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold" style="background-color: #dcfce7; color: #15803d;">Cikti</span>
+                            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold" style="background-color: #dcfce7; color: #15803d;">{{ __('messages.tooth_emerged') }}</span>
                         @elseif($tooth['is_expected'])
                             <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold" style="background-color: #fef3c7; color: #92400e;">
                                 <span class="w-1.5 h-1.5 rounded-full animate-pulse" style="background-color: #f59e0b;"></span>
-                                Bekleniyor
+                                {{ __('messages.tooth_expected') }}
                             </span>
                         @elseif($tooth['is_late'])
-                            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold" style="background-color: #fee2e2; color: #dc2626;">Gecikti</span>
+                            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold" style="background-color: #fee2e2; color: #dc2626;">{{ __('messages.tooth_late') }}</span>
                         @else
-                            <span class="text-[10px] font-medium" style="color: #d1d5db;">{{ $tooth['avg_month'] }}. ay</span>
+                            <span class="text-[10px] font-medium" style="color: #d1d5db;">{{ $tooth['avg_month'] }}. {{ __('messages.month_abbr') }}</span>
                         @endif
                     </div>
                 </button>
@@ -165,15 +165,15 @@
             <div class="flex items-start gap-3">
                 <span class="text-2xl">💡</span>
                 <div>
-                    <h4 class="text-sm font-semibold text-slate-800 dark:text-slate-100 mb-2">Dis Cikarma Belirtileri</h4>
+                    <h4 class="text-sm font-semibold text-slate-800 dark:text-slate-100 mb-2">{{ __('messages.teething_signs_title') }}</h4>
                     <ul class="space-y-1 text-xs text-slate-600 dark:text-slate-400">
-                        <li>• Asiri salya akisi ve agza elini gotorme</li>
-                        <li>• Huzursuzluk, aglama ve uyku bozuklugu</li>
-                        <li>• Dis etlerinde sislik ve kizariklik</li>
-                        <li>• Isirma istegi ve beslenme sorunlari</li>
-                        <li>• Hafif ates (38°C altinda normal)</li>
+                        <li>• {{ __('messages.teething_sign_1') }}</li>
+                        <li>• {{ __('messages.teething_sign_2') }}</li>
+                        <li>• {{ __('messages.teething_sign_3') }}</li>
+                        <li>• {{ __('messages.teething_sign_4') }}</li>
+                        <li>• {{ __('messages.teething_sign_5') }}</li>
                     </ul>
-                    <p class="text-xs text-slate-600 dark:text-slate-400 mt-2 font-medium">Dis uzerine tiklayin cikmis olarak isaretleyin.</p>
+                    <p class="text-xs text-slate-600 dark:text-slate-400 mt-2 font-medium">{{ __('messages.teething_click_hint') }}</p>
                 </div>
             </div>
         </div>

@@ -106,9 +106,9 @@
                 <div class="flex items-center justify-between">
                     <h2 class="text-lg font-semibold text-slate-900 dark:text-stone-50 flex items-center gap-2">
                         <svg class="w-5 h-5 text-slate-600 dark:text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z" /></svg>
-                        {{ $baby->name }} - Uyku Rehberine Uyum
+                        {{ $baby->name }} - {{ __('messages.sleep_guide_compliance') }}
                     </h2>
-                    <span class="text-xs text-slate-400 dark:text-stone-500">Son {{ $compliance['data_days'] }} gunluk veri</span>
+                    <span class="text-xs text-slate-400 dark:text-stone-500">{{ __('messages.last_n_days_data', ['days' => $compliance['data_days']]) }}</span>
                 </div>
             </div>
             <div class="p-6">
@@ -118,7 +118,7 @@
                         @php
                             $ov = $compliance['overall'];
                             $ovColor = $ov >= 80 ? '#22c55e' : ($ov >= 60 ? '#f59e0b' : ($ov >= 40 ? '#f97316' : '#ef4444'));
-                            $ovLabel = $ov >= 80 ? 'Mukemmel' : ($ov >= 60 ? 'Iyi' : ($ov >= 40 ? 'Gelistirilebilir' : 'Dikkat'));
+                            $ovLabel = $ov >= 80 ? __('messages.compliance_excellent') : ($ov >= 60 ? __('messages.compliance_good') : ($ov >= 40 ? __('messages.compliance_improvable') : __('messages.compliance_attention')));
                             $circumference = 2 * 3.14159 * 54;
                             $dashOffset = $circumference * (1 - $ov / 100);
                         @endphp
@@ -141,15 +141,15 @@
                     @php $tc = $compliance['total_comp']; $tcC = $tc >= 80 ? '#22c55e' : ($tc >= 60 ? '#f59e0b' : '#ef4444'); @endphp
                     <div class="p-4 rounded-xl border" style="border-color: {{ $tcC }}30; background-color: {{ $tcC }}08;">
                         <div class="flex items-center justify-between mb-2">
-                            <span class="text-xs font-medium text-slate-600 dark:text-stone-400">Toplam Uyku</span>
+                            <span class="text-xs font-medium text-slate-600 dark:text-stone-400">{{ __('messages.total_sleep') }}</span>
                             <span class="text-sm font-bold" style="color: {{ $tcC }};">%{{ $tc }}</span>
                         </div>
                         <div class="w-full bg-stone-100 dark:bg-stone-800/55 rounded-full h-2 mb-2">
                             <div class="h-full rounded-full transition-all" style="width: {{ $tc }}%; background-color: {{ $tcC }};"></div>
                         </div>
                         <div class="flex justify-between text-[10px] text-slate-500 dark:text-stone-400">
-                            <span>Gercek: {{ intdiv($compliance['avg_total'], 60) }}s {{ $compliance['avg_total'] % 60 }}dk/gun</span>
-                            <span>Hedef: {{ intdiv($compliance['target_total'], 60) }}s {{ $compliance['target_total'] % 60 }}dk</span>
+                            <span>{{ __('messages.actual') }}: {{ intdiv($compliance['avg_total'], 60) }}{{ __('messages.h_abbr') }} {{ $compliance['avg_total'] % 60 }}{{ __('messages.min_abbr') }}/{{ __('messages.day_abbr') }}</span>
+                            <span>{{ __('messages.target') }}: {{ intdiv($compliance['target_total'], 60) }}{{ __('messages.h_abbr') }} {{ $compliance['target_total'] % 60 }}{{ __('messages.min_abbr') }}</span>
                         </div>
                     </div>
 
@@ -157,15 +157,15 @@
                     @php $nc = $compliance['night_comp']; $ncC = $nc >= 80 ? '#22c55e' : ($nc >= 60 ? '#f59e0b' : '#ef4444'); @endphp
                     <div class="p-4 rounded-xl border" style="border-color: {{ $ncC }}30; background-color: {{ $ncC }}08;">
                         <div class="flex items-center justify-between mb-2">
-                            <span class="text-xs font-medium text-slate-600 dark:text-stone-400">Gece Uykusu</span>
+                            <span class="text-xs font-medium text-slate-600 dark:text-stone-400">{{ __('messages.night_sleep') }}</span>
                             <span class="text-sm font-bold" style="color: {{ $ncC }};">%{{ $nc }}</span>
                         </div>
                         <div class="w-full bg-stone-100 dark:bg-stone-800/55 rounded-full h-2 mb-2">
                             <div class="h-full rounded-full transition-all" style="width: {{ $nc }}%; background-color: {{ $ncC }};"></div>
                         </div>
                         <div class="flex justify-between text-[10px] text-slate-500 dark:text-stone-400">
-                            <span>Gercek: {{ intdiv($compliance['avg_night'], 60) }}s {{ $compliance['avg_night'] % 60 }}dk</span>
-                            <span>Hedef: {{ intdiv($compliance['target_night'], 60) }}s {{ $compliance['target_night'] % 60 }}dk</span>
+                            <span>{{ __('messages.actual') }}: {{ intdiv($compliance['avg_night'], 60) }}{{ __('messages.h_abbr') }} {{ $compliance['avg_night'] % 60 }}{{ __('messages.min_abbr') }}</span>
+                            <span>{{ __('messages.target') }}: {{ intdiv($compliance['target_night'], 60) }}{{ __('messages.h_abbr') }} {{ $compliance['target_night'] % 60 }}{{ __('messages.min_abbr') }}</span>
                         </div>
                     </div>
 
@@ -173,15 +173,15 @@
                     @php $dc = $compliance['day_comp']; $dcC = $dc >= 80 ? '#22c55e' : ($dc >= 60 ? '#f59e0b' : '#ef4444'); @endphp
                     <div class="p-4 rounded-xl border" style="border-color: {{ $dcC }}30; background-color: {{ $dcC }}08;">
                         <div class="flex items-center justify-between mb-2">
-                            <span class="text-xs font-medium text-slate-600 dark:text-stone-400">Gunduz Uykusu</span>
+                            <span class="text-xs font-medium text-slate-600 dark:text-stone-400">{{ __('messages.day_sleep') }}</span>
                             <span class="text-sm font-bold" style="color: {{ $dcC }};">%{{ $dc }}</span>
                         </div>
                         <div class="w-full bg-stone-100 dark:bg-stone-800/55 rounded-full h-2 mb-2">
                             <div class="h-full rounded-full transition-all" style="width: {{ $dc }}%; background-color: {{ $dcC }};"></div>
                         </div>
                         <div class="flex justify-between text-[10px] text-slate-500 dark:text-stone-400">
-                            <span>Gercek: {{ intdiv($compliance['avg_day'], 60) }}s {{ $compliance['avg_day'] % 60 }}dk</span>
-                            <span>Hedef: {{ intdiv($compliance['target_day'], 60) }}s {{ $compliance['target_day'] % 60 }}dk</span>
+                            <span>{{ __('messages.actual') }}: {{ intdiv($compliance['avg_day'], 60) }}{{ __('messages.h_abbr') }} {{ $compliance['avg_day'] % 60 }}{{ __('messages.min_abbr') }}</span>
+                            <span>{{ __('messages.target') }}: {{ intdiv($compliance['target_day'], 60) }}{{ __('messages.h_abbr') }} {{ $compliance['target_day'] % 60 }}{{ __('messages.min_abbr') }}</span>
                         </div>
                     </div>
 
@@ -189,15 +189,15 @@
                     @php $npc = $compliance['nap_comp']; $npcC = $npc >= 80 ? '#22c55e' : ($npc >= 60 ? '#f59e0b' : '#ef4444'); @endphp
                     <div class="p-4 rounded-xl border" style="border-color: {{ $npcC }}30; background-color: {{ $npcC }}08;">
                         <div class="flex items-center justify-between mb-2">
-                            <span class="text-xs font-medium text-slate-600 dark:text-stone-400">Sekerleme Sayisi</span>
+                            <span class="text-xs font-medium text-slate-600 dark:text-stone-400">{{ __('messages.nap_count') }}</span>
                             <span class="text-sm font-bold" style="color: {{ $npcC }};">%{{ $npc }}</span>
                         </div>
                         <div class="w-full bg-stone-100 dark:bg-stone-800/55 rounded-full h-2 mb-2">
                             <div class="h-full rounded-full transition-all" style="width: {{ $npc }}%; background-color: {{ $npcC }};"></div>
                         </div>
                         <div class="flex justify-between text-[10px] text-slate-500 dark:text-stone-400">
-                            <span>Gercek: {{ $compliance['avg_nap_count'] }}/gun</span>
-                            <span>Hedef: {{ $compliance['target_nap_count'] }}/gun</span>
+                            <span>{{ __('messages.actual') }}: {{ $compliance['avg_nap_count'] }}/{{ __('messages.day_abbr') }}</span>
+                            <span>{{ __('messages.target') }}: {{ $compliance['target_nap_count'] }}/{{ __('messages.day_abbr') }}</span>
                         </div>
                     </div>
 
@@ -206,15 +206,15 @@
                     @php $wc = $compliance['ww_comp']; $wcC = $wc >= 80 ? '#22c55e' : ($wc >= 60 ? '#f59e0b' : '#ef4444'); @endphp
                     <div class="p-4 rounded-xl border" style="border-color: {{ $wcC }}30; background-color: {{ $wcC }}08;">
                         <div class="flex items-center justify-between mb-2">
-                            <span class="text-xs font-medium text-slate-600 dark:text-stone-400">Uyaniklik Penceresi</span>
+                            <span class="text-xs font-medium text-slate-600 dark:text-stone-400">{{ __('messages.wake_window') }}</span>
                             <span class="text-sm font-bold" style="color: {{ $wcC }};">%{{ $wc }}</span>
                         </div>
                         <div class="w-full bg-stone-100 dark:bg-stone-800/55 rounded-full h-2 mb-2">
                             <div class="h-full rounded-full transition-all" style="width: {{ $wc }}%; background-color: {{ $wcC }};"></div>
                         </div>
                         <div class="flex justify-between text-[10px] text-slate-500 dark:text-stone-400">
-                            <span>Gercek: {{ $compliance['avg_ww'] }} dk</span>
-                            <span>Hedef: {{ $compliance['target_ww'] }} dk</span>
+                            <span>{{ __('messages.actual') }}: {{ $compliance['avg_ww'] }} {{ __('messages.min_abbr') }}</span>
+                            <span>{{ __('messages.target') }}: {{ $compliance['target_ww'] }} {{ __('messages.min_abbr') }}</span>
                         </div>
                     </div>
                     @endif
@@ -224,7 +224,7 @@
                     @php $qv = $compliance['avg_quality']; $qc = $qv >= 4 ? '#22c55e' : ($qv >= 3 ? '#f59e0b' : '#ef4444'); @endphp
                     <div class="p-4 rounded-xl border" style="border-color: {{ $qc }}30; background-color: {{ $qc }}08;">
                         <div class="flex items-center justify-between mb-2">
-                            <span class="text-xs font-medium text-slate-600 dark:text-stone-400">Uyku Kalitesi</span>
+                            <span class="text-xs font-medium text-slate-600 dark:text-stone-400">{{ __('messages.sleep_quality') }}</span>
                             <span class="text-sm font-bold" style="color: {{ $qc }};">{{ $qv }}/5</span>
                         </div>
                         <div class="flex gap-1 mt-1">

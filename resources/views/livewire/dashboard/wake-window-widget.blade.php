@@ -40,7 +40,7 @@
                     </svg>
                 </div>
                 <div class="flex-1">
-                    <p class="text-sm font-medium text-slate-800 dark:text-slate-100">Bedtime: {{ $schedule['bedtime']->format('H:i') }}</p>
+                    <p class="text-sm font-medium text-slate-800 dark:text-slate-100">{{ __('messages.bedtime') }}: {{ $schedule['bedtime']->format('H:i') }}</p>
                 </div>
             </div>
         </div>

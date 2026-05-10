@@ -70,7 +70,7 @@
                             <p class="truncate text-xs font-medium text-slate-600 dark:text-stone-300">AI Coach</p>
                         </div>
                     </a>
-                    <button type="button" @click="sidebarOpen = false" class="rounded-lg p-2 text-slate-500 hover:bg-stone-100 dark:text-stone-400 dark:hover:bg-stone-700/50 lg:hidden" aria-label="Kapat">
+                    <button type="button" @click="sidebarOpen = false" class="rounded-lg p-2 text-slate-500 hover:bg-stone-100 dark:text-stone-400 dark:hover:bg-stone-700/50 lg:hidden" aria-label="{{ __('messages.close') }}">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
                     </button>
                 </div>
@@ -79,7 +79,7 @@
                 <nav class="min-h-0 flex-1 space-y-0.5 overflow-y-auto px-2 py-3">
                     <a href="{{ route('home') }}" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-stone-100 dark:text-stone-200 dark:hover:bg-stone-700/50">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 shrink-0 opacity-80" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" /></svg>
-                        Ana sayfa
+                        {{ __('messages.home') }}
                     </a>
                     <a href="{{ route('pricing') }}" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium {{ request()->routeIs('pricing') ? 'bg-stone-200/90 text-slate-900 dark:bg-stone-700/90 dark:text-white' : 'text-slate-700 hover:bg-stone-100 dark:text-stone-200 dark:hover:bg-stone-700/50' }}">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 shrink-0 opacity-80" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 8.25h19.5M2.25 15h19.5M10.5 3.75H8.25c-.621 0-1.125.504-1.125 1.125v2.25c0 .621.504 1.125 1.125 1.125h2.25c.621 0 1.125-.504 1.125-1.125v-2.25c0-.621-.504-1.125-1.125-1.125z" /></svg>
@@ -105,16 +105,16 @@
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 shrink-0 opacity-80" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
                             <path stroke-linecap="round" stroke-linejoin="round" d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />
                         </svg>
-                        {{ app()->getLocale() === 'tr' ? 'Ana Sayfa' : __('messages.dashboard') }}
+                        {{ __('messages.dashboard') }}
                     </a>
                     <a href="{{ route('notifications.index') }}" @click="sidebarOpen = false"
                        class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors {{ request()->routeIs('notifications.index') ? 'bg-stone-200/90 text-slate-900 dark:bg-stone-700/90 dark:text-white' : 'text-slate-700 hover:bg-stone-100 dark:text-stone-200 dark:hover:bg-stone-700/50' }}">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 shrink-0 opacity-80" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0" />
                         </svg>
-                        <span class="min-w-0 flex-1">Bildirimler</span>
+                        <span class="min-w-0 flex-1">{{ __('messages.notifications') }}</span>
                         @if(($unreadNotificationCount ?? 0) > 0)
-                            <span class="inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-red-600 px-1.5 text-[10px] font-bold tabular-nums leading-none text-white shadow-sm ring-2 ring-white dark:ring-stone-800" aria-label="{{ $unreadNotificationCount }} okunmamış bildirim">{{ $unreadNotificationCount > 99 ? '99+' : $unreadNotificationCount }}</span>
+                            <span class="inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-red-600 px-1.5 text-[10px] font-bold tabular-nums leading-none text-white shadow-sm ring-2 ring-white dark:ring-stone-800" aria-label="{{ __('messages.unread_notifications', ['count' => $unreadNotificationCount]) }}">{{ $unreadNotificationCount > 99 ? '99+' : $unreadNotificationCount }}</span>
                         @endif
                     </a>
                     <a href="{{ route('profile') }}" @click="sidebarOpen = false"
@@ -123,7 +123,7 @@
                             <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
                             <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                         </svg>
-                        Profil ve Ayarlar
+                        {{ __('messages.profile_settings') }}
                     </a>
 
                     <a href="{{ route('support.index') }}" @click="sidebarOpen = false"
@@ -131,7 +131,7 @@
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 shrink-0 opacity-80" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 9.75a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375m-13.5 3.01c0 1.6 1.123 2.994 2.707 3.227 1.087.16 2.185.283 3.293.369V21l4.184-4.183a1.14 1.14 0 01.778-.332 48.294 48.294 0 005.83-.498c1.585-.233 2.708-1.626 2.708-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0012 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018z"/>
                         </svg>
-                        Destek Merkezi
+                        {{ __('messages.support_center') }}
                     </a>
 
                     @if(auth()->user()->isAdmin())
@@ -142,52 +142,52 @@
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 shrink-0 opacity-80" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 006 16.5h12A2.25 2.25 0 0020.25 14.25V3M3.75 21h16.5M16.5 3.75h.008v.008H16.5V3.75zm-4.5 0h.008v.008H12V3.75zm-4.5 0h.008v.008H7.5V3.75z" />
                         </svg>
-                        <span class="flex-1">Admin Panel</span>
+                        <span class="flex-1">{{ __('messages.admin_panel') }}</span>
                     </a>
                     <a href="{{ route('admin.support.index') }}" @click="sidebarOpen = false"
                        class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors {{ request()->routeIs('admin.support.*') ? 'bg-violet-100 text-violet-900 dark:bg-violet-900/40 dark:text-violet-100' : 'text-violet-700 hover:bg-violet-50 dark:text-violet-300 dark:hover:bg-violet-900/20' }}">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 shrink-0 opacity-80" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25zM6.75 12h.008v.008H6.75V12zm0 3h.008v.008H6.75V15zm0 3h.008v.008H6.75V18z"/>
                         </svg>
-                        <span class="flex-1">Admin — Talepler</span>
+                        <span class="flex-1">{{ __('messages.admin_tickets') }}</span>
                     </a>
                     <a href="{{ route('admin.users.index') }}" @click="sidebarOpen = false"
                        class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors {{ request()->routeIs('admin.users.*') ? 'bg-violet-100 text-violet-900 dark:bg-violet-900/40 dark:text-violet-100' : 'text-violet-700 hover:bg-violet-50 dark:text-violet-300 dark:hover:bg-violet-900/20' }}">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 shrink-0 opacity-80" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z"/>
                         </svg>
-                        <span class="flex-1">Admin — Kullanıcılar</span>
+                        <span class="flex-1">{{ __('messages.admin_users') }}</span>
                     </a>
                     <a href="{{ route('admin.templates.index') }}" @click="sidebarOpen = false"
                        class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors {{ request()->routeIs('admin.templates.*') ? 'bg-violet-100 text-violet-900 dark:bg-violet-900/40 dark:text-violet-100' : 'text-violet-700 hover:bg-violet-50 dark:text-violet-300 dark:hover:bg-violet-900/20' }}">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 shrink-0 opacity-80" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
                         </svg>
-                        <span class="flex-1">Admin — Şablonlar</span>
+                        <span class="flex-1">{{ __('messages.admin_templates') }}</span>
                     </a>
                     </div>
                     @endif
 
                     @if($sidebarBaby)
                     <div class="mt-4 border-t border-stone-200 pt-3 dark:border-stone-700/80">
-                        <p class="mb-2 px-3 text-[10px] font-semibold uppercase tracking-wider text-slate-500 dark:text-stone-500">Hızlı kayıt</p>
+                        <p class="mb-2 px-3 text-[10px] font-semibold uppercase tracking-wider text-slate-500 dark:text-stone-500">{{ __('messages.quick_log') }}</p>
                         <a href="{{ route('feeding.index') }}" @click="sidebarOpen = false" class="flex items-center gap-2 rounded-lg px-3 py-2 text-xs font-medium text-slate-700 hover:bg-stone-100 dark:text-stone-300 dark:hover:bg-stone-700/50">
                             <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-stone-200/80 dark:bg-stone-700/80">
                                 <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" /></svg>
                             </span>
-                            Beslenme
+                            {{ __('messages.feeding') }}
                         </a>
                         <a href="{{ route('diaper.index') }}" @click="sidebarOpen = false" class="flex items-center gap-2 rounded-lg px-3 py-2 text-xs font-medium text-slate-700 hover:bg-stone-100 dark:text-stone-300 dark:hover:bg-stone-700/50">
                             <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-stone-200/80 dark:bg-stone-700/80">
                                 <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" /></svg>
                             </span>
-                            Bez
+                            {{ __('messages.diaper') }}
                         </a>
                         <a href="{{ route('sleep.index') }}" @click="sidebarOpen = false" class="flex items-center gap-2 rounded-lg px-3 py-2 text-xs font-medium text-slate-700 hover:bg-stone-100 dark:text-stone-300 dark:hover:bg-stone-700/50">
                             <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-stone-200/80 dark:bg-stone-700/80">
                                 <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" /></svg>
                             </span>
-                            Uyku kaydı
+                            {{ __('messages.sleep_log') }}
                         </a>
                     </div>
                     @endif
@@ -206,7 +206,7 @@
                     <button type="button" @click="$store.darkMode.toggle()" class="flex w-full items-center gap-2 rounded-xl border border-stone-200 bg-stone-50 px-3 py-2 text-left text-xs font-medium text-slate-700 transition-colors hover:bg-stone-100 dark:border-stone-600 dark:bg-stone-700/30 dark:text-stone-200 dark:hover:bg-stone-700/60">
                         <svg x-show="!$store.darkMode.on" xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" /></svg>
                         <svg x-show="$store.darkMode.on" xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" /></svg>
-                        <span x-text="$store.darkMode.on ? 'Açık tema' : 'Koyu tema'"></span>
+                        <span x-text="$store.darkMode.on ? '{{ __('messages.light_theme') }}' : '{{ __('messages.dark_theme') }}'"></span>
                     </button>
                     <div class="flex items-center gap-2">
                         <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-stone-200 text-xs font-semibold text-slate-700 dark:bg-stone-600 dark:text-stone-100">
@@ -231,7 +231,7 @@
 
             <div class="lg:pl-64">
                 <header class="safe-area-top sticky top-0 z-30 flex h-14 items-center gap-3 border-b border-white/35 bg-white/70 px-4 backdrop-blur-xl dark:border-white/10 dark:bg-[#07030f]/75 sm:h-16 sm:px-6">
-                    <button type="button" @click="sidebarOpen = true" class="rounded-xl p-2 text-slate-600 hover:bg-stone-100 dark:text-stone-300 dark:hover:bg-stone-700/50 lg:hidden" aria-label="Menü">
+                    <button type="button" @click="sidebarOpen = true" class="rounded-xl p-2 text-slate-600 hover:bg-stone-100 dark:text-stone-300 dark:hover:bg-stone-700/50 lg:hidden" aria-label="{{ __('messages.menu') }}">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
                         </svg>

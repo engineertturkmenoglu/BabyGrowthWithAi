@@ -232,48 +232,44 @@
                 </span>
                 <span>
                     <span style="display:block;font-size:16px;font-weight:800;letter-spacing:-.03em;">BabyGrowthWithAi</span>
-                    <span style="display:block;margin-top:3px;font-size:12px;color:rgba(226,232,240,.52);">AI Child Development Coach</span>
+                    <span style="display:block;margin-top:3px;font-size:12px;color:rgba(226,232,240,.52);">{{ __('messages.ai_child_dev_coach') }}</span>
                 </span>
             </a>
 
             <div class="auth-copy">
                 <span class="auth-copy-kicker">
                     <span class="auth-copy-dot"></span>
-                    {{ app()->getLocale() === 'tr' ? 'Profesyonel ebeveyn paneli' : 'Professional parenting dashboard' }}
+                    {{ __('messages.auth_kicker') }}
                 </span>
 
                 <h1>
-                    {{ app()->getLocale() === 'tr'
-                        ? 'Daha düzenli takip için hesabınıza giriş yapın.'
-                        : 'Sign in to a calmer and clearer daily routine.' }}
+                    {{ __('messages.auth_headline') }}
                 </h1>
 
                 <p>
-                    {{ app()->getLocale() === 'tr'
-                        ? 'Uyku, beslenme, gelişim ve bildirimler aynı ürün deneyiminde birleşir. Hızlı, temiz ve güven veren bir kullanım akışı sunar.'
-                        : 'Sleep, feeding, development and reminders come together in one polished product workflow.' }}
+                    {{ __('messages.auth_description') }}
                 </p>
 
                 <div class="auth-points">
                     <div class="auth-point">
                         <span class="auth-point-mark">✓</span>
                         <div>
-                            <div class="auth-point-title">{{ app()->getLocale() === 'tr' ? 'Tek panel' : 'One dashboard' }}</div>
-                            <div class="auth-point-copy">{{ app()->getLocale() === 'tr' ? 'Bebeğinizin günlük düzenini tek ekrandan izleyin.' : 'Track your baby’s daily routine from one clear screen.' }}</div>
+                            <div class="auth-point-title">{{ __(‘messages.auth_point1_title’) }}</div>
+                            <div class="auth-point-copy">{{ __(‘messages.auth_point1_copy’) }}</div>
                         </div>
                     </div>
                     <div class="auth-point">
                         <span class="auth-point-mark">✓</span>
                         <div>
-                            <div class="auth-point-title">{{ app()->getLocale() === 'tr' ? 'Akıllı içgörüler' : 'Smart insights' }}</div>
-                            <div class="auth-point-copy">{{ app()->getLocale() === 'tr' ? 'Kayıtlardan anlamlı yorumlar ve yönlendirmeler alın.' : 'Turn logs into AI-supported insights and guidance.' }}</div>
+                            <div class="auth-point-title">{{ __('messages.auth_point2_title') }}</div>
+                            <div class="auth-point-copy">{{ __('messages.auth_point2_copy') }}</div>
                         </div>
                     </div>
                     <div class="auth-point">
                         <span class="auth-point-mark">✓</span>
                         <div>
-                            <div class="auth-point-title">{{ app()->getLocale() === 'tr' ? 'Net bildirim akışı' : 'Clear reminder flow' }}</div>
-                            <div class="auth-point-copy">{{ app()->getLocale() === 'tr' ? 'Önemli hatırlatmaları uygulama içinde kaçırmadan görün.' : 'Keep important reminders visible inside the app.' }}</div>
+                            <div class="auth-point-title">{{ __('messages.auth_point3_title') }}</div>
+                            <div class="auth-point-copy">{{ __('messages.auth_point3_copy') }}</div>
                         </div>
                     </div>
                 </div>

@@ -1,5 +1,5 @@
 <x-app-layout>
-    <x-slot name="header">Gelisim Takvimi</x-slot>
+    <x-slot name="header">{{ __('messages.development') }}</x-slot>
 
     @php
         $baby = null;
@@ -19,23 +19,23 @@
 
     @if(!$baby)
         <div class="flex flex-col items-center justify-center py-20 text-center">
-            <p class="text-slate-500 dark:text-stone-400 mb-4">Gelisim takvimini gormek icin bebek ekleyin.</p>
+            <p class="text-slate-500 dark:text-stone-400 mb-4">{{ __('messages.add_baby_for_development') }}</p>
             <a href="{{ route('babies.index') }}" class="px-4 py-2 text-sm font-medium text-white bg-slate-700 rounded-xl hover:bg-slate-800">{{ __('messages.add_baby') }}</a>
         </div>
     @else
         <!-- Header -->
         <div class="mb-6">
             <div class="flex items-center gap-3 mb-1">
-                <h1 class="text-2xl font-bold text-slate-900 dark:text-stone-50">{{ $baby->name }} - Gelisim Takvimi</h1>
+                <h1 class="text-2xl font-bold text-slate-900 dark:text-stone-50">{{ $baby->name }} - {{ __('messages.development') }}</h1>
                 <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">{{ $devInfo['age_short'] }}</span>
             </div>
-            <p class="text-sm text-slate-500 dark:text-stone-400">{{ $devInfo['label'] }} - Ay ay gelisim takibi</p>
+            <p class="text-sm text-slate-500 dark:text-stone-400">{{ $devInfo['label'] }} - {{ __('messages.monthly_development_tracking') }}</p>
         </div>
 
         <!-- Month Progress Bar -->
         <div class="mb-6 bg-white dark:bg-stone-800/80 rounded-2xl border border-stone-200/90 dark:border-stone-700/75 shadow-sm p-5">
             <div class="flex items-center justify-between mb-3">
-                <span class="text-sm font-semibold text-slate-900 dark:text-stone-50">Gelisim Yolculugu</span>
+                <span class="text-sm font-semibold text-slate-900 dark:text-stone-50">{{ __('messages.development_journey') }}</span>
                 <span class="text-sm text-slate-500 dark:text-stone-400">{{ $devInfo['age_short'] }} / 12 ay</span>
             </div>
             <div class="flex gap-1">
@@ -44,8 +44,8 @@
                 @endfor
             </div>
             <div class="flex justify-between mt-2">
-                <span class="text-xs text-slate-400 dark:text-stone-500">Dogum</span>
-                <span class="text-xs text-slate-400 dark:text-stone-500">12 ay</span>
+                <span class="text-xs text-slate-400 dark:text-stone-500">{{ __('messages.birth') }}</span>
+                <span class="text-xs text-slate-400 dark:text-stone-500">12 {{ __('messages.months') }}</span>
             </div>
         </div>
 
@@ -56,7 +56,7 @@
             <div class="flex items-center justify-between mb-4">
                 <div>
                     <h2 class="text-xl font-bold text-slate-900 dark:text-stone-50">{{ $currentData['label'] ?? '' }}</h2>
-                    <p class="text-slate-500 dark:text-slate-400 text-sm mt-1">Suanki donem - {{ $devInfo['age_short'] }}</p>
+                    <p class="text-slate-500 dark:text-slate-400 text-sm mt-1">{{ __('messages.current_period') }} - {{ $devInfo['age_short'] }}</p>
                 </div>
                 <div class="flex items-center justify-center w-14 h-14 rounded-2xl bg-slate-100 dark:bg-slate-800 text-2xl font-bold text-slate-800 dark:text-slate-100 ring-1 ring-slate-200/80 dark:ring-slate-600">
                     {{ $currentMonth }}
@@ -67,10 +67,10 @@
             <div class="grid gap-3 sm:grid-cols-2 mt-4">
                 @php
                     $categories = [
-                        ['key' => 'motor', 'label' => 'Motor Gelisim', 'emoji' => '💪'],
-                        ['key' => 'cognitive', 'label' => 'Bilissel Gelisim', 'emoji' => '🧠'],
-                        ['key' => 'social', 'label' => 'Sosyal Gelisim', 'emoji' => '❤️'],
-                        ['key' => 'language', 'label' => 'Dil Gelisimi', 'emoji' => '🗣️'],
+                        ['key' => 'motor', 'label' => __('messages.dev_motor')],
+                        ['key' => 'cognitive', 'label' => __('messages.dev_cognitive')],
+                        ['key' => 'social', 'label' => __('messages.dev_social')],
+                        ['key' => 'language', 'label' => __('messages.dev_language')],
                     ];
                 @endphp
                 @foreach($categories as $cat)
@@ -92,7 +92,7 @@
             <!-- Milestones -->
             @if(!empty($currentData['milestones']))
             <div class="mt-4 p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-700">
-                <h4 class="text-sm font-semibold mb-3 text-slate-900 dark:text-stone-50">Hedef Kilometre Taslari</h4>
+                <h4 class="text-sm font-semibold mb-3 text-slate-900 dark:text-stone-50">{{ __('messages.target_milestones') }}</h4>
                 <div class="grid gap-2 sm:grid-cols-2">
                     @foreach($currentData['milestones'] as $ms)
                     <label class="flex items-center gap-2 text-xs cursor-pointer text-slate-700 dark:text-slate-200">
@@ -107,7 +107,7 @@
         @endif
 
         <!-- All Months Timeline -->
-        <h2 class="text-lg font-bold text-slate-900 dark:text-stone-50 mb-4">Tum Aylar</h2>
+        <h2 class="text-lg font-bold text-slate-900 dark:text-stone-50 mb-4">{{ __('messages.all_months') }}</h2>
         <div class="space-y-4">
             @foreach($allMonths as $monthIdx => $monthData)
             @php
@@ -130,11 +130,11 @@
                         <div class="text-left">
                             <h3 class="text-sm font-semibold {{ $isFuture ? 'text-slate-400 dark:text-stone-500' : 'text-slate-900 dark:text-stone-50' }}">{{ $monthData['label'] }}</h3>
                             @if($isCurrent)
-                                <span class="text-xs text-slate-700 dark:text-slate-300 font-medium">Suanki donem</span>
+                                <span class="text-xs text-slate-700 dark:text-slate-300 font-medium">{{ __('messages.current_period') }}</span>
                             @elseif($isPast)
-                                <span class="text-xs text-slate-500 dark:text-slate-400">Tamamlandi</span>
+                                <span class="text-xs text-slate-500 dark:text-slate-400">{{ __('messages.completed') }}</span>
                             @else
-                                <span class="text-xs text-slate-400 dark:text-stone-500">Yaklasan</span>
+                                <span class="text-xs text-slate-400 dark:text-stone-500">{{ __('messages.upcoming') }}</span>
                             @endif
                         </div>
                     </div>
@@ -148,22 +148,22 @@
                         <div class="grid grid-cols-3 gap-3">
                             <div class="text-center p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-700">
                                 <p class="text-sm font-bold text-slate-800 dark:text-slate-100">{{ $monthData['sleep']['total_hours'] ?? '-' }}</p>
-                                <p class="text-xs text-slate-500 dark:text-stone-400">saat uyku</p>
+                                <p class="text-xs text-slate-500 dark:text-stone-400">{{ __('messages.hours_sleep') }}</p>
                             </div>
                             <div class="text-center p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-700">
                                 <p class="text-sm font-bold text-slate-700 dark:text-slate-200">{{ $monthData['sleep']['nap_count'] ?? '-' }}</p>
-                                <p class="text-xs text-slate-500 dark:text-stone-400">gunduz uykusu</p>
+                                <p class="text-xs text-slate-500 dark:text-stone-400">{{ __('messages.sleep_type_nap') }}</p>
                             </div>
                             <div class="text-center p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-700">
                                 <p class="text-sm font-bold text-slate-700 dark:text-slate-200">{{ ($monthData['sleep']['wake_window_min'] ?? 0) }}-{{ ($monthData['sleep']['wake_window_max'] ?? 0) }}</p>
-                                <p class="text-xs text-slate-500 dark:text-stone-400">dk uyaniklik</p>
+                                <p class="text-xs text-slate-500 dark:text-stone-400">{{ __('messages.min_awake') }}</p>
                             </div>
                         </div>
 
                         <!-- Milestones -->
                         @if(!empty($monthData['milestones']))
                         <div>
-                            <h4 class="text-xs font-semibold text-slate-700 dark:text-stone-300 mb-2 uppercase tracking-wider">Kilometre Taslari</h4>
+                            <h4 class="text-xs font-semibold text-slate-700 dark:text-stone-300 mb-2 uppercase tracking-wider">{{ __('messages.milestones') }}</h4>
                             <div class="grid gap-2 sm:grid-cols-2">
                                 @foreach($monthData['milestones'] as $ms)
                                 <div class="flex items-center gap-2 p-2.5 rounded-lg bg-stone-50 dark:bg-stone-800/40 text-xs text-slate-700 dark:text-stone-300">
@@ -187,7 +187,7 @@
 
                         <!-- Feeding -->
                         <div>
-                            <h4 class="text-xs font-semibold text-slate-700 dark:text-stone-300 mb-2 uppercase tracking-wider">Beslenme</h4>
+                            <h4 class="text-xs font-semibold text-slate-700 dark:text-stone-300 mb-2 uppercase tracking-wider">{{ __('messages.feeding') }}</h4>
                             <div class="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-700">
                                 <p class="text-xs font-medium text-slate-800 dark:text-slate-100">{{ $monthData['feeding']['type'] ?? '' }}</p>
                                 <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">{{ $monthData['feeding']['frequency'] ?? '' }}</p>
@@ -198,7 +198,7 @@
                         <!-- Activities -->
                         @if(!empty($monthData['activities']))
                         <div>
-                            <h4 class="text-xs font-semibold text-slate-700 dark:text-stone-300 mb-2 uppercase tracking-wider">Aktiviteler</h4>
+                            <h4 class="text-xs font-semibold text-slate-700 dark:text-stone-300 mb-2 uppercase tracking-wider">{{ __('messages.activities') }}</h4>
                             <div class="flex flex-wrap gap-1.5">
                                 @foreach($monthData['activities'] as $act)
                                 <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-600">{{ $act }}</span>
@@ -210,7 +210,7 @@
                         <!-- Warnings -->
                         @if(!empty($monthData['warnings']))
                         <div>
-                            <h4 class="text-xs font-semibold text-red-700 dark:text-red-300 mb-2 uppercase tracking-wider">Dikkat</h4>
+                            <h4 class="text-xs font-semibold text-red-700 dark:text-red-300 mb-2 uppercase tracking-wider">{{ __('messages.attention') }}</h4>
                             <div class="flex flex-wrap gap-1.5">
                                 @foreach($monthData['warnings'] as $w)
                                 <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs bg-red-50 dark:bg-red-950/30 text-red-700 dark:text-red-400 border border-red-100 dark:border-red-900/50">{{ $w }}</span>
@@ -222,7 +222,7 @@
                         <!-- Doctor Visits -->
                         @if(!empty($monthData['doctor_visits']))
                         <div>
-                            <h4 class="text-xs font-semibold text-blue-700 dark:text-blue-300 mb-2 uppercase tracking-wider">Doktor & Asilar</h4>
+                            <h4 class="text-xs font-semibold text-blue-700 dark:text-blue-300 mb-2 uppercase tracking-wider">{{ __('messages.doctor_vaccines') }}</h4>
                             <div class="space-y-1.5">
                                 @foreach($monthData['doctor_visits'] as $v)
                                 <div class="flex items-center gap-2 text-xs text-blue-700 dark:text-blue-400">

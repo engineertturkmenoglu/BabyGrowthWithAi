@@ -5,8 +5,8 @@
                 🦷
             </div>
             <div class="min-w-0">
-                <h2 class="text-base sm:text-xl font-bold text-slate-900 dark:text-stone-50 truncate">Dis Cikarma Takvimi</h2>
-                <p class="text-sm text-slate-500 dark:text-stone-400 hidden sm:block">Bebeginizin dis gelisimini takip edin</p>
+                <h2 class="text-base sm:text-xl font-bold text-slate-900 dark:text-stone-50 truncate">{{ __('messages.teething_title') }}</h2>
+                <p class="text-sm text-slate-500 dark:text-stone-400 hidden sm:block">{{ __('messages.teething_subtitle') }}</p>
             </div>
         </div>
     </x-slot>

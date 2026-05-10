@@ -1,8 +1,8 @@
 <div>
 @php
-    $statusLabels = ['open' => 'Açık', 'in_progress' => 'İşlemde', 'answered' => 'Yanıtlandı', 'closed' => 'Kapatıldı'];
+    $statusLabels = ['open' => __('messages.ticket_open'), 'in_progress' => __('messages.ticket_in_progress'), 'answered' => __('messages.ticket_answered'), 'closed' => __('messages.ticket_closed')];
     $statusTone = ['open' => 'sky', 'in_progress' => 'amber', 'answered' => 'emerald', 'closed' => 'slate'];
-    $priorityLabels = ['low' => 'Düşük', 'normal' => 'Normal', 'high' => 'Yüksek', 'urgent' => 'Acil'];
+    $priorityLabels = ['low' => __('messages.priority_low'), 'normal' => __('messages.priority_normal'), 'high' => __('messages.priority_high'), 'urgent' => __('messages.priority_urgent')];
     $priorityTone = ['low' => 'slate', 'normal' => 'blue', 'high' => 'amber', 'urgent' => 'red'];
 @endphp
 
@@ -24,12 +24,12 @@
     @if($view === 'list')
         <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
-                <p class="text-[11px] font-semibold uppercase tracking-wide text-slate-600 dark:text-slate-400">Destek Merkezi</p>
-                <h2 class="mt-0.5 text-2xl font-black tracking-tight text-slate-900 dark:text-white">Destek Taleplerim</h2>
+                <p class="text-[11px] font-semibold uppercase tracking-wide text-slate-600 dark:text-slate-400">{{ __('messages.support_center') }}</p>
+                <h2 class="mt-0.5 text-2xl font-black tracking-tight text-slate-900 dark:text-white">{{ __('messages.my_support_tickets') }}</h2>
             </div>
             <button wire:click="$set('view','create')" type="button" class="ax-btn ax-btn-primary">
                 <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
-                Yeni Talep
+                {{ __('messages.new_ticket') }}
             </button>
         </div>
 
@@ -38,10 +38,10 @@
                 <div class="ax-empty-icon">
                     <svg class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12.76c0 1.6 1.123 2.994 2.707 3.227 1.087.16 2.185.283 3.293.369V21l4.184-4.183a1.14 1.14 0 01.778-.332 48.294 48.294 0 005.83-.498c1.585-.233 2.708-1.626 2.708-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0012 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018z"/></svg>
                 </div>
-                <p class="text-base font-bold text-slate-700 dark:text-slate-200">Henüz talep yok</p>
-                <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">Bir sorunuz mu var? Hemen talep oluşturabilirsiniz.</p>
+                <p class="text-base font-bold text-slate-700 dark:text-slate-200">{{ __('messages.no_tickets_yet') }}</p>
+                <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">{{ __('messages.no_tickets_hint') }}</p>
                 <button wire:click="$set('view','create')" type="button" class="ax-btn ax-btn-primary mt-5">
-                    Yeni Talep Oluştur
+                    {{ __('messages.create_new_ticket') }}
                 </button>
             </div>
         @else
@@ -64,13 +64,13 @@
                                     <span class="ax-badge ax-badge-{{ $pTone }}">{{ $priorityLabels[$ticket->priority] }}</span>
                                 @endif
                                 @if($hasNewReply)
-                                    <span class="ax-badge ax-badge-emerald">Yeni yanıt</span>
+                                    <span class="ax-badge ax-badge-emerald">{{ __('messages.new_reply') }}</span>
                                 @endif
                             </div>
                             <p class="mt-1 line-clamp-1 text-xs font-medium text-slate-600 dark:text-slate-300">{{ $ticket->message }}</p>
                             <p class="mt-1 text-[11px] text-slate-400">
                                 {{ $ticket->created_at->diffForHumans() }}
-                                @if(($ticket->replies_count ?? 0) > 0) • {{ $ticket->replies_count }} yanıt @endif
+                                @if(($ticket->replies_count ?? 0) > 0) • {{ __('messages.reply_count', ['count' => $ticket->replies_count]) }} @endif
                             </p>
                         </div>
                         <svg class="hidden h-4 w-4 text-slate-500 sm:block dark:text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
@@ -85,27 +85,27 @@
                 <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5"/></svg>
             </button>
             <div>
-                <p class="text-[11px] font-semibold uppercase tracking-wide text-slate-600 dark:text-slate-400">Destek Merkezi</p>
-                <h2 class="mt-0.5 text-xl font-black text-slate-900 dark:text-white">Yeni Destek Talebi</h2>
+                <p class="text-[11px] font-semibold uppercase tracking-wide text-slate-600 dark:text-slate-400">{{ __('messages.support_center') }}</p>
+                <h2 class="mt-0.5 text-xl font-black text-slate-900 dark:text-white">{{ __('messages.new_support_ticket') }}</h2>
             </div>
         </div>
 
         <div class="ax-card overflow-hidden">
             <div class="ax-support-section-head px-5 py-3.5">
-                <p class="text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">Talep Formu</p>
-                <p class="mt-0.5 text-xs font-medium text-slate-700 dark:text-slate-400">Konu ve mesajınız ekibimize iletilir; yanıtları bu sayfadan takip edersiniz.</p>
+                <p class="text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">{{ __('messages.ticket_form') }}</p>
+                <p class="mt-0.5 text-xs font-medium text-slate-700 dark:text-slate-400">{{ __('messages.ticket_form_hint') }}</p>
             </div>
             <div class="space-y-5 p-5 md:p-6">
                 <div>
-                    <label class="ax-label">Konu <span class="text-red-500">*</span></label>
-                    <input wire:model="subject" type="text" placeholder="Talebinizin konusunu kısaca yazın…" class="ax-input">
+                    <label class="ax-label">{{ __('messages.subject') }} <span class="text-red-500">*</span></label>
+                    <input wire:model="subject" type="text" placeholder="{{ __('messages.subject_placeholder') }}" class="ax-input">
                     @error('subject')<p class="ax-error">{{ $message }}</p>@enderror
                 </div>
 
                 <div>
-                    <label class="ax-label">Öncelik</label>
+                    <label class="ax-label">{{ __('messages.priority') }}</label>
                     <div class="grid grid-cols-2 gap-2 sm:grid-cols-4">
-                        @foreach(['low' => 'Düşük', 'normal' => 'Normal', 'high' => 'Yüksek', 'urgent' => 'Acil'] as $val => $label)
+                        @foreach(['low' => __('messages.priority_low'), 'normal' => __('messages.priority_normal'), 'high' => __('messages.priority_high'), 'urgent' => __('messages.priority_urgent')] as $val => $label)
                             <button type="button" wire:click="$set('priority','{{ $val }}')"
                                     class="rounded-xl border-2 px-3 py-2.5 text-xs font-bold transition
                                         {{ $priority === $val
@@ -118,16 +118,16 @@
                 </div>
 
                 <div>
-                    <label class="ax-label">Mesajınız <span class="text-red-500">*</span></label>
-                    <textarea wire:model="message" rows="6" placeholder="Sorununuzu veya talebinizi detaylı şekilde açıklayın…" class="ax-textarea"></textarea>
+                    <label class="ax-label">{{ __('messages.your_message') }} <span class="text-red-500">*</span></label>
+                    <textarea wire:model="message" rows="6" placeholder="{{ __('messages.message_placeholder') }}" class="ax-textarea"></textarea>
                     @error('message')<p class="ax-error">{{ $message }}</p>@enderror
                 </div>
 
                 <div class="flex items-center justify-end gap-2 border-t-2 border-slate-200 pt-5 dark:border-slate-700">
-                    <button wire:click="goBack" type="button" class="ax-btn ax-btn-secondary">İptal</button>
+                    <button wire:click="goBack" type="button" class="ax-btn ax-btn-secondary">{{ __('messages.cancel') }}</button>
                     <button wire:click="createTicket" type="button" class="ax-btn ax-btn-primary">
                         <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5"/></svg>
-                        Talebi Gönder
+                        {{ __('messages.submit_ticket') }}
                     </button>
                 </div>
             </div>
@@ -175,9 +175,9 @@
                     <div>
                         <div class="flex items-center gap-2">
                             <p class="text-sm font-bold {{ $isAdmin ? 'text-violet-700 dark:text-violet-300' : 'text-slate-800 dark:text-slate-100' }}">
-                                {{ $isAdmin ? 'Destek Ekibi' : auth()->user()->name }}
+                                {{ $isAdmin ? __('messages.support_team') : auth()->user()->name }}
                             </p>
-                            @if($isAdmin)<span class="ax-badge ax-badge-violet">Resmi Yanıt</span>@endif
+                            @if($isAdmin)<span class="ax-badge ax-badge-violet">{{ __('messages.official_reply') }}</span>@endif
                         </div>
                         <p class="text-[11px] text-slate-400">{{ $reply->created_at->diffForHumans() }}</p>
                     </div>
@@ -191,27 +191,27 @@
         @if($activeTicket->status !== 'closed')
             <div class="ax-support-reply-box">
                 <div class="border-b-2 border-slate-200 bg-gradient-to-r from-violet-50 to-slate-50 px-5 py-3.5 dark:border-slate-600 dark:from-violet-950/30 dark:to-slate-900/50">
-                    <p class="text-sm font-bold text-slate-900 dark:text-slate-100">Yanıtınızı yazın</p>
-                    <p class="mt-0.5 text-xs font-medium text-slate-600 dark:text-slate-400">Mesajınız destek ekibine gider.</p>
+                    <p class="text-sm font-bold text-slate-900 dark:text-slate-100">{{ __('messages.write_your_reply') }}</p>
+                    <p class="mt-0.5 text-xs font-medium text-slate-600 dark:text-slate-400">{{ __('messages.reply_goes_to_team') }}</p>
                 </div>
                 <div class="space-y-3 p-5 md:p-6">
-                    <textarea wire:model="replyMessage" rows="5" placeholder="Buraya yazın…" class="ax-textarea min-h-[140px]"></textarea>
+                    <textarea wire:model="replyMessage" rows="5" placeholder="{{ __('messages.write_here_placeholder') }}" class="ax-textarea min-h-[140px]"></textarea>
                     @error('replyMessage')<p class="ax-error">{{ $message }}</p>@enderror
                     <div class="flex items-center justify-between gap-2 border-t-2 border-slate-200 pt-4 dark:border-slate-600">
-                        <button wire:click="askClose" type="button" class="ax-btn ax-btn-sm ax-btn-secondary">Talebi Kapat</button>
+                        <button wire:click="askClose" type="button" class="ax-btn ax-btn-sm ax-btn-secondary">{{ __('messages.close_ticket') }}</button>
                         <button wire:click="sendReply" type="button" class="ax-btn ax-btn-primary">
                             <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5"/></svg>
-                            Gönder
+                            {{ __('messages.send') }}
                         </button>
                     </div>
                 </div>
             </div>
         @else
             <div class="ax-card p-5 text-center">
-                <p class="text-sm font-semibold text-slate-600 dark:text-slate-400">Bu talep kapatılmış durumda.</p>
+                <p class="text-sm font-semibold text-slate-600 dark:text-slate-400">{{ __('messages.ticket_is_closed') }}</p>
                 <div class="mt-3 flex flex-wrap items-center justify-center gap-2">
-                    <button wire:click="askReopen" type="button" class="ax-btn ax-btn-primary">Talebi Yeniden Aç</button>
-                    <button wire:click="$set('view','create')" type="button" class="ax-btn ax-btn-ghost">veya yeni talep oluştur</button>
+                    <button wire:click="askReopen" type="button" class="ax-btn ax-btn-primary">{{ __('messages.reopen_ticket') }}</button>
+                    <button wire:click="$set('view','create')" type="button" class="ax-btn ax-btn-ghost">{{ __('messages.or_create_new_ticket') }}</button>
                 </div>
             </div>
         @endif
@@ -224,12 +224,12 @@
         <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">
             <svg class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 9.75l4.5 4.5m0-4.5l-4.5 4.5M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
         </div>
-        <h3 class="mt-4 text-lg font-black text-slate-900 dark:text-slate-50">Talebi Kapat</h3>
-        <p class="mt-2 text-sm leading-relaxed text-slate-700 dark:text-slate-400">Talebi kapatmak istediğinize emin misiniz? Sonradan yeniden açabilirsiniz.</p>
+        <h3 class="mt-4 text-lg font-black text-slate-900 dark:text-slate-50">{{ __('messages.close_ticket') }}</h3>
+        <p class="mt-2 text-sm leading-relaxed text-slate-700 dark:text-slate-400">{{ __('messages.close_ticket_confirm') }}</p>
     </div>
     <x-slot:footer>
-        <button type="button" @click="open = false" class="ax-btn ax-btn-secondary">İptal</button>
-        <button wire:click="confirmClose" type="button" class="ax-btn" style="background: #475569; color: #fff;">Kapat</button>
+        <button type="button" @click="open = false" class="ax-btn ax-btn-secondary">{{ __('messages.cancel') }}</button>
+        <button wire:click="confirmClose" type="button" class="ax-btn" style="background: #475569; color: #fff;">{{ __('messages.close') }}</button>
     </x-slot:footer>
 </x-admin-modal>
 
@@ -239,12 +239,12 @@
         <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-violet-100 text-violet-600 dark:bg-violet-900/30 dark:text-violet-400">
             <svg class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7"/></svg>
         </div>
-        <h3 class="mt-4 text-lg font-black text-slate-900 dark:text-slate-50">Yeniden Aç</h3>
-        <p class="mt-2 text-sm leading-relaxed text-slate-700 dark:text-slate-400">Talep tekrar açık duruma getirilecek.</p>
+        <h3 class="mt-4 text-lg font-black text-slate-900 dark:text-slate-50">{{ __('messages.reopen_ticket') }}</h3>
+        <p class="mt-2 text-sm leading-relaxed text-slate-700 dark:text-slate-400">{{ __('messages.reopen_ticket_confirm') }}</p>
     </div>
     <x-slot:footer>
-        <button type="button" @click="open = false" class="ax-btn ax-btn-secondary">İptal</button>
-        <button wire:click="confirmReopen" type="button" class="ax-btn ax-btn-primary">Yeniden Aç</button>
+        <button type="button" @click="open = false" class="ax-btn ax-btn-secondary">{{ __('messages.cancel') }}</button>
+        <button wire:click="confirmReopen" type="button" class="ax-btn ax-btn-primary">{{ __('messages.reopen_ticket') }}</button>
     </x-slot:footer>
 </x-admin-modal>
 </div>
