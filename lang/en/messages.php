@@ -294,6 +294,8 @@ return [
     'auth_headline' => 'Track Your Baby\'s Sleep',
     'auth_description' => 'Optimize your baby\'s sleep routine with science-based tracking and AI-powered recommendations.',
     'auth_kicker' => 'Start for Free',
+    'auth_point1_title' => 'Sleep Tracking',
+    'auth_point1_copy' => 'Record and analyze your baby\'s sleep patterns with science-based data.',
     'auth_point2_title' => 'AI Baby Coach',
     'auth_point2_copy' => 'Personalized recommendations and instant answers to your questions.',
     'auth_point3_title' => 'Development Tracking',

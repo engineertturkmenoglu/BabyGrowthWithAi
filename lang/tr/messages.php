@@ -294,6 +294,8 @@ return [
     'auth_headline' => 'Bebeğinizin Uykusunu Takip Edin',
     'auth_description' => 'Bilimsel uyku takibi ve AI destekli önerilerle bebeğinizin uyku düzenini optimize edin.',
     'auth_kicker' => 'Ücretsiz Başlayın',
+    'auth_point1_title' => 'Uyku Takibi',
+    'auth_point1_copy' => 'Bebeğinizin uyku düzenini bilimsel verilerle kaydedin ve analiz edin.',
     'auth_point2_title' => 'AI Çocuk Koçu',
     'auth_point2_copy' => 'Kişiselleştirilmiş öneriler ve sorularınıza anında yanıt.',
     'auth_point3_title' => 'Gelişim Takibi',
