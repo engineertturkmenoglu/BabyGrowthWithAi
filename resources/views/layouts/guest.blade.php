@@ -254,8 +254,8 @@
                     <div class="auth-point">
                         <span class="auth-point-mark">✓</span>
                         <div>
-                            <div class="auth-point-title">{{ __(‘messages.auth_point1_title’) }}</div>
-                            <div class="auth-point-copy">{{ __(‘messages.auth_point1_copy’) }}</div>
+                            <div class="auth-point-title">{{ __('messages.auth_point1_title') }}</div>
+                            <div class="auth-point-copy">{{ __('messages.auth_point1_copy') }}</div>
                         </div>
                     </div>
                     <div class="auth-point">
