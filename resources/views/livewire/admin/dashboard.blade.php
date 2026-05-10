@@ -1,6 +1,11 @@
 <div>
 @php
-    $statusLabels = ['open' => 'Açık', 'in_progress' => 'İşlemde', 'answered' => 'Yanıtlandı', 'closed' => 'Kapatıldı'];
+    $statusLabels = [
+        'open'        => __('messages.status_open'),
+        'in_progress' => __('messages.status_in_progress'),
+        'answered'    => __('messages.status_answered'),
+        'closed'      => __('messages.status_closed'),
+    ];
     $statusPill = [
         'open'        => 'bg-gradient-to-r from-sky-500 to-cyan-500 text-white shadow-sky-500/30',
         'in_progress' => 'bg-gradient-to-r from-amber-500 to-orange-500 text-white shadow-amber-500/30',
@@ -12,9 +17,9 @@
 
     $kpis = [
         [
-            'label'    => 'Toplam Talep',
+            'label'    => __('messages.admin_kpi_total_tickets'),
             'value'    => $ticketStats['total'],
-            'caption'  => 'Tüm zamanlar',
+            'caption'  => __('messages.admin_kpi_all_time'),
             'gradient' => 'from-violet-500 via-purple-500 to-indigo-600',
             'glow'     => 'shadow-violet-500/40',
             'iconBg'   => 'from-violet-500 to-indigo-600',
@@ -22,9 +27,9 @@
             'icon'     => 'M2.25 12.76c0 1.6 1.123 2.994 2.707 3.227 1.087.16 2.185.283 3.293.369V21l4.184-4.183a1.14 1.14 0 01.778-.332 48.294 48.294 0 005.83-.498c1.585-.233 2.708-1.626 2.708-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0012 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018z',
         ],
         [
-            'label'    => 'Açık Talepler',
+            'label'    => __('messages.admin_kpi_open_tickets'),
             'value'    => $ticketStats['open'],
-            'caption'  => 'Bekleyen',
+            'caption'  => __('messages.admin_kpi_pending'),
             'gradient' => 'from-sky-500 via-cyan-500 to-blue-600',
             'glow'     => 'shadow-sky-500/40',
             'iconBg'   => 'from-sky-500 to-blue-600',
@@ -32,9 +37,9 @@
             'icon'     => 'M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z',
         ],
         [
-            'label'    => 'İşlemde',
+            'label'    => __('messages.admin_kpi_in_progress'),
             'value'    => $ticketStats['in_progress'],
-            'caption'  => 'Devam ediyor',
+            'caption'  => __('messages.admin_kpi_ongoing'),
             'gradient' => 'from-amber-400 via-orange-500 to-amber-600',
             'glow'     => 'shadow-amber-500/40',
             'iconBg'   => 'from-amber-500 to-orange-600',
@@ -42,9 +47,9 @@
             'icon'     => 'M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z',
         ],
         [
-            'label'    => 'Acil',
+            'label'    => __('messages.admin_kpi_urgent'),
             'value'    => $ticketStats['urgent'],
-            'caption'  => 'Hemen müdahale',
+            'caption'  => __('messages.admin_kpi_immediate'),
             'gradient' => 'from-rose-500 via-pink-500 to-red-600',
             'glow'     => 'shadow-rose-500/40',
             'iconBg'   => 'from-rose-500 to-red-600',
@@ -54,15 +59,15 @@
     ];
 @endphp
 
-<x-admin-shell title="Kontrol Merkezi" subtitle="Sistem durumu, destek operasyonları ve kullanıcı genel görünümü.">
+<x-admin-shell title="{{ __('messages.admin_control_center') }}" subtitle="{{ __('messages.admin_control_center_sub') }}">
     <x-slot:actions>
         <a href="{{ route('admin.users.index') }}" class="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white/80 px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-sm backdrop-blur transition hover:border-violet-300 hover:bg-white hover:text-violet-700 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-200 dark:hover:border-violet-500 dark:hover:text-violet-300">
             <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z"/></svg>
-            Kullanıcılar
+            {{ __('messages.admin_btn_users') }}
         </a>
         <a href="{{ route('admin.support.index') }}" class="group relative inline-flex items-center gap-2 overflow-hidden rounded-xl bg-gradient-to-r from-violet-600 via-indigo-600 to-violet-700 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-violet-500/40 transition hover:shadow-violet-500/60">
             <span class="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/20 to-transparent transition-transform duration-700 group-hover:translate-x-full"></span>
-            <span class="relative">Talep Kuyruğu</span>
+            <span class="relative">{{ __('messages.admin_btn_ticket_queue') }}</span>
             <svg class="relative h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
         </a>
     </x-slot:actions>
@@ -73,9 +78,7 @@
         <div class="grid grid-cols-2 gap-4 lg:grid-cols-4">
             @foreach($kpis as $k)
                 <div class="group relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-xl dark:border-slate-800 dark:bg-slate-900">
-                    {{-- Gradient accent bar --}}
                     <div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r {{ $k['gradient'] }}"></div>
-                    {{-- Decorative blob --}}
                     <div class="pointer-events-none absolute -right-6 -top-6 h-24 w-24 rounded-full bg-gradient-to-br {{ $k['gradient'] }} opacity-10 blur-2xl transition group-hover:opacity-20"></div>
 
                     <div class="relative">
@@ -100,13 +103,13 @@
                     <div>
                         <div class="mb-1 inline-flex items-center gap-2 rounded-full bg-violet-50 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-violet-700 dark:bg-violet-500/10 dark:text-violet-300">
                             <span class="h-1 w-1 rounded-full bg-violet-500"></span>
-                            7 Gün
+                            {{ __('messages.admin_chart_7days') }}
                         </div>
-                        <h3 class="text-base font-bold text-slate-900 dark:text-slate-50">Yeni Kayıtlar</h3>
+                        <h3 class="text-base font-bold text-slate-900 dark:text-slate-50">{{ __('messages.admin_chart_new_signups') }}</h3>
                     </div>
                     <div class="text-right">
                         <p class="bg-gradient-to-br from-violet-600 to-indigo-600 bg-clip-text text-3xl font-extrabold tracking-tight text-transparent tabular-nums">+{{ collect($signupSeries)->sum('value') }}</p>
-                        <p class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Toplam</p>
+                        <p class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">{{ __('messages.admin_chart_total') }}</p>
                     </div>
                 </div>
                 <div class="flex h-36 items-end justify-between gap-2">
@@ -128,13 +131,13 @@
                     <div>
                         <div class="mb-1 inline-flex items-center gap-2 rounded-full bg-sky-50 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-sky-700 dark:bg-sky-500/10 dark:text-sky-300">
                             <span class="h-1 w-1 rounded-full bg-sky-500"></span>
-                            7 Gün
+                            {{ __('messages.admin_chart_7days') }}
                         </div>
-                        <h3 class="text-base font-bold text-slate-900 dark:text-slate-50">Yeni Talepler</h3>
+                        <h3 class="text-base font-bold text-slate-900 dark:text-slate-50">{{ __('messages.admin_chart_new_tickets') }}</h3>
                     </div>
                     <div class="text-right">
                         <p class="bg-gradient-to-br from-sky-600 to-cyan-500 bg-clip-text text-3xl font-extrabold tracking-tight text-transparent tabular-nums">{{ collect($ticketSeries)->sum('value') }}</p>
-                        <p class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Toplam</p>
+                        <p class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">{{ __('messages.admin_chart_total') }}</p>
                     </div>
                 </div>
                 <div class="flex h-36 items-end justify-between gap-2">
@@ -155,24 +158,24 @@
         <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
             <div class="mb-5 flex items-center justify-between">
                 <div>
-                    <h2 class="text-base font-bold text-slate-900 dark:text-slate-50">Sistem Geneli</h2>
-                    <p class="mt-0.5 text-xs text-slate-500 dark:text-slate-400">Anlık metrikler</p>
+                    <h2 class="text-base font-bold text-slate-900 dark:text-slate-50">{{ __('messages.admin_system_overview') }}</h2>
+                    <p class="mt-0.5 text-xs text-slate-500 dark:text-slate-400">{{ __('messages.admin_system_realtime') }}</p>
                 </div>
                 <span class="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-emerald-500 to-teal-500 px-3 py-1 text-[11px] font-bold text-white shadow-md shadow-emerald-500/30">
                     <span class="relative flex h-1.5 w-1.5">
                         <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-white opacity-75"></span>
                         <span class="relative inline-flex h-1.5 w-1.5 rounded-full bg-white"></span>
                     </span>
-                    CANLI
+                    {{ __('messages.admin_live_badge') }}
                 </span>
             </div>
             <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
                 @foreach([
-                    ['Bebek Profilleri', $systemStats['babies'], 'from-pink-500 to-rose-500', 'shadow-pink-500/30', 'M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z'],
-                    ['AI Sohbet',         $systemStats['ai_conversations'], 'from-fuchsia-500 to-purple-600', 'shadow-fuchsia-500/30', 'M2.25 12.76c0 1.6 1.123 2.994 2.707 3.227 1.087.16 2.185.283 3.293.369V21l4.184-4.183a1.14 1.14 0 01.778-.332 48.294 48.294 0 005.83-.498c1.585-.233 2.708-1.626 2.708-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0012 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018z'],
-                    ['AI Mesaj',          $systemStats['ai_messages'], 'from-blue-500 to-indigo-600', 'shadow-blue-500/30', 'M3.75 7.5l16.5-4.125M12 6.75c-2.708 0-5.363.224-7.948.655C2.999 7.58 2.25 8.507 2.25 9.574v9.176A2.25 2.25 0 004.5 21h15a2.25 2.25 0 002.25-2.25V9.574c0-1.067-.75-1.994-1.802-2.169A48.329 48.329 0 0012 6.75z'],
-                    ['Bugünkü Talep',     $systemStats['tickets_today'], 'from-amber-500 to-orange-600', 'shadow-amber-500/30', 'M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25'],
-                    ['Ort. Yanıt (sa)',   $systemStats['avg_response_hours'] ?? '—', 'from-emerald-500 to-teal-600', 'shadow-emerald-500/30', 'M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z'],
+                    [__('messages.admin_metric_babies'),         $systemStats['babies'],                        'from-pink-500 to-rose-500',    'shadow-pink-500/30',    'M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z'],
+                    [__('messages.admin_metric_ai_chats'),       $systemStats['ai_conversations'],             'from-fuchsia-500 to-purple-600','shadow-fuchsia-500/30', 'M2.25 12.76c0 1.6 1.123 2.994 2.707 3.227 1.087.16 2.185.283 3.293.369V21l4.184-4.183a1.14 1.14 0 01.778-.332 48.294 48.294 0 005.83-.498c1.585-.233 2.708-1.626 2.708-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0012 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018z'],
+                    [__('messages.admin_metric_ai_messages'),    $systemStats['ai_messages'],                  'from-blue-500 to-indigo-600',   'shadow-blue-500/30',    'M3.75 7.5l16.5-4.125M12 6.75c-2.708 0-5.363.224-7.948.655C2.999 7.58 2.25 8.507 2.25 9.574v9.176A2.25 2.25 0 004.5 21h15a2.25 2.25 0 002.25-2.25V9.574c0-1.067-.75-1.994-1.802-2.169A48.329 48.329 0 0012 6.75z'],
+                    [__('messages.admin_metric_tickets_today'),  $systemStats['tickets_today'],                'from-amber-500 to-orange-600',  'shadow-amber-500/30',   'M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25'],
+                    [__('messages.admin_metric_avg_response'),   $systemStats['avg_response_hours'] ?? '—',   'from-emerald-500 to-teal-600',  'shadow-emerald-500/30', 'M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z'],
                 ] as [$lbl, $val, $grad, $glow, $icon])
                     <div class="group relative overflow-hidden rounded-xl border border-slate-200 bg-gradient-to-br from-slate-50 to-white p-4 transition hover:-translate-y-0.5 hover:shadow-md dark:border-slate-800 dark:from-slate-800/40 dark:to-slate-900">
                         <div class="flex items-start justify-between">
@@ -194,11 +197,11 @@
             <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
                 <div class="flex items-center justify-between gap-2 border-b border-slate-200 bg-gradient-to-r from-slate-50 to-white px-6 py-4 dark:border-slate-800 dark:from-slate-800/50 dark:to-slate-900">
                     <div>
-                        <h2 class="text-base font-bold text-slate-900 dark:text-slate-50">Son Destek Talepleri</h2>
-                        <p class="mt-0.5 text-xs text-slate-500 dark:text-slate-400">En yeni 5 talep</p>
+                        <h2 class="text-base font-bold text-slate-900 dark:text-slate-50">{{ __('messages.admin_latest_tickets') }}</h2>
+                        <p class="mt-0.5 text-xs text-slate-500 dark:text-slate-400">{{ __('messages.admin_latest_tickets_sub') }}</p>
                     </div>
                     <a href="{{ route('admin.support.index') }}" class="inline-flex items-center gap-1 rounded-lg bg-violet-50 px-3 py-1.5 text-xs font-bold text-violet-700 transition hover:bg-violet-100 dark:bg-violet-500/10 dark:text-violet-300 dark:hover:bg-violet-500/20">
-                        Tümü
+                        {{ __('messages.admin_view_all') }}
                         <svg class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
                     </a>
                 </div>
@@ -207,7 +210,7 @@
                         <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-slate-100 to-slate-200 text-slate-400 dark:from-slate-800 dark:to-slate-700 dark:text-slate-500">
                             <svg class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12.76c0 1.6 1.123 2.994 2.707 3.227 1.087.16 2.185.283 3.293.369V21l4.184-4.183a1.14 1.14 0 01.778-.332 48.294 48.294 0 005.83-.498c1.585-.233 2.708-1.626 2.708-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0012 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018z"/></svg>
                         </div>
-                        <p class="mt-3 text-sm font-semibold text-slate-600 dark:text-slate-300">Henüz destek talebi yok</p>
+                        <p class="mt-3 text-sm font-semibold text-slate-600 dark:text-slate-300">{{ __('messages.admin_no_tickets') }}</p>
                     </div>
                 @else
                     <div class="divide-y divide-slate-100 dark:divide-slate-800">
@@ -218,7 +221,7 @@
                                 </div>
                                 <div class="min-w-0 flex-1">
                                     <p class="truncate text-sm font-semibold text-slate-900 dark:text-slate-100">{{ $ticket->subject }}</p>
-                                    <p class="mt-0.5 truncate text-xs text-slate-500 dark:text-slate-400">{{ $ticket->user->name }} &middot; {{ $ticket->replies_count }} yanıt</p>
+                                    <p class="mt-0.5 truncate text-xs text-slate-500 dark:text-slate-400">{{ $ticket->user->name }} &middot; {{ $ticket->replies_count }} {{ __('messages.admin_replies_suffix') }}</p>
                                 </div>
                                 <span class="inline-flex items-center rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider shadow-md {{ $statusPill[$ticket->status] ?? '' }}">
                                     {{ $statusLabels[$ticket->status] ?? $ticket->status }}
@@ -236,33 +239,33 @@
                 {{-- Users mini --}}
                 <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
                     <div class="mb-4 flex items-center justify-between">
-                        <h3 class="text-sm font-bold text-slate-900 dark:text-slate-50">Kullanıcılar</h3>
-                        <a href="{{ route('admin.users.index') }}" class="text-[11px] font-bold text-violet-600 hover:text-violet-500 dark:text-violet-400">Tümü →</a>
+                        <h3 class="text-sm font-bold text-slate-900 dark:text-slate-50">{{ __('messages.admin_users_section') }}</h3>
+                        <a href="{{ route('admin.users.index') }}" class="text-[11px] font-bold text-violet-600 hover:text-violet-500 dark:text-violet-400">{{ __('messages.admin_view_all') }} →</a>
                     </div>
                     <div class="grid grid-cols-3 gap-2">
                         <div class="rounded-xl border border-slate-100 bg-gradient-to-br from-slate-50 to-white p-3 text-center dark:border-slate-800 dark:from-slate-800/40 dark:to-slate-900">
                             <p class="text-2xl font-bold tabular-nums text-slate-900 dark:text-slate-50">{{ $userStats['total'] }}</p>
-                            <p class="mt-0.5 text-[10px] font-semibold uppercase tracking-wider text-slate-400">Toplam</p>
+                            <p class="mt-0.5 text-[10px] font-semibold uppercase tracking-wider text-slate-400">{{ __('messages.admin_stat_total') }}</p>
                         </div>
                         <div class="rounded-xl border border-violet-200 bg-gradient-to-br from-violet-50 to-purple-50 p-3 text-center dark:border-violet-900/40 dark:from-violet-500/10 dark:to-purple-500/10">
                             <p class="bg-gradient-to-br from-violet-600 to-purple-600 bg-clip-text text-2xl font-bold tabular-nums text-transparent dark:from-violet-300 dark:to-purple-300">{{ $userStats['admins'] }}</p>
-                            <p class="mt-0.5 text-[10px] font-semibold uppercase tracking-wider text-violet-500">Admin</p>
+                            <p class="mt-0.5 text-[10px] font-semibold uppercase tracking-wider text-violet-500">{{ __('messages.admin_stat_admin') }}</p>
                         </div>
                         <div class="rounded-xl border border-emerald-200 bg-gradient-to-br from-emerald-50 to-teal-50 p-3 text-center dark:border-emerald-900/40 dark:from-emerald-500/10 dark:to-teal-500/10">
                             <p class="bg-gradient-to-br from-emerald-600 to-teal-600 bg-clip-text text-2xl font-bold tabular-nums text-transparent dark:from-emerald-300 dark:to-teal-300">{{ $userStats['today'] }}</p>
-                            <p class="mt-0.5 text-[10px] font-semibold uppercase tracking-wider text-emerald-600">Bugün</p>
+                            <p class="mt-0.5 text-[10px] font-semibold uppercase tracking-wider text-emerald-600">{{ __('messages.admin_stat_today') }}</p>
                         </div>
                     </div>
                 </div>
 
                 {{-- Quick Actions --}}
                 <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-                    <h3 class="mb-4 text-sm font-bold text-slate-900 dark:text-slate-50">Hızlı Aksiyonlar</h3>
+                    <h3 class="mb-4 text-sm font-bold text-slate-900 dark:text-slate-50">{{ __('messages.admin_quick_actions') }}</h3>
                     <div class="space-y-2">
                         @foreach([
-                            ['route' => 'admin.users.index',     'label' => 'Kullanıcı Yönetimi', 'grad' => 'from-emerald-500 to-teal-600', 'glow' => 'shadow-emerald-500/40', 'hoverBg' => 'hover:from-emerald-50/40 hover:to-teal-50/40 dark:hover:from-emerald-500/5 dark:hover:to-teal-500/5', 'icon' => 'M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z'],
-                            ['route' => 'admin.support.index',   'label' => 'Destek Kuyruğu',     'grad' => 'from-violet-500 to-indigo-600', 'glow' => 'shadow-violet-500/40', 'hoverBg' => 'hover:from-violet-50/40 hover:to-indigo-50/40 dark:hover:from-violet-500/5 dark:hover:to-indigo-500/5', 'icon' => 'M2.25 12.76c0 1.6 1.123 2.994 2.707 3.227 1.087.16 2.185.283 3.293.369V21l4.184-4.183a1.14 1.14 0 01.778-.332 48.294 48.294 0 005.83-.498c1.585-.233 2.708-1.626 2.708-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0012 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018z'],
-                            ['route' => 'admin.templates.index', 'label' => 'Yanıt Şablonları',   'grad' => 'from-amber-500 to-orange-600',  'glow' => 'shadow-amber-500/40',  'hoverBg' => 'hover:from-amber-50/40 hover:to-orange-50/40 dark:hover:from-amber-500/5 dark:hover:to-orange-500/5',   'icon' => 'M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2'],
+                            ['route' => 'admin.users.index',     'label' => __('messages.admin_link_user_mgmt'),     'grad' => 'from-emerald-500 to-teal-600', 'glow' => 'shadow-emerald-500/40', 'hoverBg' => 'hover:from-emerald-50/40 hover:to-teal-50/40 dark:hover:from-emerald-500/5 dark:hover:to-teal-500/5', 'icon' => 'M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z'],
+                            ['route' => 'admin.support.index',   'label' => __('messages.admin_link_support_queue'),  'grad' => 'from-violet-500 to-indigo-600', 'glow' => 'shadow-violet-500/40', 'hoverBg' => 'hover:from-violet-50/40 hover:to-indigo-50/40 dark:hover:from-violet-500/5 dark:hover:to-indigo-500/5', 'icon' => 'M2.25 12.76c0 1.6 1.123 2.994 2.707 3.227 1.087.16 2.185.283 3.293.369V21l4.184-4.183a1.14 1.14 0 01.778-.332 48.294 48.294 0 005.83-.498c1.585-.233 2.708-1.626 2.708-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0012 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018z'],
+                            ['route' => 'admin.templates.index', 'label' => __('messages.admin_link_templates'),      'grad' => 'from-amber-500 to-orange-600',  'glow' => 'shadow-amber-500/40',  'hoverBg' => 'hover:from-amber-50/40 hover:to-orange-50/40 dark:hover:from-amber-500/5 dark:hover:to-orange-500/5',   'icon' => 'M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2'],
                         ] as $a)
                             <a href="{{ route($a['route']) }}" class="group flex items-center gap-3 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 transition hover:border-transparent hover:bg-gradient-to-r {{ $a['hoverBg'] }} dark:border-slate-800 dark:bg-slate-900">
                                 <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br {{ $a['grad'] }} text-white shadow-md {{ $a['glow'] }}">
