@@ -38,9 +38,10 @@
             margin: 0;
             font-family: 'Inter', sans-serif;
             background:
-                radial-gradient(circle at top left, rgba(124, 58, 237, 0.25), transparent 32%),
-                radial-gradient(circle at top right, rgba(37, 99, 235, 0.2), transparent 28%),
-                linear-gradient(180deg, #06101d 0%, #091425 55%, #0b1629 100%);
+                radial-gradient(ellipse 90% 55% at 0% 0%, rgba(124, 58, 237, 0.36), transparent 55%),
+                radial-gradient(ellipse 80% 48% at 100% 0%, rgba(236, 72, 153, 0.22), transparent 50%),
+                radial-gradient(ellipse 100% 60% at 50% 105%, rgba(37, 99, 235, 0.22), transparent 55%),
+                linear-gradient(180deg, #06060f 0%, #0a0418 48%, #07111f 100%);
             color: var(--text);
             overflow-x: hidden;
         }
@@ -311,29 +312,47 @@
         .hero-panel {
             position: relative;
             overflow: hidden;
-            border-radius: 28px;
-            padding: 22px;
-            background: linear-gradient(180deg, rgba(15, 23, 42, 0.84) 0%, rgba(8, 19, 40, 0.74) 100%);
-            box-shadow: 0 32px 80px rgba(2, 6, 23, 0.36);
+            justify-self: center;
+            width: min(100%, 394px);
+            border-radius: 42px;
+            padding: 13px;
+            background:
+                linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.045)),
+                rgba(15, 11, 30, 0.74);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow:
+                0 34px 90px rgba(2, 6, 23, 0.52),
+                0 0 0 1px rgba(255, 255, 255, 0.06) inset;
+            backdrop-filter: blur(28px) saturate(150%);
+            -webkit-backdrop-filter: blur(28px) saturate(150%);
         }
 
         .hero-panel::before {
             content: "";
             position: absolute;
-            inset: 0;
+            left: 50%;
+            top: 8px;
+            width: 72px;
+            height: 5px;
+            border-radius: 999px;
+            transform: translateX(-50%);
             background:
-                radial-gradient(circle at 20% 20%, rgba(124, 58, 237, 0.18), transparent 28%),
-                radial-gradient(circle at 80% 10%, rgba(59, 130, 246, 0.16), transparent 24%);
+                linear-gradient(90deg, rgba(226, 232, 240, 0.24), rgba(255, 255, 255, 0.42), rgba(226, 232, 240, 0.24));
             pointer-events: none;
+            z-index: 2;
         }
 
         .dashboard-window {
             position: relative;
             z-index: 1;
-            border-radius: 22px;
-            padding: 18px;
-            background: rgba(2, 6, 23, 0.42);
-            border: 1px solid rgba(148, 163, 184, 0.14);
+            margin-top: 17px;
+            border-radius: 31px;
+            padding: 20px;
+            background:
+                radial-gradient(circle at 24% 0%, rgba(124, 58, 237, 0.2), transparent 36%),
+                linear-gradient(180deg, rgba(15, 23, 42, 0.82) 0%, rgba(8, 13, 27, 0.9) 100%);
+            border: 1px solid rgba(148, 163, 184, 0.12);
+            box-shadow: 0 1px 0 rgba(255, 255, 255, 0.05) inset;
         }
 
         .window-header {
@@ -837,8 +856,27 @@
             .hero-trust { gap: 8px; margin-top: 18px; }
             .stat-pill { padding: 9px 11px; font-size: 12px; }
 
-            /* Hide marketing dashboard preview — feels too dense on phone */
-            .hero-panel { display: none; }
+            /* Native app preview stays visible, but compact */
+            .hero-panel {
+                display: block;
+                width: min(100%, 360px);
+                margin: 2px auto 0;
+                border-radius: 34px;
+                padding: 10px;
+            }
+            .dashboard-window {
+                margin-top: 14px;
+                border-radius: 26px;
+                padding: 16px;
+            }
+            .window-title { font-size: 13px; }
+            .window-meta { font-size: 11px; }
+            .status-chip { padding: 6px 9px; font-size: 10px; }
+            .mini-panel { padding: 13px; border-radius: 16px; }
+            .mini-value { font-size: 22px; }
+            .activity-item { padding: 11px 0; }
+            .activity-label { font-size: 13px; }
+            .activity-desc { font-size: 11px; }
 
             /* Section transitions — flatter on mobile */
             .section-transition { height: 60px; }
