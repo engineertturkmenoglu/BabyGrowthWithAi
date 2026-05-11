@@ -67,6 +67,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
     // Notification Settings
     Route::view('notifications', 'pages.notifications')->name('notifications.index');
 
+    // App Guide / module overview
+    Route::view('guide', 'pages.guide')->name('guide.index');
+
     // Profile (from Breeze)
     Route::view('profile', 'profile')->name('profile');
 });

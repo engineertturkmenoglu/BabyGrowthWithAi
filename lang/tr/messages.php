@@ -599,6 +599,106 @@ return [
     'tab_coach'   => 'AI Koç',
     'tab_support' => 'Destek',
     'tab_profile' => 'Profil',
+    'tab_guide'   => 'Kılavuz',
+
+    // ─── Guide / module overview ───
+    'guide_title'              => 'Kılavuz',
+    'guide_hero_kicker'        => 'BabyGrowthWithAi rehberi',
+    'guide_hero_title'         => 'Bebeğin için akıllı asistan',
+    'guide_hero_subtitle'      => 'Tüm modüllerin ne işe yaradığını, hangi durumda kullanılacağını ve uygulamadan en iyi şekilde nasıl faydalanabileceğini aşağıda adım adım anlattık.',
+
+    'guide_quickstart_title'   => 'Hızlı Başlangıç',
+    'guide_quickstart_sub'     => '4 adımda BabyGrowthWithAi’yi tam verimli hale getir.',
+    'guide_qs_1_title'         => 'Bebek profili oluştur',
+    'guide_qs_1_body'          => 'Bebeğin adı, doğum tarihi, cinsiyeti ve doğum kilosu ile profil aç. Çoklu çocuk desteklenir; istediğin zaman üst köşeden bebek değiştirebilirsin.',
+    'guide_qs_2_title'         => 'Bildirimleri ve saat dilimini ayarla',
+    'guide_qs_2_body'          => 'Profil sayfasından yaşadığın ülkenin saat dilimini seç. Bildirim tercihlerini açarak uyku, beslenme ve aşı hatırlatmalarını kaçırma.',
+    'guide_qs_3_title'         => 'Günlük takibe başla',
+    'guide_qs_3_body'          => 'Uyku, beslenme ve bez kayıtlarını anlık olarak ekle. Sistem tüm verilerden bebeğine özel desenler çıkarır.',
+    'guide_qs_4_title'         => 'AI Koç’u soru-cevap için kullan',
+    'guide_qs_4_body'          => 'Bebeğinin verilerini bilen yapay zekâ koçundan günün her saatinde özel tavsiye al; uyku eğitimi, mama dozajı, gelişim sorularını sor.',
+
+    'guide_section_daily'      => 'Günlük Takip',
+    'guide_section_growth'     => 'Büyüme & Gelişim',
+    'guide_section_ai'         => 'Akıllı Asistan & İçgörü',
+    'guide_section_tools'      => 'Yardımcı Araçlar',
+    'guide_section_support'    => 'Destek & Hesap',
+
+    'guide_m_babies_title'     => 'Bebek Profilleri',
+    'guide_m_babies_body'      => 'Birden fazla çocuk profili oluşturabilir, her birine ait kayıtları ayrı tutabilirsin. Doğum verilerinden yaş, büyüme yüzdelik dilimleri ve atak haftası otomatik hesaplanır.',
+
+    'guide_m_sleep_title'      => 'Uyku Kayıtları',
+    'guide_m_sleep_body'       => 'Gece uykusu ve gündüz şekerlemelerini başlangıç-bitiş ile kaydet. Uyku süresi, uyanık geçen süre (wake window) ve haftalık özet otomatik çıkar.',
+    'guide_m_sleep_features'   => 'Toplam uyku süresi, gündüz uykusu sayısı, uyku regresyonu uyarısı, gece uyanma sayısı',
+
+    'guide_m_feeding_title'    => 'Beslenme',
+    'guide_m_feeding_body'     => 'Anne sütü, biberon, katı gıda — hepsini tek panelden ekle. Mama miktarı, süre ve hangi göğüsten emzirildiği gibi detaylar takip edilir.',
+    'guide_m_feeding_features' => 'Mama ml takibi, emzirme süresi, katı gıda günlüğü, son beslenmeden bu yana geçen süre',
+
+    'guide_m_diaper_title'     => 'Bez Takibi',
+    'guide_m_diaper_body'      => 'Sıvı/katı bez sıklığını gün gün gör. Renk ve kıvam notları eklenebilir; pediyatri kontrolüne giderken doktorun tüm geçmişi tek tıkla görür.',
+    'guide_m_diaper_features'  => 'Günlük bez sayısı, sıvı/katı oranı, renk-kıvam notları, kabızlık erken uyarısı',
+
+    'guide_m_health_title'     => 'Sağlık',
+    'guide_m_health_body'      => 'Aşı takvimi, ilaç dozları, ateş kayıtları ve doktor randevularını tek yerde topla. Bir sonraki aşının zamanını bildirimle hatırlatırız.',
+    'guide_m_health_features'  => 'Aşı takvimi, ilaç dozaj geçmişi, ateş grafiği, randevu hatırlatıcı',
+
+    'guide_m_growth_title'     => 'Büyüme',
+    'guide_m_growth_body'      => 'Kilo, boy ve baş çevresi ölçümlerini girdiğinde DSÖ büyüme eğrileriyle karşılaştırılır; gerçek persentil değerleri ve sapma uyarıları üretilir.',
+    'guide_m_growth_features'  => 'DSÖ persentil eğrisi, kilo-boy oranı, baş çevresi takibi, tarihsel grafik',
+
+    'guide_m_teething_title'   => 'Diş Çıkarma',
+    'guide_m_teething_body'    => 'Hangi dişin ne zaman çıktığını sırayla işaretle. Yaklaşan dişler için tahmin ve diş çıkarma döneminde rahatlatıcı öneriler sunulur.',
+    'guide_m_teething_features'=> 'Diş haritası, çıkış sırası, beklenen sonraki diş, semptom-rahatlatma önerileri',
+
+    'guide_m_development_title'=> 'Gelişim',
+    'guide_m_development_body' => 'Yaşına göre kazanılması beklenen motor, dil ve sosyal yetenekleri kontrol listesi olarak gör. Bebeğinin nerede olduğunu işaretle, sistem geri kalanları takip etsin.',
+    'guide_m_development_features' => 'Motor & dil mihenk taşları, ay bazlı kontrol listesi, atak haftası uyarısı',
+
+    'guide_m_ai_coach_title'   => 'AI Çocuk Gelişim Koçu',
+    'guide_m_ai_coach_body'    => 'Bebeğinin tüm verilerini bilen yapay zekâ asistan. “Bu hafta neden az uyuyor?”, “Hangi yaşta mama vermeye başlayayım?” gibi soruları sor; veriye dayalı cevap alır.',
+    'guide_m_ai_coach_features'=> 'Bağlamsal sohbet, kişiselleştirilmiş öneri, geçmişi hatırlama, çoklu konuşma',
+
+    'guide_m_insights_title'   => 'AI Analizi',
+    'guide_m_insights_body'    => 'Günlük verilerden otomatik içgörü çıkarır: “Son 7 günde uyku %20 azaldı”, “Mama miktarı son haftada arttı” gibi. Pattern fark eder, sen göremeden uyarı verir.',
+    'guide_m_insights_features'=> 'Anomali tespiti, haftalık trend özeti, otomatik öneri',
+
+    'guide_m_analytics_title'  => 'İstatistikler',
+    'guide_m_analytics_body'   => 'Tüm modüllerden gelen verileri grafikler halinde gör. Hangi saatte daha çok uyuyor, hangi günler daha çok mama veriyorsun — her şey görselleşir.',
+    'guide_m_analytics_features'=> 'Saat bazlı uyku grafiği, beslenme dağılımı, haftalık karşılaştırma, dışa aktar',
+
+    'guide_m_white_noise_title'=> 'Beyaz Gürültü',
+    'guide_m_white_noise_body' => 'Rüzgâr, yağmur, kalp atışı, vantilatör gibi yatıştırıcı sesler. Zamanlayıcı kur, uyuduktan sonra otomatik kapansın.',
+    'guide_m_white_noise_features' => '8+ yatıştırıcı ses, zamanlayıcı, arka planda çalma',
+
+    'guide_m_daily_plan_title' => 'Günlük Plan',
+    'guide_m_daily_plan_body'  => 'Bebeğinin yaşına göre önerilen ideal uyku-beslenme-oyun döngüsünü gör. Bugünkü planını planla, ne yapacağını şaşırma.',
+    'guide_m_daily_plan_features' => 'Yaşa özel program, uyku penceresi (wake window), beslenme aralığı',
+
+    'guide_m_sleep_guide_title'=> 'Uyku Kılavuzu',
+    'guide_m_sleep_guide_body' => 'Uyku eğitimi yöntemleri (Ferber, Pick-up Put-down, No-cry), uyku regresyonları ve yaş bazlı uyku ipuçlarını içeren detaylı içerikler.',
+    'guide_m_sleep_guide_features' => 'Yöntem karşılaştırma, regresyon takvimi, ipuçları kütüphanesi',
+
+    'guide_m_notifications_title' => 'Bildirimler',
+    'guide_m_notifications_body'  => 'Aşı hatırlatması, doğum günü kutlaması, beslenme hatırlatıcısı ve önemli sistem uyarıları. Son 1 ay görüntülenir, eskiler arşive alınır.',
+    'guide_m_notifications_features' => 'Push hatırlatıcılar, e-posta bildirimleri, otomatik arşivleme',
+
+    'guide_m_support_title'    => 'Destek Merkezi',
+    'guide_m_support_body'     => 'Sorun bildir, soru sor, geri bildirim gönder. Admin ekibi seninle aynı panelden konuşur; konuşmaları geçmişten takip edebilirsin.',
+    'guide_m_support_features' => 'Talep oluştur, mesajlaşma, durum takibi, hazır cevap şablonları',
+
+    'guide_m_profile_title'    => 'Profil & Ayarlar',
+    'guide_m_profile_body'     => 'Adını, e-postanı, parolanı değiştir. Dil ve saat dilimi seç. Birden fazla bebek profili eklemek için bu sayfayı kullan.',
+    'guide_m_profile_features' => 'Dil seçimi, saat dilimi, parola değiştirme, hesap silme',
+
+    'guide_open_module'        => 'Modülü aç',
+    'guide_key_features'       => 'Öne çıkan özellikler',
+
+    'guide_tips_title'         => 'Verimli Kullanım İpuçları',
+    'guide_tip_1'              => 'Her aktivite anında girilirse veriler en doğru sonucu verir.',
+    'guide_tip_2'              => 'Çoklu kullanıcı: Anne-baba-bakıcı aynı hesabı eş zamanlı kullanabilir.',
+    'guide_tip_3'              => 'Karanlık moda geçmek için sol menünün altındaki temayı kullan.',
+    'guide_tip_4'              => 'AI Koç sohbetinde daha uzun ve net yazarsan daha iyi tavsiye alırsın.',
 
     // Admin – durum & öncelik etiketleri
     'status_open'        => 'Açık',

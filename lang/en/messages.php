@@ -599,6 +599,106 @@ return [
     'tab_coach'   => 'AI Coach',
     'tab_support' => 'Support',
     'tab_profile' => 'Profile',
+    'tab_guide'   => 'Guide',
+
+    // ─── Guide / module overview ───
+    'guide_title'              => 'Guide',
+    'guide_hero_kicker'        => 'BabyGrowthWithAi handbook',
+    'guide_hero_title'         => 'A smart assistant for your baby',
+    'guide_hero_subtitle'      => 'Step-by-step explanation of what each module does, when to use it, and how to get the most out of the app.',
+
+    'guide_quickstart_title'   => 'Quick Start',
+    'guide_quickstart_sub'     => 'Set up BabyGrowthWithAi in 4 quick steps.',
+    'guide_qs_1_title'         => 'Create a baby profile',
+    'guide_qs_1_body'          => "Set up your baby's profile with name, birth date, gender and birth weight. Multiple children are supported; switch any time from the top of the menu.",
+    'guide_qs_2_title'         => 'Configure timezone and notifications',
+    'guide_qs_2_body'          => 'Pick your country timezone from the profile page. Enable notifications so you never miss sleep, feeding or vaccination reminders.',
+    'guide_qs_3_title'         => 'Start tracking daily activities',
+    'guide_qs_3_body'          => 'Log sleep, feeding and diaper events in real-time. The system derives baby-specific patterns from your data.',
+    'guide_qs_4_title'         => 'Use the AI Coach for any question',
+    'guide_qs_4_body'          => "Ask anything 24/7 — sleep training, milk dosage, development concerns. The coach already knows your baby's data.",
+
+    'guide_section_daily'      => 'Daily Tracking',
+    'guide_section_growth'     => 'Growth & Development',
+    'guide_section_ai'         => 'AI Assistant & Insights',
+    'guide_section_tools'      => 'Helpful Tools',
+    'guide_section_support'    => 'Support & Account',
+
+    'guide_m_babies_title'     => 'Baby Profiles',
+    'guide_m_babies_body'      => 'Create multiple child profiles and keep their records separate. Age, growth percentiles and developmental leap weeks are computed automatically.',
+
+    'guide_m_sleep_title'      => 'Sleep Records',
+    'guide_m_sleep_body'       => 'Log night sleep and naps with start/end times. Total sleep, wake windows and weekly summaries are calculated automatically.',
+    'guide_m_sleep_features'   => 'Total sleep, nap count, sleep regression alerts, night wake count',
+
+    'guide_m_feeding_title'    => 'Feeding',
+    'guide_m_feeding_body'     => 'Breast milk, bottle, solids — log everything from one panel. Volume, duration, and which breast side are all tracked.',
+    'guide_m_feeding_features' => 'Bottle volume tracking, breastfeeding duration, solids log, time-since-last-feed',
+
+    'guide_m_diaper_title'     => 'Diaper Tracking',
+    'guide_m_diaper_body'      => 'See wet/dirty frequency day by day. Add color and consistency notes; your pediatrician sees the full history in one tap.',
+    'guide_m_diaper_features'  => 'Daily diaper count, wet/dirty ratio, color-consistency notes, early constipation alert',
+
+    'guide_m_health_title'     => 'Health',
+    'guide_m_health_body'      => 'Vaccination schedule, medication doses, fever log and doctor appointments in one place. Get reminders for upcoming vaccines.',
+    'guide_m_health_features'  => 'Vaccine calendar, medication history, fever chart, appointment reminders',
+
+    'guide_m_growth_title'     => 'Growth',
+    'guide_m_growth_body'      => 'Enter weight, height and head circumference; the app compares against WHO growth charts and produces real percentile values with deviation alerts.',
+    'guide_m_growth_features'  => 'WHO percentile curves, weight-for-height, head circumference, historical chart',
+
+    'guide_m_teething_title'   => 'Teething',
+    'guide_m_teething_body'    => 'Mark which tooth came in and when. Predictions for upcoming teeth and soothing tips during teething are provided.',
+    'guide_m_teething_features'=> 'Tooth map, eruption order, expected next tooth, symptom-soothing tips',
+
+    'guide_m_development_title'=> 'Development',
+    'guide_m_development_body' => 'See age-appropriate motor, language and social milestones as a checklist. Tick off what your baby has achieved; the system tracks the rest.',
+    'guide_m_development_features' => 'Motor & language milestones, monthly checklist, leap-week alerts',
+
+    'guide_m_ai_coach_title'   => 'AI Child Development Coach',
+    'guide_m_ai_coach_body'    => 'An AI assistant that knows all your baby\'s data. Ask things like “why is sleep shorter this week?” or “what age should I start solids?” and get evidence-based answers.',
+    'guide_m_ai_coach_features'=> 'Contextual chat, personalized recommendations, memory of past chats, multi-conversation',
+
+    'guide_m_insights_title'   => 'AI Insights',
+    'guide_m_insights_body'    => 'Automatic insights from your daily data: “sleep dropped 20% in the last 7 days”, “feeding volume increased this week”. Patterns you might miss are surfaced.',
+    'guide_m_insights_features'=> 'Anomaly detection, weekly trend summary, automatic suggestions',
+
+    'guide_m_analytics_title'  => 'Analytics',
+    'guide_m_analytics_body'   => 'See data from every module as visual charts. What time does the baby sleep most, when are feeds heaviest — everything visualized.',
+    'guide_m_analytics_features'=> 'Hourly sleep chart, feeding distribution, weekly comparison, export',
+
+    'guide_m_white_noise_title'=> 'White Noise',
+    'guide_m_white_noise_body' => 'Soothing sounds: wind, rain, heartbeat, fan. Set a timer that stops automatically once the baby falls asleep.',
+    'guide_m_white_noise_features' => '8+ soothing sounds, timer, background playback',
+
+    'guide_m_daily_plan_title' => 'Daily Plan',
+    'guide_m_daily_plan_body'  => 'See the recommended sleep-feed-play cycle for your baby\'s age. Plan your day so you never wonder what comes next.',
+    'guide_m_daily_plan_features' => 'Age-specific schedule, wake windows, feeding intervals',
+
+    'guide_m_sleep_guide_title'=> 'Sleep Guide',
+    'guide_m_sleep_guide_body' => 'Detailed content on sleep training methods (Ferber, Pick-up Put-down, No-cry), sleep regressions and age-based sleep tips.',
+    'guide_m_sleep_guide_features' => 'Method comparison, regression calendar, tips library',
+
+    'guide_m_notifications_title' => 'Notifications',
+    'guide_m_notifications_body'  => 'Vaccination reminders, birthday celebrations, feeding reminders and important system alerts. The last 30 days are shown; older ones are archived.',
+    'guide_m_notifications_features' => 'Push reminders, email notifications, automatic archive',
+
+    'guide_m_support_title'    => 'Support Center',
+    'guide_m_support_body'     => 'Report issues, ask questions, send feedback. Admin team replies in the same panel and you can follow the conversation history.',
+    'guide_m_support_features' => 'Create ticket, messaging, status tracking, quick-reply templates',
+
+    'guide_m_profile_title'    => 'Profile & Settings',
+    'guide_m_profile_body'     => 'Change your name, e-mail, password. Pick language and timezone. Use this page to add multiple baby profiles too.',
+    'guide_m_profile_features' => 'Language, timezone, password change, account deletion',
+
+    'guide_open_module'        => 'Open module',
+    'guide_key_features'       => 'Key features',
+
+    'guide_tips_title'         => 'Tips for Effective Use',
+    'guide_tip_1'              => 'Entering each activity in the moment yields the most accurate data.',
+    'guide_tip_2'              => 'Multi-user: parents and caregivers can use the same account simultaneously.',
+    'guide_tip_3'              => 'Use the theme toggle at the bottom of the sidebar to switch to dark mode.',
+    'guide_tip_4'              => 'Write longer, clearer prompts in the AI Coach chat for better advice.',
 
     // Admin – status & priority labels
     'status_open'        => 'Open',
