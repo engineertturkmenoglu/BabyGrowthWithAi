@@ -3,12 +3,14 @@
     <head>
         <meta charset="utf-8">
         <script>
+            // Default: dark. Only flip to light when user explicitly chose it.
             (function () {
                 try {
-                    var dark = localStorage.getItem('darkMode') === 'true'
-                        || (!localStorage.getItem('darkMode') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+                    var dark = localStorage.getItem('darkMode') !== 'false';
                     document.documentElement.classList.toggle('dark', dark);
-                } catch (e) {}
+                } catch (e) {
+                    document.documentElement.classList.add('dark');
+                }
             })();
         </script>
         <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -170,7 +172,8 @@
             // Dark mode store for Alpine.js
             document.addEventListener('alpine:init', () => {
                 Alpine.store('darkMode', {
-                    on: localStorage.getItem('darkMode') === 'true' || (!localStorage.getItem('darkMode') && window.matchMedia('(prefers-color-scheme: dark)').matches),
+                    // Default ON. Only OFF when explicitly stored as 'false'.
+                    on: localStorage.getItem('darkMode') !== 'false',
                     toggle() {
                         this.on = !this.on;
                         localStorage.setItem('darkMode', this.on);

@@ -3,20 +3,23 @@
     <head>
         <meta charset="utf-8">
         <script>
+            // Default: dark. Only flip to light when the user has explicitly
+            // chosen it (localStorage 'darkMode' === 'false').
             (function () {
                 try {
-                    var dark = localStorage.getItem('darkMode') === 'true'
-                        || (!localStorage.getItem('darkMode') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+                    var dark = localStorage.getItem('darkMode') !== 'false';
                     document.documentElement.classList.toggle('dark', dark);
-                } catch (e) {}
+                } catch (e) {
+                    document.documentElement.classList.add('dark');
+                }
             })();
         </script>
         <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
-        {{-- Mobile / PWA / WebView native feel --}}
-        <meta name="theme-color" content="#f5f3ff" media="(prefers-color-scheme: light)">
-        <meta name="theme-color" content="#06030e" media="(prefers-color-scheme: dark)">
+        {{-- Mobile / PWA / WebView native feel. Default theme-color is dark
+             since the app starts in dark mode. --}}
+        <meta name="theme-color" content="#06030e">
         <meta name="apple-mobile-web-app-capable" content="yes">
         <meta name="mobile-web-app-capable" content="yes">
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -295,7 +298,8 @@
         <script>
             document.addEventListener('alpine:init', () => {
                 Alpine.store('darkMode', {
-                    on: localStorage.getItem('darkMode') === 'true' || (!localStorage.getItem('darkMode') && window.matchMedia('(prefers-color-scheme: dark)').matches),
+                    // Default ON. Only OFF when explicitly stored as 'false'.
+                    on: localStorage.getItem('darkMode') !== 'false',
                     toggle() {
                         this.on = !this.on;
                         localStorage.setItem('darkMode', this.on);
