@@ -293,6 +293,15 @@
   .has-mobile-tab-bar { padding-bottom: 2rem; }
 }
 
+/* Mobile top padding: leaves room for the floating hamburger button +
+   iOS safe-area inset. Desktop uses lg:pt-6 from Tailwind instead. */
+.main-pad-mobile {
+  padding-top: max(3.75rem, calc(env(safe-area-inset-top) + 3.25rem));
+}
+@media (min-width: 1024px) {
+  .main-pad-mobile { padding-top: 0; }
+}
+
 /* ───────────────────────────────────────────
    APP-LIKE TOUCH FEEDBACK
 ─────────────────────────────────────────── */

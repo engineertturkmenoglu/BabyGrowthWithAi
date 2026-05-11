@@ -221,30 +221,26 @@
             </aside>
 
             <div class="lg:pl-64">
-                <header class="sticky top-0 z-30 border-b border-white/35 bg-white/80 backdrop-blur-xl dark:border-white/10 dark:bg-[#07030f]/80" style="padding-top: env(safe-area-inset-top);">
-                    <div class="flex h-12 items-center gap-2 px-3 sm:h-16 sm:gap-3 sm:px-6">
-                        <button type="button" @click="sidebarOpen = true" class="touch-target -ml-1 flex items-center justify-center rounded-xl text-slate-600 active:bg-stone-200/70 dark:text-stone-300 dark:active:bg-stone-700/60 lg:hidden" aria-label="{{ __('messages.menu') }}">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
-                            </svg>
-                        </button>
+                {{-- Floating hamburger (mobile only) --}}
+                <button type="button" @click="sidebarOpen = true"
+                        class="fixed left-3 z-30 flex h-10 w-10 items-center justify-center rounded-full border border-white/60 bg-white/85 text-slate-700 shadow-md shadow-violet-500/10 backdrop-blur-md active:scale-95 active:bg-white dark:border-white/10 dark:bg-[#0d0525]/85 dark:text-stone-200 lg:hidden"
+                        style="top: max(0.75rem, calc(env(safe-area-inset-top) + 0.5rem));"
+                        aria-label="{{ __('messages.menu') }}">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+                    </svg>
+                </button>
+
+                {{-- Desktop-only sticky header --}}
+                <header class="sticky top-0 z-30 hidden border-b border-white/35 bg-white/80 backdrop-blur-xl dark:border-white/10 dark:bg-[#07030f]/80 lg:block">
+                    <div class="flex h-16 items-center gap-3 px-6">
                         @if (isset($header))
                             <div class="min-w-0 flex-1">
-                                <h2 class="truncate text-[15px] font-semibold tracking-tight text-slate-900 dark:text-stone-50 sm:text-lg">{{ $header }}</h2>
+                                <h2 class="truncate text-lg font-semibold tracking-tight text-slate-900 dark:text-stone-50">{{ $header }}</h2>
                             </div>
                         @else
                             <div class="flex-1"></div>
                         @endif
-                        @auth
-                            <a href="{{ route('notifications.index') }}" class="touch-target relative flex items-center justify-center rounded-xl text-slate-600 active:bg-stone-200/70 dark:text-stone-300 dark:active:bg-stone-700/60 lg:hidden" aria-label="{{ __('messages.notifications') }}">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0" />
-                                </svg>
-                                @if(($unreadNotificationCount ?? 0) > 0)
-                                    <span class="absolute right-1.5 top-1.5 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-red-600 px-1 text-[9px] font-bold tabular-nums leading-none text-white ring-2 ring-white dark:ring-[#07030f]">{{ $unreadNotificationCount > 99 ? '99+' : $unreadNotificationCount }}</span>
-                                @endif
-                            </a>
-                        @endauth
                     </div>
                 </header>
 
@@ -259,7 +255,7 @@
                     </div>
                 @endif
 
-                <main class="app-page max-w-full overflow-x-hidden px-3 pb-6 pt-3 sm:px-6 sm:pt-6 @auth has-mobile-tab-bar @endauth">
+                <main class="app-page main-pad-mobile max-w-full overflow-x-hidden px-3 pb-6 sm:px-6 lg:pt-6 @auth has-mobile-tab-bar @endauth">
                     {{ $slot }}
                 </main>
             </div>
