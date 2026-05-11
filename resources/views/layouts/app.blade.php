@@ -193,15 +193,6 @@
                     @endif
                 </nav>
 
-                @unless(auth()->user()->isPremium())
-                <div class="shrink-0 px-2 pb-2">
-                    <a href="{{ route('pricing') }}" @click="sidebarOpen = false" class="flex items-center gap-2 rounded-xl border border-stone-200 bg-stone-50 px-3 py-2.5 text-xs font-semibold text-slate-800 transition-colors hover:bg-stone-100 dark:border-stone-600 dark:bg-stone-700/40 dark:text-stone-100 dark:hover:bg-stone-700/70">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 shrink-0 text-slate-600 dark:text-stone-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z" /></svg>
-                        <span class="leading-tight">{{ __('messages.upgrade_premium') }}</span>
-                    </a>
-                </div>
-                @endunless
-
                 <div class="mt-auto shrink-0 space-y-2 border-t border-stone-200 p-3 dark:border-stone-700/80">
                     <button type="button" @click="$store.darkMode.toggle()" class="flex w-full items-center gap-2 rounded-xl border border-stone-200 bg-stone-50 px-3 py-2 text-left text-xs font-medium text-slate-700 transition-colors hover:bg-stone-100 dark:border-stone-600 dark:bg-stone-700/30 dark:text-stone-200 dark:hover:bg-stone-700/60">
                         <svg x-show="!$store.darkMode.on" xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" /></svg>
