@@ -302,6 +302,12 @@
   .main-pad-mobile { padding-top: 0; }
 }
 
+/* Sidebar bottom: respect iOS home-indicator safe area so theme toggle
+   and user-info row aren't visually cropped. */
+.aside-bottom {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
 /* ───────────────────────────────────────────
    APP-LIKE TOUCH FEEDBACK
 ─────────────────────────────────────────── */

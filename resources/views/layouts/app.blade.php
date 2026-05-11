@@ -193,7 +193,7 @@
                     @endif
                 </nav>
 
-                <div class="mt-auto shrink-0 space-y-2 border-t border-stone-200 p-3 dark:border-stone-700/80">
+                <div class="aside-bottom mt-auto shrink-0 space-y-2 border-t border-stone-200 p-3 dark:border-stone-700/80">
                     <button type="button" @click="$store.darkMode.toggle()" class="flex w-full items-center gap-2 rounded-xl border border-stone-200 bg-stone-50 px-3 py-2 text-left text-xs font-medium text-slate-700 transition-colors hover:bg-stone-100 dark:border-stone-600 dark:bg-stone-700/30 dark:text-stone-200 dark:hover:bg-stone-700/60">
                         <svg x-show="!$store.darkMode.on" xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" /></svg>
                         <svg x-show="$store.darkMode.on" xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" /></svg>
@@ -259,10 +259,10 @@
                     {{ $slot }}
                 </main>
             </div>
-        </div>
 
         @auth
-        {{-- Mobile bottom tab bar (hidden on lg+) --}}
+        {{-- Mobile bottom tab bar (hidden on lg+). Kept inside the z-10 wrapper
+             so the open sidebar (z-50) sits on top of it. --}}
         <nav class="mobile-tab-bar lg:hidden" aria-label="{{ __('messages.menu') }}">
             <a href="{{ route('dashboard') }}" wire:navigate class="mobile-tab {{ request()->routeIs('dashboard') ? 'is-active' : '' }}">
                 <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"/></svg>
@@ -288,6 +288,7 @@
             </a>
         </nav>
         @endauth
+        </div>{{-- /relative z-10 wrapper --}}
 
         @livewireScripts
 
