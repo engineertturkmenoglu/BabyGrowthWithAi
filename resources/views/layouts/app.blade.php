@@ -1,17 +1,24 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="h-full">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="h-full dark">
     <head>
         <meta charset="utf-8">
         <script>
             // Default: dark. Only flip to light when the user has explicitly
             // chosen it (localStorage 'darkMode' === 'false').
+            // Re-applied on every Livewire SPA navigation, otherwise the
+            // server-rendered <html class="h-full"> would strip the dark class.
             (function () {
-                try {
-                    var dark = localStorage.getItem('darkMode') !== 'false';
-                    document.documentElement.classList.toggle('dark', dark);
-                } catch (e) {
-                    document.documentElement.classList.add('dark');
+                function applyTheme() {
+                    try {
+                        var dark = localStorage.getItem('darkMode') !== 'false';
+                        document.documentElement.classList.toggle('dark', dark);
+                    } catch (e) {
+                        document.documentElement.classList.add('dark');
+                    }
                 }
+                applyTheme();
+                document.addEventListener('livewire:navigated', applyTheme);
+                document.addEventListener('livewire:navigate', applyTheme);
             })();
         </script>
         <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
