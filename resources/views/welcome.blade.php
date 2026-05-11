@@ -2,9 +2,18 @@
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
     <title>BabyGrowthWithAi — AI Child Development Coach</title>
     <meta name="description" content="AI-powered child development coach. Sleep, feeding, milestones and smart notifications in one polished experience.">
+
+    {{-- Mobile / PWA / WebView native feel --}}
+    <meta name="theme-color" content="#06101d">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="BabyGrowthWithAi">
+    <meta name="format-detection" content="telephone=no">
+
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=inter:400,500,600,700,800,900&display=swap" rel="stylesheet" />
     @vite(['resources/css/app.css', 'resources/js/app.js'])
@@ -786,6 +795,89 @@
 
             .shell { width: min(1180px, calc(100% - 28px)); }
             .section-shell, .cta-band { padding: 72px 0; }
+        }
+
+        /* ───────── Native-app mobile (≤ 640px) ───────── */
+        @media (max-width: 640px) {
+            html {
+                -webkit-tap-highlight-color: transparent;
+                -webkit-text-size-adjust: 100%;
+            }
+            body {
+                touch-action: manipulation;
+                overscroll-behavior-y: none;
+                -webkit-user-select: none;
+                user-select: none;
+            }
+            p, h1, h2, h3, h4, h5, h6, span, li, a { -webkit-user-select: text; user-select: text; }
+
+            .shell { width: 100%; padding: 0 18px; }
+
+            /* Compact topbar — pill style, safe-area top */
+            .topbar {
+                padding-top: env(safe-area-inset-top);
+                background: rgba(6, 16, 29, 0.72);
+            }
+            .topbar-shell { min-height: 56px; gap: 10px; }
+            .nav-brand-subtitle { display: none; }
+            .nav-brand-mark, .nav-brand .brand-mark { width: 36px !important; height: 36px !important; border-radius: 12px !important; }
+            .nav-actions .button { min-height: 38px !important; padding: 0 12px !important; font-size: 13px !important; border-radius: 12px; }
+            .nav-actions .nav-ghost { display: none; }
+
+            /* Hero: phone-screen friendly */
+            .hero-wrap { padding: 36px 0 28px; }
+            .hero-wrap::before { width: 220px; height: 220px; top: 10px; opacity: 0.45; }
+            .hero-wrap::after { display: none; }
+            .hero-grid { gap: 24px; }
+            .eyebrow { padding: 7px 12px; font-size: 11px; letter-spacing: 0.10em; }
+            .headline { font-size: 38px !important; line-height: 1.02; letter-spacing: -0.035em; margin-top: 14px; }
+            .lead { font-size: 15px; line-height: 1.65; margin-top: 14px; }
+            .hero-actions { gap: 10px; margin-top: 22px; flex-direction: column; }
+            .hero-actions .button { width: 100%; min-height: 52px; }
+            .hero-trust { gap: 8px; margin-top: 18px; }
+            .stat-pill { padding: 9px 11px; font-size: 12px; }
+
+            /* Hide marketing dashboard preview — feels too dense on phone */
+            .hero-panel { display: none; }
+
+            /* Section transitions — flatter on mobile */
+            .section-transition { height: 60px; }
+            .section-transition svg { height: 60px; }
+
+            /* Light section */
+            .section-shell { padding: 48px 0 !important; }
+            .section-title { font-size: 28px !important; line-height: 1.1; }
+            .section-subtitle { font-size: 15px; line-height: 1.65; }
+            .feature-grid { margin-top: 26px; gap: 14px; }
+            .feature-card { padding: 20px; border-radius: 20px; }
+            .feature-icon { width: 44px; height: 44px; border-radius: 13px; margin-bottom: 12px; }
+            .feature-title { font-size: 16px; }
+            .feature-copy { font-size: 13px; line-height: 1.65; margin-top: 8px; }
+
+            .proof-grid { gap: 14px; margin-top: 18px; }
+            .section-card { padding: 22px; border-radius: 22px; }
+
+            /* Module section */
+            .cta-band { padding: 48px 0 !important; }
+            .module-showcase { gap: 18px; margin-top: 24px; }
+            .module-list { gap: 10px; }
+            .module-item { padding: 14px; border-radius: 16px; gap: 12px; }
+            .module-icon { flex: 0 0 40px; width: 40px; height: 40px; border-radius: 12px; }
+            .module-item-title { font-size: 14px; }
+            .module-item-copy { font-size: 12px; line-height: 1.6; }
+            .module-panel { padding: 22px; border-radius: 22px; }
+            .module-panel-grid { gap: 10px; margin-top: 16px; }
+            .module-chip { padding: 12px; border-radius: 14px; }
+
+            /* CTA band */
+            .cta-grid { padding: 22px; border-radius: 22px; gap: 16px; grid-template-columns: 1fr; }
+            .cta-grid > div:last-child { flex-direction: column; width: 100%; gap: 10px; }
+            .cta-grid .button { width: 100%; min-height: 52px; }
+
+            /* Footer — compact, safe-area bottom */
+            footer { padding-bottom: env(safe-area-inset-bottom); }
+            .footer-row { grid-template-columns: 1fr !important; gap: 12px; padding: 18px 0 22px; text-align: center; }
+            .footer-row > div:first-child { justify-content: center; }
         }
     </style>
 </head>

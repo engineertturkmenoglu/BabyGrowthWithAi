@@ -2,8 +2,17 @@
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="h-full">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+
+    {{-- Mobile / PWA / WebView native feel --}}
+    <meta name="theme-color" content="#08111f">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="BabyGrowthWithAi">
+    <meta name="format-detection" content="telephone=no">
+
     <title>{{ config('app.name', 'BabyGrowthWithAi') }}</title>
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=inter:400,500,600,700,800&display=swap" rel="stylesheet" />
@@ -218,6 +227,99 @@
             .auth-copy {
                 margin-top: 44px;
             }
+        }
+
+        /* ───────── Native-app mobile (≤ 640px) ───────── */
+        @media (max-width: 640px) {
+            html, body {
+                height: 100%;
+                background: #f6f4ff;
+                background-image:
+                    radial-gradient(ellipse 100% 60% at 5% 0%, rgba(124, 58, 237, 0.20) 0%, transparent 55%),
+                    radial-gradient(ellipse 90% 55% at 100% 0%, rgba(236, 72, 153, 0.16) 0%, transparent 55%),
+                    radial-gradient(ellipse 80% 60% at 50% 100%, rgba(6, 182, 212, 0.12) 0%, transparent 55%),
+                    linear-gradient(180deg, #faf7ff 0%, #fff5fb 50%, #f3faff 100%);
+                -webkit-tap-highlight-color: transparent;
+                touch-action: manipulation;
+                overscroll-behavior-y: none;
+                -webkit-user-select: none;
+                user-select: none;
+            }
+            input, textarea, p, h1, h2, h3, h4, h5, h6, span, a { -webkit-user-select: text; user-select: text; }
+
+            .auth-shell {
+                width: 100%;
+                min-height: 100dvh;
+                margin: 0;
+                padding: 0;
+                gap: 0;
+                grid-template-columns: 1fr;
+                grid-template-rows: auto 1fr;
+                align-items: stretch;
+            }
+
+            /* Compact in-page header instead of giant hero side */
+            .auth-side {
+                min-height: 0;
+                padding: max(0.75rem, calc(env(safe-area-inset-top) + 0.5rem)) 18px 16px;
+                border-radius: 0;
+                background: transparent;
+                border: 0;
+                box-shadow: none;
+                color: #0f172a;
+                display: flex;
+                flex-direction: column;
+                gap: 14px;
+            }
+            .auth-side::before, .auth-side::after { display: none; }
+
+            .auth-brand { color: #0f172a; gap: 10px; }
+            .auth-brand-mark { width: 38px; height: 38px; border-radius: 12px; box-shadow: 0 10px 24px rgba(124, 58, 237, 0.30); }
+            .auth-brand > span:last-child > span:first-child { font-size: 15px !important; color: #0f172a; }
+            .auth-brand > span:last-child > span:last-child { font-size: 11px !important; color: #64748b !important; }
+
+            /* Hide the marketing copy on mobile — it's a login screen */
+            .auth-copy { display: none; }
+
+            /* Card becomes the full screen */
+            .auth-card-wrap {
+                padding: 4px 16px 0;
+                align-items: stretch;
+                width: 100%;
+            }
+
+            .auth-card {
+                width: 100%;
+                max-width: 480px;
+                margin: 0 auto;
+                padding: 22px 20px 28px;
+                border-radius: 24px;
+                box-shadow: 0 24px 50px rgba(15, 23, 42, 0.10), 0 1px 0 rgba(255, 255, 255, 0.9) inset;
+                background: rgba(255, 255, 255, 0.94);
+                border-color: rgba(255, 255, 255, 0.85);
+            }
+
+            .auth-footer {
+                margin-top: 18px;
+                padding-bottom: max(1rem, env(safe-area-inset-bottom));
+                color: rgba(15, 23, 42, 0.36);
+            }
+
+            /* Tap-friendly inputs / buttons */
+            .auth-card input, .auth-card select, .auth-card textarea {
+                font-size: 16px !important;
+                min-height: 48px;
+            }
+            .auth-card button[type="submit"],
+            .auth-card .x-primary-button,
+            .auth-card .primary-cta {
+                min-height: 50px;
+                font-size: 15px;
+                letter-spacing: 0.01em;
+                width: 100%;
+                justify-content: center;
+            }
+            .auth-card a, .auth-card button { -webkit-tap-highlight-color: transparent; }
         }
     </style>
 </head>
