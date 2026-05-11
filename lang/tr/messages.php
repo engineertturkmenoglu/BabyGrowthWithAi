@@ -597,6 +597,7 @@ return [
     'tab_sleep'   => 'Uyku',
     'tab_feeding' => 'Beslenme',
     'tab_coach'   => 'AI Koç',
+    'tab_support' => 'Destek',
     'tab_profile' => 'Profil',
 
     // Admin – durum & öncelik etiketleri

@@ -597,6 +597,7 @@ return [
     'tab_sleep'   => 'Sleep',
     'tab_feeding' => 'Feeding',
     'tab_coach'   => 'AI Coach',
+    'tab_support' => 'Support',
     'tab_profile' => 'Profile',
 
     // Admin – status & priority labels

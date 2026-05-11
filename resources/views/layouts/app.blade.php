@@ -117,16 +117,6 @@
                         </svg>
                         {{ __('messages.dashboard') }}
                     </a>
-                    <a href="{{ route('notifications.index') }}" @click="sidebarOpen = false"
-                       class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors {{ request()->routeIs('notifications.index') ? 'bg-stone-200/90 text-slate-900 dark:bg-stone-700/90 dark:text-white' : 'text-slate-700 hover:bg-stone-100 dark:text-stone-200 dark:hover:bg-stone-700/50' }}">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 shrink-0 opacity-80" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0" />
-                        </svg>
-                        <span class="min-w-0 flex-1">{{ __('messages.notifications') }}</span>
-                        @if(($unreadNotificationCount ?? 0) > 0)
-                            <span class="inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-red-600 px-1.5 text-[10px] font-bold tabular-nums leading-none text-white shadow-sm ring-2 ring-white dark:ring-stone-800" aria-label="{{ __('messages.unread_notifications', ['count' => $unreadNotificationCount]) }}">{{ $unreadNotificationCount > 99 ? '99+' : $unreadNotificationCount }}</span>
-                        @endif
-                    </a>
                     <a href="{{ route('profile') }}" @click="sidebarOpen = false"
                        class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors {{ request()->routeIs('profile') ? 'bg-stone-200/90 text-slate-900 dark:bg-stone-700/90 dark:text-white' : 'text-slate-700 hover:bg-stone-100 dark:text-stone-200 dark:hover:bg-stone-700/50' }}">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 shrink-0 opacity-80" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
@@ -301,9 +291,9 @@
                 </span>
                 <span class="mobile-tab-label">{{ __('messages.tab_coach') }}</span>
             </a>
-            <a href="{{ route('feeding.index') }}" wire:navigate class="mobile-tab {{ request()->routeIs('feeding.*') ? 'is-active' : '' }}">
-                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
-                <span class="mobile-tab-label">{{ __('messages.tab_feeding') }}</span>
+            <a href="{{ route('support.index') }}" wire:navigate class="mobile-tab {{ request()->routeIs('support.*') ? 'is-active' : '' }}">
+                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12.76c0 1.6 1.123 2.994 2.707 3.227 1.087.16 2.185.283 3.293.369V21l4.184-4.183a1.14 1.14 0 01.778-.332 48.294 48.294 0 005.83-.498c1.585-.233 2.708-1.626 2.708-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0012 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018z"/></svg>
+                <span class="mobile-tab-label">{{ __('messages.tab_support') }}</span>
             </a>
             <a href="{{ route('profile') }}" wire:navigate class="mobile-tab {{ request()->routeIs('profile') ? 'is-active' : '' }}">
                 <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/></svg>
