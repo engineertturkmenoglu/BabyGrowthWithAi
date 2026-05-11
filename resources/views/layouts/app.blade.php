@@ -11,8 +11,18 @@
                 } catch (e) {}
             })();
         </script>
-        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+        <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
         <meta name="csrf-token" content="{{ csrf_token() }}">
+
+        {{-- Mobile / PWA / WebView native feel --}}
+        <meta name="theme-color" content="#f5f3ff" media="(prefers-color-scheme: light)">
+        <meta name="theme-color" content="#06030e" media="(prefers-color-scheme: dark)">
+        <meta name="apple-mobile-web-app-capable" content="yes">
+        <meta name="mobile-web-app-capable" content="yes">
+        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+        <meta name="apple-mobile-web-app-title" content="BabyGrowthWithAi">
+        <meta name="format-detection" content="telephone=no">
+        <meta name="msapplication-tap-highlight" content="no">
 
         <title>{{ config('app.name', 'Baby Sleep AI Coach') }}</title>
 
@@ -230,24 +240,36 @@
             </aside>
 
             <div class="lg:pl-64">
-                <header class="safe-area-top sticky top-0 z-30 flex h-14 items-center gap-3 border-b border-white/35 bg-white/70 px-4 backdrop-blur-xl dark:border-white/10 dark:bg-[#07030f]/75 sm:h-16 sm:px-6">
-                    <button type="button" @click="sidebarOpen = true" class="rounded-xl p-2 text-slate-600 hover:bg-stone-100 dark:text-stone-300 dark:hover:bg-stone-700/50 lg:hidden" aria-label="{{ __('messages.menu') }}">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
-                        </svg>
-                    </button>
-                    @if (isset($header))
-                        <div class="min-w-0 flex-1">
-                            <h2 class="truncate text-base font-semibold text-slate-900 dark:text-stone-50 sm:text-lg">{{ $header }}</h2>
-                        </div>
-                    @else
-                        <div class="flex-1"></div>
-                    @endif
+                <header class="sticky top-0 z-30 border-b border-white/35 bg-white/80 backdrop-blur-xl dark:border-white/10 dark:bg-[#07030f]/80" style="padding-top: env(safe-area-inset-top);">
+                    <div class="flex h-12 items-center gap-2 px-3 sm:h-16 sm:gap-3 sm:px-6">
+                        <button type="button" @click="sidebarOpen = true" class="touch-target -ml-1 flex items-center justify-center rounded-xl text-slate-600 active:bg-stone-200/70 dark:text-stone-300 dark:active:bg-stone-700/60 lg:hidden" aria-label="{{ __('messages.menu') }}">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+                            </svg>
+                        </button>
+                        @if (isset($header))
+                            <div class="min-w-0 flex-1">
+                                <h2 class="truncate text-[15px] font-semibold tracking-tight text-slate-900 dark:text-stone-50 sm:text-lg">{{ $header }}</h2>
+                            </div>
+                        @else
+                            <div class="flex-1"></div>
+                        @endif
+                        @auth
+                            <a href="{{ route('notifications.index') }}" class="touch-target relative flex items-center justify-center rounded-xl text-slate-600 active:bg-stone-200/70 dark:text-stone-300 dark:active:bg-stone-700/60 lg:hidden" aria-label="{{ __('messages.notifications') }}">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0" />
+                                </svg>
+                                @if(($unreadNotificationCount ?? 0) > 0)
+                                    <span class="absolute right-1.5 top-1.5 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-red-600 px-1 text-[9px] font-bold tabular-nums leading-none text-white ring-2 ring-white dark:ring-[#07030f]">{{ $unreadNotificationCount > 99 ? '99+' : $unreadNotificationCount }}</span>
+                                @endif
+                            </a>
+                        @endauth
+                    </div>
                 </header>
 
                 @if (session('success'))
-                    <div class="mx-4 mt-4 sm:mx-6" x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 5000)">
-                        <div class="flex items-center gap-3 rounded-xl border border-emerald-200 bg-emerald-50 p-4 dark:border-emerald-800/60 dark:bg-emerald-950/40">
+                    <div class="mx-3 mt-3 sm:mx-6 sm:mt-4" x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 5000)">
+                        <div class="flex items-center gap-3 rounded-xl border border-emerald-200 bg-emerald-50 p-3 sm:p-4 dark:border-emerald-800/60 dark:bg-emerald-950/40">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 shrink-0 text-emerald-600 dark:text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                             </svg>
@@ -256,11 +278,39 @@
                     </div>
                 @endif
 
-                <main class="safe-area-top safe-area-bottom max-w-full overflow-x-hidden p-4 sm:p-6 pb-8">
+                <main class="app-page max-w-full overflow-x-hidden px-3 pb-6 pt-3 sm:px-6 sm:pt-6 @auth has-mobile-tab-bar @endauth">
                     {{ $slot }}
                 </main>
             </div>
         </div>
+
+        @auth
+        {{-- Mobile bottom tab bar (hidden on lg+) --}}
+        <nav class="mobile-tab-bar lg:hidden" aria-label="{{ __('messages.menu') }}">
+            <a href="{{ route('dashboard') }}" wire:navigate class="mobile-tab {{ request()->routeIs('dashboard') ? 'is-active' : '' }}">
+                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"/></svg>
+                <span class="mobile-tab-label">{{ __('messages.tab_home') }}</span>
+            </a>
+            <a href="{{ route('sleep.index') }}" wire:navigate class="mobile-tab {{ request()->routeIs('sleep.*') ? 'is-active' : '' }}">
+                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z"/></svg>
+                <span class="mobile-tab-label">{{ __('messages.tab_sleep') }}</span>
+            </a>
+            <a href="{{ route('ai-coach.index') }}" wire:navigate class="mobile-tab mobile-tab-center {{ request()->routeIs('ai-coach.*') ? 'is-active' : '' }}">
+                <span class="mobile-tab-cta">
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18 7.5v3M19.5 9h-3M18 13.5v3M19.5 15h-3"/></svg>
+                </span>
+                <span class="mobile-tab-label">{{ __('messages.tab_coach') }}</span>
+            </a>
+            <a href="{{ route('feeding.index') }}" wire:navigate class="mobile-tab {{ request()->routeIs('feeding.*') ? 'is-active' : '' }}">
+                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                <span class="mobile-tab-label">{{ __('messages.tab_feeding') }}</span>
+            </a>
+            <a href="{{ route('profile') }}" wire:navigate class="mobile-tab {{ request()->routeIs('profile') ? 'is-active' : '' }}">
+                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/></svg>
+                <span class="mobile-tab-label">{{ __('messages.tab_profile') }}</span>
+            </a>
+        </nav>
+        @endauth
 
         @livewireScripts
 

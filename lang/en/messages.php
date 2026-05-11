@@ -592,6 +592,13 @@ return [
     'close' => 'Close',
     'weekly_sleep' => 'Weekly Sleep',
 
+    // Mobile bottom tab bar (short)
+    'tab_home'    => 'Home',
+    'tab_sleep'   => 'Sleep',
+    'tab_feeding' => 'Feeding',
+    'tab_coach'   => 'AI Coach',
+    'tab_profile' => 'Profile',
+
     // Admin – status & priority labels
     'status_open'        => 'Open',
     'status_in_progress' => 'In Progress',

@@ -592,6 +592,13 @@ return [
     'close' => 'Kapat',
     'weekly_sleep' => 'Haftalık Uyku',
 
+    // Mobile bottom tab bar (short)
+    'tab_home'    => 'Ana Sayfa',
+    'tab_sleep'   => 'Uyku',
+    'tab_feeding' => 'Beslenme',
+    'tab_coach'   => 'AI Koç',
+    'tab_profile' => 'Profil',
+
     // Admin – durum & öncelik etiketleri
     'status_open'        => 'Açık',
     'status_in_progress' => 'İşlemde',

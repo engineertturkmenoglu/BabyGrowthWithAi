@@ -2,14 +2,14 @@
     <x-slot name="header">{{ __('messages.daily') }}</x-slot>
 
     @php
-        $modIcon = 'w-12 h-12 rounded-xl mb-2 flex items-center justify-center bg-gradient-to-br from-violet-100 to-indigo-100 ring-1 ring-violet-200/80 dark:from-violet-900/50 dark:to-indigo-900/50 dark:ring-violet-700/50';
-        $modSvg = 'h-6 w-6 text-violet-600 dark:text-violet-300';
-        $card = 'vivid-card p-4 flex flex-col items-center text-center active:scale-[0.98]';
+        $modIcon = 'w-11 h-11 sm:w-12 sm:h-12 rounded-xl mb-2 flex items-center justify-center bg-gradient-to-br from-violet-100 to-indigo-100 ring-1 ring-violet-200/80 dark:from-violet-900/50 dark:to-indigo-900/50 dark:ring-violet-700/50';
+        $modSvg = 'h-5 w-5 sm:h-6 sm:w-6 text-violet-600 dark:text-violet-300';
+        $card = 'vivid-card p-3 sm:p-4 flex flex-col items-center justify-center text-center min-h-[100px] sm:min-h-[112px] tap-press';
         $panel = 'rounded-2xl border border-white/50 bg-white/75 shadow-lg shadow-violet-900/5 backdrop-blur-md dark:border-white/10 dark:bg-[#0d0525]/70';
     @endphp
 
-    <div class="mx-auto max-w-lg lg:max-w-3xl">
-        <div class="{{ $panel }} mb-6 flex items-start justify-between gap-4 p-5">
+    <div class="mx-auto max-w-lg space-y-5 sm:space-y-6 lg:max-w-3xl">
+        <div class="{{ $panel }} flex items-start justify-between gap-3 p-4 sm:p-5">
             <div>
                 <p class="text-sm font-medium text-slate-500 dark:text-stone-400">{{ __('messages.welcome_back') }},</p>
                 <h1 class="mt-0.5 text-xl font-semibold tracking-tight text-slate-900 dark:text-stone-50">{{ auth()->user()->name }}</h1>
@@ -24,35 +24,35 @@
             </a>
         </div>
 
-        <div class="{{ $panel }} mb-8 p-6">
-            <div class="flex items-center gap-4">
-                <div class="flex h-16 w-16 items-center justify-center rounded-2xl bg-slate-100 ring-1 ring-slate-200/80 dark:bg-stone-700/50 dark:ring-stone-600">
-                    <span class="text-2xl font-semibold text-slate-700 dark:text-stone-200">E</span>
+        <div class="{{ $panel }} p-4 sm:p-6">
+            <div class="flex items-center gap-3 sm:gap-4">
+                <div class="flex h-14 w-14 sm:h-16 sm:w-16 items-center justify-center rounded-2xl bg-slate-100 ring-1 ring-slate-200/80 dark:bg-stone-700/50 dark:ring-stone-600">
+                    <span class="text-xl sm:text-2xl font-semibold text-slate-700 dark:text-stone-200">E</span>
                 </div>
-                <div>
-                    <h2 class="text-lg font-semibold text-slate-900 dark:text-stone-50">Elif Nil</h2>
-                    <p class="mt-0.5 text-sm text-slate-500 dark:text-stone-400">4 Ay 12 Günlük</p>
+                <div class="min-w-0">
+                    <h2 class="truncate text-base sm:text-lg font-semibold text-slate-900 dark:text-stone-50">Elif Nil</h2>
+                    <p class="mt-0.5 text-xs sm:text-sm text-slate-500 dark:text-stone-400">4 Ay 12 Günlük</p>
                 </div>
             </div>
-            <div class="mt-6 grid grid-cols-3 gap-3">
-                <div class="rounded-xl border border-slate-100 bg-slate-50 p-3 text-center dark:border-stone-600/50 dark:bg-stone-700/30">
+            <div class="mt-5 grid grid-cols-3 gap-2 sm:mt-6 sm:gap-3">
+                <div class="rounded-xl border border-slate-100 bg-slate-50 p-2.5 sm:p-3 text-center dark:border-stone-600/50 dark:bg-stone-700/30">
                     <p class="text-[10px] font-medium uppercase tracking-wide text-slate-500 dark:text-stone-400">Atak Haftası</p>
                     <p class="mt-1 text-xs font-semibold text-slate-800 dark:text-stone-200">19. Hafta</p>
                 </div>
-                <div class="rounded-xl border border-slate-100 bg-slate-50 p-3 text-center dark:border-stone-600/50 dark:bg-stone-700/30">
+                <div class="rounded-xl border border-slate-100 bg-slate-50 p-2.5 sm:p-3 text-center dark:border-stone-600/50 dark:bg-stone-700/30">
                     <p class="text-[10px] font-medium uppercase tracking-wide text-slate-500 dark:text-stone-400">Son Aşı</p>
                     <p class="mt-1 text-xs font-semibold text-slate-800 dark:text-stone-200">Verem (BCG)</p>
                 </div>
-                <div class="rounded-xl border border-slate-100 bg-slate-50 p-3 text-center dark:border-stone-600/50 dark:bg-stone-700/30">
+                <div class="rounded-xl border border-slate-100 bg-slate-50 p-2.5 sm:p-3 text-center dark:border-stone-600/50 dark:bg-stone-700/30">
                     <p class="text-[10px] font-medium uppercase tracking-wide text-slate-500 dark:text-stone-400">Diş Çıkarma</p>
                     <p class="mt-1 text-xs font-semibold text-slate-800 dark:text-stone-200">%20 Tamam</p>
                 </div>
             </div>
         </div>
 
-        <section class="mb-8">
-            <h3 class="mb-4 px-1 text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-stone-400">{{ __('messages.main_modules') }}</h3>
-            <div class="grid grid-cols-3 gap-3">
+        <section>
+            <h3 class="mb-3 px-1 text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-stone-400">{{ __('messages.main_modules') }}</h3>
+            <div class="grid grid-cols-3 gap-2.5 sm:gap-3">
                 <a href="{{ route('babies.index') }}" class="{{ $card }}">
                     <div class="{{ $modIcon }}">
                         <svg class="{{ $modSvg }}" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
@@ -92,9 +92,9 @@
             </div>
         </section>
 
-        <section class="mb-8">
-            <h3 class="mb-4 px-1 text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-stone-400">{{ __('messages.analytics_ai') }}</h3>
-            <div class="grid grid-cols-3 gap-3">
+        <section>
+            <h3 class="mb-3 px-1 text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-stone-400">{{ __('messages.analytics_ai') }}</h3>
+            <div class="grid grid-cols-3 gap-2.5 sm:gap-3">
                 <a href="{{ route('analytics.index') }}" class="{{ $card }}">
                     <div class="{{ $modIcon }}">
                         <svg class="{{ $modSvg }}" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M16 8v8m-4-5v5m-4-2v2m-2 4h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
@@ -116,9 +116,9 @@
             </div>
         </section>
 
-        <section class="mb-8">
-            <h3 class="mb-4 px-1 text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-stone-400">{{ __('messages.tools') }}</h3>
-            <div class="grid grid-cols-3 gap-3">
+        <section>
+            <h3 class="mb-3 px-1 text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-stone-400">{{ __('messages.tools') }}</h3>
+            <div class="grid grid-cols-3 gap-2.5 sm:gap-3">
                 <a href="{{ route('white-noise.index') }}" class="{{ $card }}">
                     <div class="{{ $modIcon }}">
                         <svg class="{{ $modSvg }}" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
@@ -140,20 +140,20 @@
             </div>
         </section>
 
-        <section class="mb-8">
-            <h3 class="mb-4 px-1 text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-stone-400">{{ __('messages.guide') }}</h3>
-            <div class="grid grid-cols-2 gap-3">
-                <a href="{{ route('teething.index') }}" class="flex items-center gap-4 rounded-2xl border border-slate-200/90 bg-white p-4 shadow-sm transition-all hover:border-slate-300 hover:shadow active:scale-[0.98] dark:border-stone-700/80 dark:bg-stone-800/60 dark:hover:border-stone-600">
-                    <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-100 ring-1 ring-slate-200/80 dark:bg-stone-700/50 dark:ring-stone-600">
+        <section>
+            <h3 class="mb-3 px-1 text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-stone-400">{{ __('messages.guide') }}</h3>
+            <div class="grid grid-cols-2 gap-2.5 sm:gap-3">
+                <a href="{{ route('teething.index') }}" class="tap-press flex items-center gap-3 rounded-2xl border border-slate-200/90 bg-white p-3 sm:p-4 shadow-sm dark:border-stone-700/80 dark:bg-stone-800/60">
+                    <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-slate-100 ring-1 ring-slate-200/80 dark:bg-stone-700/50 dark:ring-stone-600">
                         <svg class="h-5 w-5 text-slate-600 dark:text-stone-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
                     </div>
-                    <span class="text-sm font-semibold text-slate-700 dark:text-stone-200">{{ __('messages.teething_schedule') }}</span>
+                    <span class="text-[13px] sm:text-sm font-semibold leading-tight text-slate-700 dark:text-stone-200">{{ __('messages.teething_schedule') }}</span>
                 </a>
-                <a href="{{ route('sleep-guide.index') }}" class="flex items-center gap-4 rounded-2xl border border-slate-200/90 bg-white p-4 shadow-sm transition-all hover:border-slate-300 hover:shadow active:scale-[0.98] dark:border-stone-700/80 dark:bg-stone-800/60 dark:hover:border-stone-600">
-                    <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-100 ring-1 ring-slate-200/80 dark:bg-stone-700/50 dark:ring-stone-600">
+                <a href="{{ route('sleep-guide.index') }}" class="tap-press flex items-center gap-3 rounded-2xl border border-slate-200/90 bg-white p-3 sm:p-4 shadow-sm dark:border-stone-700/80 dark:bg-stone-800/60">
+                    <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-slate-100 ring-1 ring-slate-200/80 dark:bg-stone-700/50 dark:ring-stone-600">
                         <svg class="h-5 w-5 text-slate-600 dark:text-stone-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
                     </div>
-                    <span class="text-sm font-semibold text-slate-700 dark:text-stone-200">{{ __('messages.sleep_guide') }}</span>
+                    <span class="text-[13px] sm:text-sm font-semibold leading-tight text-slate-700 dark:text-stone-200">{{ __('messages.sleep_guide') }}</span>
                 </a>
             </div>
         </section>
