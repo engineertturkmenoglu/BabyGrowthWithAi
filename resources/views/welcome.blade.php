@@ -841,7 +841,14 @@
             .nav-brand-subtitle { display: none; }
             .nav-brand-mark, .nav-brand .brand-mark { width: 36px !important; height: 36px !important; border-radius: 12px !important; }
             .nav-actions .button { min-height: 38px !important; padding: 0 12px !important; font-size: 13px !important; border-radius: 12px; }
-            .nav-actions .nav-ghost { display: none; }
+            .nav-actions .nav-primary { display: none; }
+            .nav-actions .nav-ghost {
+                display: inline-flex;
+                background: linear-gradient(135deg, #7c3aed 0%, #2563eb 100%);
+                border-color: rgba(255, 255, 255, 0.12);
+                color: #fff;
+                box-shadow: 0 14px 30px rgba(37, 99, 235, 0.24);
+            }
 
             /* Hero: phone-screen friendly */
             .hero-wrap { padding: 36px 0 28px; }
