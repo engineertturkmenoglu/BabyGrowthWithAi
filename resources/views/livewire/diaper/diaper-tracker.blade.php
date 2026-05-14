@@ -40,22 +40,22 @@
         </div>
 
         <!-- Today's Stats -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6">
-            <div class="p-4 bg-white dark:bg-stone-800/80 rounded-2xl border border-stone-200/90 dark:border-stone-700/75 shadow-sm text-center">
-                <p class="text-3xl font-bold text-slate-900 dark:text-stone-50">{{ $todayTotal }}</p>
-                <p class="text-xs text-slate-500 dark:text-stone-400 mt-1">{{ __('messages.todays_total') }}</p>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-4 mb-6">
+            <div class="p-3 sm:p-4 bg-white dark:bg-stone-800/80 rounded-2xl border border-stone-200/90 dark:border-stone-700/75 shadow-sm text-center">
+                <p class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-stone-50 tabular-nums">{{ $todayTotal }}</p>
+                <p class="text-[10px] sm:text-xs text-slate-500 dark:text-stone-400 mt-1 leading-tight">{{ __('messages.todays_total') }}</p>
             </div>
-            <div class="p-4 bg-white dark:bg-stone-800/80 rounded-2xl border border-stone-200/90 dark:border-stone-700/75 shadow-sm text-center">
-                <p class="text-3xl font-bold text-blue-600 dark:text-blue-400">{{ $todayWet }}</p>
-                <p class="text-xs text-slate-500 dark:text-stone-400 mt-1">{{ __('messages.diaper_wet') }}</p>
+            <div class="p-3 sm:p-4 bg-white dark:bg-stone-800/80 rounded-2xl border border-stone-200/90 dark:border-stone-700/75 shadow-sm text-center">
+                <p class="text-2xl sm:text-3xl font-bold text-blue-600 dark:text-blue-400 tabular-nums">{{ $todayWet }}</p>
+                <p class="text-[10px] sm:text-xs text-slate-500 dark:text-stone-400 mt-1 leading-tight">{{ __('messages.diaper_wet') }}</p>
             </div>
-            <div class="p-4 bg-white dark:bg-stone-800/80 rounded-2xl border border-stone-200/90 dark:border-stone-700/75 shadow-sm text-center">
-                <p class="text-3xl font-bold text-amber-600 dark:text-amber-400">{{ $todayDirty }}</p>
-                <p class="text-xs text-slate-500 dark:text-stone-400 mt-1">{{ __('messages.diaper_dirty') }}</p>
+            <div class="p-3 sm:p-4 bg-white dark:bg-stone-800/80 rounded-2xl border border-stone-200/90 dark:border-stone-700/75 shadow-sm text-center">
+                <p class="text-2xl sm:text-3xl font-bold text-amber-600 dark:text-amber-400 tabular-nums">{{ $todayDirty }}</p>
+                <p class="text-[10px] sm:text-xs text-slate-500 dark:text-stone-400 mt-1 leading-tight">{{ __('messages.diaper_dirty') }}</p>
             </div>
-            <div class="p-4 bg-white dark:bg-stone-800/80 rounded-2xl border border-stone-200/90 dark:border-stone-700/75 shadow-sm text-center">
-                <p class="text-3xl font-bold text-gray-600 dark:text-gray-300">{{ $dailyAvg }}</p>
-                <p class="text-xs text-slate-500 dark:text-stone-400 mt-1">{{ __('messages.daily_average') }}</p>
+            <div class="p-3 sm:p-4 bg-white dark:bg-stone-800/80 rounded-2xl border border-stone-200/90 dark:border-stone-700/75 shadow-sm text-center">
+                <p class="text-2xl sm:text-3xl font-bold text-gray-600 dark:text-gray-300 tabular-nums">{{ $dailyAvg }}</p>
+                <p class="text-[10px] sm:text-xs text-slate-500 dark:text-stone-400 mt-1 leading-tight">{{ __('messages.daily_average') }}</p>
             </div>
         </div>
 

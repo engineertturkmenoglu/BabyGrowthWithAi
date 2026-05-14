@@ -5,18 +5,18 @@
         </div>
     @else
         <!-- Summary Stats -->
-        <div class="grid grid-cols-3 gap-4 mb-6">
-            <div class="p-4 bg-white dark:bg-stone-800/80 rounded-2xl border border-stone-200/90 dark:border-stone-700/75 text-center">
-                <p class="text-3xl font-bold text-slate-900 dark:text-stone-50">{{ $emergedCount }}</p>
-                <p class="text-xs text-slate-500 dark:text-stone-400 mt-1">{{ __('messages.emerged_teeth') }}</p>
+        <div class="grid grid-cols-3 gap-2 sm:gap-4 mb-6">
+            <div class="p-3 sm:p-4 bg-white dark:bg-stone-800/80 rounded-2xl border border-stone-200/90 dark:border-stone-700/75 text-center">
+                <p class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-stone-50 tabular-nums">{{ $emergedCount }}</p>
+                <p class="text-[10px] sm:text-xs text-slate-500 dark:text-stone-400 mt-1 leading-tight">{{ __('messages.emerged_teeth') }}</p>
             </div>
-            <div class="p-4 bg-white dark:bg-stone-800/80 rounded-2xl border border-stone-200/90 dark:border-stone-700/75 text-center">
-                <p class="text-3xl font-bold text-amber-600 dark:text-amber-400">{{ $expectedNow }}</p>
-                <p class="text-xs text-slate-500 dark:text-stone-400 mt-1">{{ __('messages.expected_teeth') }}</p>
+            <div class="p-3 sm:p-4 bg-white dark:bg-stone-800/80 rounded-2xl border border-stone-200/90 dark:border-stone-700/75 text-center">
+                <p class="text-2xl sm:text-3xl font-bold text-amber-600 dark:text-amber-400 tabular-nums">{{ $expectedNow }}</p>
+                <p class="text-[10px] sm:text-xs text-slate-500 dark:text-stone-400 mt-1 leading-tight">{{ __('messages.expected_teeth') }}</p>
             </div>
-            <div class="p-4 bg-white dark:bg-stone-800/80 rounded-2xl border border-stone-200/90 dark:border-stone-700/75 text-center">
-                <p class="text-3xl font-bold text-slate-400 dark:text-stone-500">{{ $totalTeeth - $emergedCount }}</p>
-                <p class="text-xs text-slate-500 dark:text-stone-400 mt-1">{{ __('messages.remaining_teeth') }}</p>
+            <div class="p-3 sm:p-4 bg-white dark:bg-stone-800/80 rounded-2xl border border-stone-200/90 dark:border-stone-700/75 text-center">
+                <p class="text-2xl sm:text-3xl font-bold text-slate-400 dark:text-stone-500 tabular-nums">{{ $totalTeeth - $emergedCount }}</p>
+                <p class="text-[10px] sm:text-xs text-slate-500 dark:text-stone-400 mt-1 leading-tight">{{ __('messages.remaining_teeth') }}</p>
             </div>
         </div>
 
