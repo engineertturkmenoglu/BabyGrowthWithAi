@@ -106,29 +106,31 @@
 
         <!-- Filter & List -->
         <div class="bg-white dark:bg-stone-800/80 rounded-2xl border border-stone-200/90 dark:border-stone-700/75 shadow-sm">
-            <div class="px-5 py-4 border-b border-stone-200/90 dark:border-stone-700/75">
-                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-                    <h3 class="text-sm font-semibold text-slate-900 dark:text-stone-50">{{ __('messages.question_history') }}</h3>
-                    <div class="flex gap-2 flex-wrap">
-                        <!-- Category filter -->
-                        <div class="flex gap-1 overflow-x-auto">
-                            @foreach(['all' => __('messages.all'), 'sleep' => __('messages.cat_sleep'), 'feeding' => __('messages.cat_feeding'), 'health' => __('messages.cat_health'), 'development' => __('messages.cat_development'), 'behavior' => __('messages.cat_behavior'), 'growth' => __('messages.cat_growth')] as $cat => $label)
-                            <button type="button" wire:click="setCategory('{{ $cat }}')"
-                                class="px-2.5 py-1 text-xs font-medium rounded-lg transition-colors whitespace-nowrap border border-transparent {{ $filterCategory === $cat ? 'bg-slate-200 dark:bg-slate-700 text-slate-900 dark:text-stone-50 border-slate-300/60 dark:border-slate-600' : 'text-slate-700 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-700/55' }}">
-                                {{ $label }}
-                            </button>
-                            @endforeach
-                        </div>
-                        <!-- Days filter -->
-                        <div class="flex gap-1">
-                            @foreach([7 => '7g', 14 => '14g', 30 => '30g', 90 => '90g'] as $d => $label)
-                            <button type="button" wire:click="setDays({{ $d }})"
-                                class="px-2 py-1 text-xs font-medium rounded transition-colors {{ $filterDays === $d ? 'bg-stone-200 dark:bg-stone-700 text-slate-800 dark:text-stone-100' : 'text-slate-700 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-700/55' }}">
-                                {{ $label }}
-                            </button>
-                            @endforeach
-                        </div>
+            <div class="px-4 sm:px-5 py-4 border-b border-stone-200/90 dark:border-stone-700/75">
+                <h3 class="text-sm font-semibold text-slate-900 dark:text-stone-50 mb-3">{{ __('messages.question_history') }}</h3>
+
+                {{-- Category filter (horizontal scroll with edge fade hint) --}}
+                <div class="relative -mx-4 sm:mx-0 mb-2">
+                    <div class="scroll-snap-x scrollbar-hide flex gap-1.5 overflow-x-auto px-4 sm:px-0 py-1 scroll-pl-4 sm:scroll-pl-0">
+                        @foreach(['all' => __('messages.all'), 'sleep' => __('messages.cat_sleep'), 'feeding' => __('messages.cat_feeding'), 'health' => __('messages.cat_health'), 'development' => __('messages.cat_development'), 'behavior' => __('messages.cat_behavior'), 'growth' => __('messages.cat_growth')] as $cat => $label)
+                        <button type="button" wire:click="setCategory('{{ $cat }}')"
+                            class="shrink-0 snap-start px-3 py-1.5 text-xs font-medium rounded-lg transition-colors whitespace-nowrap border {{ $filterCategory === $cat ? 'bg-slate-200 dark:bg-slate-700 text-slate-900 dark:text-stone-50 border-slate-300/70 dark:border-slate-600' : 'border-transparent text-slate-700 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-700/55' }}">
+                            {{ $label }}
+                        </button>
+                        @endforeach
                     </div>
+                    {{-- Scroll-hint gradient on the right (mobile only) --}}
+                    <div class="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-white to-transparent dark:from-stone-800 sm:hidden"></div>
+                </div>
+
+                {{-- Days filter --}}
+                <div class="flex gap-1.5">
+                    @foreach([7 => '7g', 14 => '14g', 30 => '30g', 90 => '90g'] as $d => $label)
+                    <button type="button" wire:click="setDays({{ $d }})"
+                        class="px-3 py-1.5 text-xs font-medium rounded-lg transition-colors {{ $filterDays === $d ? 'bg-stone-200 dark:bg-stone-700 text-slate-800 dark:text-stone-100' : 'text-slate-700 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-700/55' }}">
+                        {{ $label }}
+                    </button>
+                    @endforeach
                 </div>
             </div>
             <div class="divide-y divide-stone-100 dark:divide-stone-700/70">

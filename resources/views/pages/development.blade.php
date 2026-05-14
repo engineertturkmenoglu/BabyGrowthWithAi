@@ -143,20 +143,20 @@
 
                 <!-- Month Detail -->
                 <div x-show="open" x-collapse>
-                    <div class="px-4 pb-4 space-y-4">
+                    <div class="px-4 pb-4 pt-4 sm:pt-3 space-y-4 border-t border-stone-100 dark:border-stone-700/70">
                         <!-- Quick Stats -->
-                        <div class="grid grid-cols-3 gap-3">
-                            <div class="text-center p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-700">
-                                <p class="text-sm font-bold text-slate-800 dark:text-slate-100">{{ $monthData['sleep']['total_hours'] ?? '-' }}</p>
-                                <p class="text-xs text-slate-500 dark:text-stone-400">{{ __('messages.hours_sleep') }}</p>
+                        <div class="grid grid-cols-3 gap-2 sm:gap-3">
+                            <div class="text-center px-2 py-3 sm:p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-700">
+                                <p class="text-sm sm:text-base font-bold text-slate-800 dark:text-slate-100 tabular-nums">{{ $monthData['sleep']['total_hours'] ?? '-' }}</p>
+                                <p class="text-[10px] sm:text-xs text-slate-500 dark:text-stone-400 mt-0.5 leading-tight">{{ __('messages.hours_sleep') }}</p>
                             </div>
-                            <div class="text-center p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-700">
-                                <p class="text-sm font-bold text-slate-700 dark:text-slate-200">{{ $monthData['sleep']['nap_count'] ?? '-' }}</p>
-                                <p class="text-xs text-slate-500 dark:text-stone-400">{{ __('messages.sleep_type_nap') }}</p>
+                            <div class="text-center px-2 py-3 sm:p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-700">
+                                <p class="text-sm sm:text-base font-bold text-slate-700 dark:text-slate-200 tabular-nums">{{ $monthData['sleep']['nap_count'] ?? '-' }}</p>
+                                <p class="text-[10px] sm:text-xs text-slate-500 dark:text-stone-400 mt-0.5 leading-tight">{{ __('messages.sleep_type_nap') }}</p>
                             </div>
-                            <div class="text-center p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-700">
-                                <p class="text-sm font-bold text-slate-700 dark:text-slate-200">{{ ($monthData['sleep']['wake_window_min'] ?? 0) }}-{{ ($monthData['sleep']['wake_window_max'] ?? 0) }}</p>
-                                <p class="text-xs text-slate-500 dark:text-stone-400">{{ __('messages.min_awake') }}</p>
+                            <div class="text-center px-2 py-3 sm:p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-700">
+                                <p class="text-sm sm:text-base font-bold text-slate-700 dark:text-slate-200 tabular-nums">{{ ($monthData['sleep']['wake_window_min'] ?? 0) }}-{{ ($monthData['sleep']['wake_window_max'] ?? 0) }}</p>
+                                <p class="text-[10px] sm:text-xs text-slate-500 dark:text-stone-400 mt-0.5 leading-tight">{{ __('messages.min_awake') }}</p>
                             </div>
                         </div>
 

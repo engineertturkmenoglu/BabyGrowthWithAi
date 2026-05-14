@@ -23,20 +23,24 @@
         </div>
         @endif
 
-        <!-- Tabs -->
-        <div class="flex gap-2 overflow-x-auto mb-6 pb-1">
-            @foreach([
-                'vaccinations' => [__('messages.vaccination_schedule'), 'green'],
-                'doctor' => [__('messages.doctor'), 'blue'],
-                'temperature' => [__('messages.temperature'), 'red'],
-                'medication' => [__('messages.medication'), 'slate'],
-                'illness' => [__('messages.illness'), 'amber'],
-            ] as $tab => [$label, $color])
-            <button type="button" wire:click="setTab('{{ $tab }}')"
-                class="px-4 py-2 text-sm font-semibold rounded-lg transition-colors whitespace-nowrap border shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-500 focus-visible:ring-offset-2 focus-visible:ring-offset-stone-50 dark:focus-visible:ring-offset-stone-900 {{ $activeTab === $tab ? 'bg-slate-300 dark:bg-slate-600 text-slate-950 dark:text-white border-slate-400/70 dark:border-slate-500' : 'bg-white dark:bg-stone-800 text-slate-800 dark:text-stone-100 border-stone-200/90 dark:border-stone-600 hover:bg-stone-100 dark:hover:bg-stone-700/80' }}">
-                {{ $label }}
-            </button>
-            @endforeach
+        <!-- Tabs (horizontal scroll, snap, edge gradient on mobile) -->
+        <div class="relative mb-6 -mx-3 sm:mx-0">
+            <div class="scroll-snap-x scrollbar-hide flex gap-2 overflow-x-auto px-3 sm:px-0 py-1 scroll-pl-3 sm:scroll-pl-0">
+                @foreach([
+                    'vaccinations' => [__('messages.vaccination_schedule'), 'green'],
+                    'doctor' => [__('messages.doctor'), 'blue'],
+                    'temperature' => [__('messages.temperature'), 'red'],
+                    'medication' => [__('messages.medication'), 'slate'],
+                    'illness' => [__('messages.illness'), 'amber'],
+                ] as $tab => [$label, $color])
+                <button type="button" wire:click="setTab('{{ $tab }}')"
+                    class="shrink-0 snap-start min-h-11 px-4 py-2 text-sm font-semibold rounded-xl transition-colors whitespace-nowrap border shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-500 focus-visible:ring-offset-2 focus-visible:ring-offset-stone-50 dark:focus-visible:ring-offset-stone-900 {{ $activeTab === $tab ? 'bg-slate-300 dark:bg-slate-600 text-slate-950 dark:text-white border-slate-400/70 dark:border-slate-500' : 'bg-white dark:bg-stone-800 text-slate-800 dark:text-stone-100 border-stone-200/90 dark:border-stone-600 hover:bg-stone-100 dark:hover:bg-stone-700/80' }}">
+                    {{ $label }}
+                </button>
+                @endforeach
+            </div>
+            {{-- Right edge gradient — visual hint that the row scrolls --}}
+            <div class="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-stone-50 to-transparent dark:from-stone-900 sm:hidden"></div>
         </div>
 
         <!-- Vaccination Tab -->

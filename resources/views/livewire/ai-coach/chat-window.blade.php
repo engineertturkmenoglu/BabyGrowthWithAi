@@ -1,4 +1,4 @@
-<div class="flex gap-4 h-[calc(100dvh-11rem)] sm:h-[calc(100dvh-12rem)] lg:h-[calc(100dvh-10rem)] min-h-[480px]">
+<div class="flex gap-0 lg:gap-4 h-[calc(100dvh-9rem)] sm:h-[calc(100dvh-11rem)] lg:h-[calc(100dvh-10rem)] min-h-[480px]">
     <!-- Conversation List -->
     <div class="hidden lg:flex flex-col w-72 min-w-0 bg-white dark:bg-stone-800/80 rounded-2xl border border-stone-200/90 dark:border-stone-700/75 shadow-sm overflow-hidden">
         <div class="flex items-center justify-between px-4 py-3 border-b border-stone-200/90 dark:border-stone-700/75">
@@ -27,7 +27,7 @@
     </div>
 
     <!-- Chat Area -->
-    <div class="flex-1 flex flex-col min-w-0 bg-white dark:bg-stone-800/80 rounded-2xl border border-stone-200/90 dark:border-stone-700/75 shadow-sm overflow-hidden">
+    <div class="flex-1 flex flex-col min-w-0 bg-white dark:bg-stone-800/80 sm:rounded-2xl border-x-0 sm:border-x border-y border-stone-200/90 dark:border-stone-700/75 shadow-sm overflow-hidden">
         <!-- Chat Header -->
         <div class="flex items-center gap-3 px-5 py-3 border-b border-stone-200/90 dark:border-stone-700/75">
             <div class="flex items-center justify-center w-9 h-9 rounded-xl bg-slate-700 text-white shadow-sm">
