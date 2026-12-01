@@ -41,6 +41,25 @@ new #[Layout('layouts.guest')] class extends Component
         </p>
     </div>
 
+    <!-- Demo account -->
+    <div class="mb-6 rounded-2xl border border-cyan-300/20 bg-cyan-300/[0.06] p-4">
+        <div class="flex items-start justify-between gap-3">
+            <div class="min-w-0">
+                <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-cyan-200">Demo hesap</p>
+                <p class="mt-2 text-sm text-slate-200">
+                    E-posta: <span class="select-all font-mono font-semibold text-white">ayse@demo.com</span><br>
+                    Şifre: <span class="select-all font-mono font-semibold text-white">demo123</span>
+                </p>
+                <p class="mt-1 text-xs text-slate-400">İki bebek, büyüme, uyku, beslenme ve aşı kayıtlarıyla dolu örnek hesap.</p>
+            </div>
+            <button type="button"
+                    x-on:click="$wire.form.email = 'ayse@demo.com'; $wire.form.password = 'demo123'"
+                    class="shrink-0 rounded-xl bg-white/10 px-3 py-2 text-xs font-bold text-white ring-1 ring-white/15 transition hover:bg-white/20">
+                Bilgileri doldur
+            </button>
+        </div>
+    </div>
+
     <!-- Session Status -->
     <x-auth-session-status class="mb-4" :status="session('status')" />
 
